@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  Animated,
   KeyboardAvoidingView,
   Linking,
   Modal,
@@ -477,31 +478,72 @@ type SheetProps = {
 
 function Sheet({ visible, onClose, children }: SheetProps) {
   const theme = useTheme();
+  const [mounted, setMounted] = useState(visible);
+  const progress = React.useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (visible) {
+      setMounted(true);
+      Animated.timing(progress, {
+        toValue: 1,
+        duration: 240,
+        useNativeDriver: true,
+      }).start();
+      return;
+    }
+
+    if (!mounted) return;
+
+    Animated.timing(progress, {
+      toValue: 0,
+      duration: 180,
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished) setMounted(false);
+    });
+  }, [visible, mounted, progress]);
+
+  const translateY = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [420, 0],
+  });
 
   return (
     <Modal
-      visible={visible}
-      animationType="slide"
+      visible={mounted}
+      animationType="none"
       transparent
       onRequestClose={onClose}
     >
       <View style={styles.sheetLayer}>
-        <TouchableOpacity
-          activeOpacity={1}
-          accessibilityLabel="Close"
-          onPress={onClose}
-          style={styles.sheetBackdrop}
-        />
+        <Animated.View
+          style={[styles.sheetBackdrop, { opacity: progress }]}
+        >
+          <TouchableOpacity
+            activeOpacity={1}
+            accessibilityLabel="Close"
+            onPress={onClose}
+            style={styles.sheetBackdropTouch}
+          />
+        </Animated.View>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.sheetKeyboard}
         >
-          <View style={[styles.sheet, { backgroundColor: theme.card }]}>
+          <Animated.View
+            style={[
+              styles.sheet,
+              {
+                backgroundColor: theme.card,
+                transform: [{ translateY }],
+              },
+            ]}
+          >
             <View
               style={[styles.sheetGrip, { backgroundColor: theme.border }]}
             />
             {children}
-          </View>
+          </Animated.View>
         </KeyboardAvoidingView>
       </View>
     </Modal>
@@ -584,7 +626,9 @@ function ConditionsSheet({
   const [outlets, setOutlets] = useState<string | null>(null);
   const [note, setNote] = useState('');
 
-  const reset = () => {
+  useEffect(() => {
+    if (!visible) return;
+
     setNoise(null);
     setCrowd(null);
     setSeating(null);
@@ -592,12 +636,9 @@ function ConditionsSheet({
     setWifi(null);
     setOutlets(null);
     setNote('');
-  };
+  }, [visible]);
 
-  const close = () => {
-    reset();
-    onClose();
-  };
+  const close = () => onClose();
 
   const canShare = Boolean(noise || crowd || seating);
 
@@ -746,10 +787,11 @@ function ListingSheet({
 
   const canSend = text.trim().length > 0;
 
-  const close = () => {
-    setText('');
-    onClose();
-  };
+  useEffect(() => {
+    if (visible) setText('');
+  }, [visible]);
+
+  const close = () => onClose();
 
   const send = () => {
     if (!canSend) return;
@@ -1091,6 +1133,9 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     backgroundColor: 'rgba(20, 28, 26, 0.45)',
+  },
+  sheetBackdropTouch: {
+    flex: 1,
   },
   sheetKeyboard: {
     width: '100%',
