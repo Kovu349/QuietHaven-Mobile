@@ -13,7 +13,7 @@ export default function RootLayout() {
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
               name="location/[id]"
-              options={{ headerShown: true }}
+              options={{ headerShown: false }}
             />
           </Stack>
         </SavedLocationsProvider>
