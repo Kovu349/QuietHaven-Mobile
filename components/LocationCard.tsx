@@ -19,15 +19,15 @@ type LocationCardProps = {
   onToggleSaved?: () => void;
 };
 
-// Most useful first. The detail screen shows the full list.
+// Same order as the concept mockup. The detail screen shows the full list.
 const amenityPriority = [
   ['wifi', 'Wi-Fi'],
   ['outlets', 'Outlets'],
-  ['studyRooms', 'Study rooms'],
-  ['seating', 'Seating'],
-  ['computers', 'Computers'],
-  ['parking', 'Parking'],
   ['restrooms', 'Restrooms'],
+  ['seating', 'Seating'],
+  ['studyRooms', 'Study rooms'],
+  ['parking', 'Parking'],
+  ['computers', 'Computers'],
 ] as const;
 
 function categoryIcon(category: string): keyof typeof Ionicons.glyphMap {
@@ -177,6 +177,20 @@ export function LocationCard({
             ? `Checked ${formatCheckedDate(checked)}`
             : 'Not recently verified'}
         </Text>
+        {saved && (
+          <View style={styles.savedTag}>
+            <Ionicons
+              name="bookmark"
+              size={11}
+              color={theme.subtext}
+            />
+            <Text
+              style={[styles.trustText, { color: theme.subtext }]}
+            >
+              Saved
+            </Text>
+          </View>
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -259,5 +273,11 @@ const styles = StyleSheet.create({
   trustText: {
     fontSize: 11,
     fontWeight: '600',
+  },
+  savedTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginLeft: 'auto',
   },
 });

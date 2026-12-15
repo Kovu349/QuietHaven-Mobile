@@ -503,17 +503,6 @@
   .empty p { font-size: 11.5px; line-height: 1.5; color: var(--slate); margin: 5px 0 16px; }
   .empty .btn { font-size: 12px; padding: 11px 14px; }
 
-  .recent-row {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    cursor: pointer;
-  }
-  .recent-row > svg:last-child { margin-left: auto; color: #9AA2A4; }
-
   /* ---------- Sheets ---------- */
   #sheet-root { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
   #sheet-root:empty { display: none; }
@@ -660,7 +649,7 @@
           <li><strong>Decision-ready detail.</strong> Hours, conditions, amenities by confidence, directions, save.</li>
           <li><strong>Three-tab IA.</strong> Discover · Saved · More, matching the design system sheet.</li>
           <li><strong>Five-second reporting.</strong> Noise, crowd, seating; reports expire automatically.</li>
-          <li><strong>Saved + recently viewed</strong>, persisted locally and ready for the real app.</li>
+          <li><strong>Saved places</strong>, persisted locally and ready for the real app.</li>
         </ul>
       </div>
 
@@ -886,7 +875,6 @@
     search: '',
     activity: 'all',
     saved: new Set(loadSaved()),
-    recent: [],
     reports: {},
     sheet: null,
     draft: { noise: null, crowd: null, seating: null }
@@ -1052,17 +1040,8 @@
     '</div>';
   }
 
-  function renderRecentRow(l) {
-    return '<div class="recent-row" role="button" tabindex="0" data-action="open" data-id="' + l.id + '">' +
-      '<span class="place-icon place-icon--sm">' + icon(CATEGORY_ICON[l.category] || 'pin', 16) + '</span>' +
-      '<span class="place-main"><span class="place-name">' + esc(l.name) + '</span><span class="place-cat">' + esc(l.category) + ' · ' + esc(l.city) + '</span></span>' +
-      icon('chevronRight', 15) +
-    '</div>';
-  }
-
   function renderSaved() {
     const items = LOCATIONS.filter(l => state.saved.has(l.id));
-    const recent = state.recent.filter(id => !state.saved.has(id)).map(getLocation).filter(Boolean);
 
     return '<h1 class="screen-title">Saved</h1>' +
       '<p class="screen-sub">Places you want to come back to.</p>' +
@@ -1074,9 +1053,6 @@
             '<p>Save a place from Discover to keep it here.</p>' +
             '<button class="btn btn--primary" data-action="tab" data-tab="discover">Discover places</button>' +
           '</div>') +
-      (recent.length
-        ? '<div class="section-title"><span>Recently viewed</span></div>' + recent.map(renderRecentRow).join('')
-        : '') +
       '<div class="section-title"><span>Why save?</span></div>' +
       '<div class="notes-card">Saved places stay on this device and will show when their details change. No account needed.</div>';
   }
@@ -1303,7 +1279,6 @@
      ============================================================ */
   function openLocation(id) {
     state.selectedId = id;
-    state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 5);
     render();
   }
 
@@ -1391,12 +1366,11 @@
 
     if (hash.startsWith('location/')) {
       const id = hash.slice('location/'.length);
-      if (getLocation(id)) { state.selectedId = id; state.recent = [id]; }
+      if (getLocation(id)) state.selectedId = id;
     } else if (hash.startsWith('report/')) {
       const id = hash.slice('report/'.length);
       if (getLocation(id)) {
         state.selectedId = id;
-        state.recent = [id];
         state.sheet = { type: 'report', id };
         state.draft = { noise: 'quiet', crowd: 'moderate', seating: null };
       }

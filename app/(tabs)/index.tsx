@@ -13,37 +13,82 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FilterChip } from '../../components/FilterChip';
 import { LocationCard } from '../../components/LocationCard';
 import { locations } from '../../data/locations';
+import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
 
-const categories = [
-  { key: 'All', label: 'All', icon: 'compass-outline' },
-  { key: 'Library', label: 'Libraries', icon: 'library-outline' },
-  { key: 'Coffee Shop', label: 'Coffee shops', icon: 'cafe-outline' },
+type Activity = {
+  key: string;
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  matches: (location: Location) => boolean;
+};
+
+const activities: Activity[] = [
   {
-    key: 'Academic Library',
-    label: 'Campus',
-    icon: 'school-outline',
+    key: 'all',
+    label: 'All',
+    icon: 'compass-outline',
+    matches: () => true,
   },
-] as const;
+  {
+    key: 'quiet',
+    label: 'Quiet study',
+    icon: 'volume-medium-outline',
+    matches: (location) =>
+      location.category.includes('Library') ||
+      location.amenities.studyRooms === true,
+  },
+  {
+    key: 'work',
+    label: 'Remote work',
+    icon: 'laptop-outline',
+    matches: (location) =>
+      location.amenities.wifi === true &&
+      location.amenities.outlets === true,
+  },
+  {
+    key: 'reading',
+    label: 'Reading',
+    icon: 'book-outline',
+    matches: (location) => location.amenities.seating === true,
+  },
+  {
+    key: 'group',
+    label: 'Group work',
+    icon: 'people-outline',
+    matches: (location) => location.amenities.studyRooms === true,
+  },
+  {
+    key: 'meeting',
+    label: 'Meetings',
+    icon: 'cafe-outline',
+    matches: (location) =>
+      location.category === 'Coffee Shop' ||
+      location.amenities.studyRooms === true,
+  },
+];
 
 export default function DiscoverScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeActivity, setActiveActivity] = useState('all');
+
+  const activity =
+    activities.find((item) => item.key === activeActivity) ??
+    activities[0];
 
   const filteredLocations = locations.filter((location) => {
     const searchText = search.trim().toLowerCase();
-    const matchesCategory =
-      activeCategory === 'All' ||
-      location.category === activeCategory;
-    const matchesSearch =
-      searchText.length === 0 ||
+
+    if (!activity.matches(location)) return false;
+    if (searchText.length === 0) return true;
+
+    return (
       location.name.toLowerCase().includes(searchText) ||
       location.category.toLowerCase().includes(searchText) ||
-      location.address.toLowerCase().includes(searchText);
-
-    return matchesCategory && matchesSearch;
+      location.address.toLowerCase().includes(searchText)
+    );
   });
 
   return (
@@ -114,21 +159,27 @@ export default function DiscoverScreen() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.filters}
       >
-        {categories.map((category) => (
+        {activities.map((item) => (
           <FilterChip
-            key={category.key}
-            label={category.label}
-            icon={category.icon}
-            active={activeCategory === category.key}
-            onPress={() => setActiveCategory(category.key)}
+            key={item.key}
+            label={item.label}
+            icon={item.icon}
+            active={activeActivity === item.key}
+            onPress={() => setActiveActivity(item.key)}
           />
         ))}
       </ScrollView>
 
-      <Text style={[styles.dataNote, { color: theme.subtext }]}>
-        Amenities are reported by the venue or community and are not
-        independently verified.
-      </Text>
+      <View style={styles.microNoteRow}>
+        <Ionicons
+          name="information-circle-outline"
+          size={12}
+          color={theme.subtext}
+        />
+        <Text style={[styles.microNote, { color: theme.subtext }]}>
+          Activity filters use reported amenities and may be incomplete.
+        </Text>
+      </View>
 
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
@@ -209,6 +260,21 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
   },
+  filters: {
+    paddingTop: 12,
+    paddingBottom: 2,
+  },
+  microNoteRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 5,
+    marginTop: 10,
+  },
+  microNote: {
+    flex: 1,
+    fontSize: 10.5,
+    lineHeight: 15,
+  },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'baseline',
@@ -223,14 +289,6 @@ const styles = StyleSheet.create({
   resultCount: {
     fontSize: 12,
     fontWeight: '600',
-  },
-  filters: {
-    paddingBottom: 2,
-  },
-  dataNote: {
-    fontSize: 12,
-    lineHeight: 17,
-    marginTop: 14,
   },
   emptyText: {
     fontSize: 14,

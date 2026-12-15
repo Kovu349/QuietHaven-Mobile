@@ -10,15 +10,11 @@ import React, {
 
 type SavedLocationsContextValue = {
   saved: string[];
-  recent: string[];
   isSaved: (id: string) => boolean;
   toggleSaved: (id: string) => void;
-  markViewed: (id: string) => void;
 };
 
 const SAVED_KEY = 'quiethaven.savedLocations';
-const RECENT_KEY = 'quiethaven.recentLocations';
-const MAX_RECENT = 5;
 
 const SavedLocationsContext =
   createContext<SavedLocationsContextValue | null>(null);
@@ -42,14 +38,10 @@ export function SavedLocationsProvider({
   children: React.ReactNode;
 }) {
   const [saved, setSaved] = useState<string[]>([]);
-  const [recent, setRecent] = useState<string[]>([]);
 
   useEffect(() => {
-    AsyncStorage.multiGet([SAVED_KEY, RECENT_KEY])
-      .then((entries) => {
-        setSaved(parseIds(entries[0][1]));
-        setRecent(parseIds(entries[1][1]));
-      })
+    AsyncStorage.getItem(SAVED_KEY)
+      .then((stored) => setSaved(parseIds(stored)))
       .catch(() => {
         // Start empty if storage is unavailable.
       });
@@ -68,29 +60,13 @@ export function SavedLocationsProvider({
     });
   }, []);
 
-  const markViewed = useCallback((id: string) => {
-    setRecent((current) => {
-      const next = [
-        id,
-        ...current.filter((item) => item !== id),
-      ].slice(0, MAX_RECENT);
-
-      AsyncStorage.setItem(RECENT_KEY, JSON.stringify(next)).catch(
-        () => {}
-      );
-      return next;
-    });
-  }, []);
-
   const value = useMemo(
     () => ({
       saved,
-      recent,
       isSaved: (id: string) => saved.includes(id),
       toggleSaved,
-      markViewed,
     }),
-    [saved, recent, toggleSaved, markViewed]
+    [saved, toggleSaved]
   );
 
   return (

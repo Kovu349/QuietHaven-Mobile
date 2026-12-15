@@ -12,9 +12,11 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
+import { locations } from '../../data/locations';
 import { useTheme } from '../../hooks/useTheme';
 import { useThemePreference } from '../../hooks/ThemeProvider';
 import { openSupportEmail } from '../../lib/email';
+import { cityFromAddress } from '../../lib/format';
 
 const themeOptions = [
   ['system', 'System'],
@@ -24,9 +26,19 @@ const themeOptions = [
 
 export default function MoreScreen() {
   const [aboutVisible, setAboutVisible] = useState(false);
+  const [verifyVisible, setVerifyVisible] = useState(false);
   const theme = useTheme();
   const { preference, setPreference } = useThemePreference();
   const insets = useSafeAreaInsets();
+
+  const cityCounts = locations.reduce<Record<string, number>>(
+    (counts, location) => {
+      const city = cityFromAddress(location.address) || 'Other';
+      counts[city] = (counts[city] ?? 0) + 1;
+      return counts;
+    },
+    {}
+  );
 
   const shareApp = async () => {
     try {
@@ -71,12 +83,119 @@ export default function MoreScreen() {
     >
       <View style={styles.header}>
         <Text style={[styles.headerTitle, { color: theme.text }]}>
-          Settings
+          More
         </Text>
         <Text style={[styles.headerSubtitle, { color: theme.subtext }]}>
-          Manage how QuietHaven looks and help us improve it.
+          Help us keep QuietHaven accurate and useful.
         </Text>
       </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        Trust & data
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <ActionRow
+          icon="shield-outline"
+          label="How we verify"
+          onPress={() => setVerifyVisible(true)}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="flag-outline"
+          label="Report a wrong listing"
+          onPress={reportListing}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="add-circle-outline"
+          label="Suggest a place"
+          onPress={suggestPlace}
+          theme={theme}
+        />
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        QuietHaven
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <ActionRow
+          icon="share-outline"
+          label="Share QuietHaven"
+          onPress={shareApp}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="mail-outline"
+          label="Send feedback"
+          onPress={sendFeedback}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="information-circle-outline"
+          label="About QuietHaven"
+          onPress={() => setAboutVisible(true)}
+          theme={theme}
+        />
+      </View>
+
+      <View
+        style={[
+          styles.coverageCard,
+          { backgroundColor: theme.brandSoft },
+        ]}
+      >
+        <View style={styles.coverageTitle}>
+          <Ionicons
+            name="location-outline"
+            size={12}
+            color={theme.brand}
+          />
+          <Text
+            style={[
+              styles.coverageLabel,
+              { color: theme.chipText },
+            ]}
+          >
+            DALLAS–FORT WORTH
+          </Text>
+        </View>
+        <Text style={[styles.coverageNumber, { color: theme.text }]}>
+          {locations.length} places
+        </Text>
+        <Text
+          style={[styles.coverageCities, { color: theme.subtext }]}
+        >
+          {Object.entries(cityCounts)
+            .map(([city, count]) => `${city} ${count}`)
+            .join(' · ')}
+        </Text>
+      </View>
+
+      <Text style={[styles.screenVersion, { color: theme.subtext }]}>
+        Version 1.0
+      </Text>
 
       <Text style={[styles.sectionTitle, { color: theme.text }]}>
         Appearance
@@ -109,68 +228,96 @@ export default function MoreScreen() {
         </Text>
       </View>
 
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>
-        Help us improve
-      </Text>
-
-      <View
-        style={[
-          styles.card,
-          {
-            backgroundColor: theme.card,
-            borderColor: theme.border,
-          },
-        ]}
+      <Modal
+        visible={verifyVisible}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setVerifyVisible(false)}
       >
-        <ActionRow
-          icon="flag-outline"
-          label="Report a listing"
-          onPress={reportListing}
-          theme={theme}
-        />
-        <Divider color={theme.border} />
-        <ActionRow
-          icon="add-circle-outline"
-          label="Suggest a place"
-          onPress={suggestPlace}
-          theme={theme}
-        />
-        <Divider color={theme.border} />
-        <ActionRow
-          icon="mail-outline"
-          label="Send feedback"
-          onPress={sendFeedback}
-          theme={theme}
-        />
-      </View>
+        <View style={styles.modalOverlay}>
+          <View
+            style={[
+              styles.modalContent,
+              {
+                backgroundColor: theme.card,
+                borderColor: theme.border,
+              },
+            ]}
+          >
+            <ScrollView
+              contentContainerStyle={styles.modalScrollContent}
+              showsVerticalScrollIndicator={false}
+            >
+              <View style={styles.modalHeader}>
+                <Text style={[styles.modalTitle, { color: theme.text }]}>
+                  How we verify
+                </Text>
+                <TouchableOpacity
+                  accessibilityLabel="Close How we verify"
+                  onPress={() => setVerifyVisible(false)}
+                  style={styles.closeIconButton}
+                >
+                  <Ionicons
+                    name="close"
+                    size={24}
+                    color={theme.subtext}
+                  />
+                </TouchableOpacity>
+              </View>
 
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>
-        QuietHaven
-      </Text>
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                QuietHaven separates what we know from what people
+                report.
+              </Text>
 
-      <View
-        style={[
-          styles.card,
-          {
-            backgroundColor: theme.card,
-            borderColor: theme.border,
-          },
-        ]}
-      >
-        <ActionRow
-          icon="share-outline"
-          label="Share QuietHaven"
-          onPress={shareApp}
-          theme={theme}
-        />
-        <Divider color={theme.border} />
-        <ActionRow
-          icon="information-circle-outline"
-          label="About QuietHaven"
-          onPress={() => setAboutVisible(true)}
-          theme={theme}
-        />
-      </View>
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                <Text style={styles.modalStrong}>Verified{'\n'}</Text>
+                Checked against an official source or in person, with
+                the date and source recorded.
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                <Text style={styles.modalStrong}>
+                  Not recently verified{'\n'}
+                </Text>
+                No recent check. Details may have changed since the
+                last one.
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                <Text style={styles.modalStrong}>
+                  Community report{'\n'}
+                </Text>
+                What someone saw recently. Reports expire after a few
+                hours so old conditions never look current.
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                <Text style={styles.modalStrong}>Sponsored{'\n'}</Text>
+                Paid placement, always labeled. It never changes
+                whether a place is a good fit.
+              </Text>
+
+              <TouchableOpacity
+                style={[
+                  styles.closeButton,
+                  { backgroundColor: theme.brand },
+                ]}
+                onPress={() => setVerifyVisible(false)}
+              >
+                <Text
+                  style={[
+                    styles.closeButtonText,
+                    { color: theme.onBrand },
+                  ]}
+                >
+                  Close
+                </Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       <Modal
         visible={aboutVisible}
@@ -245,7 +392,12 @@ export default function MoreScreen() {
                 ]}
                 onPress={() => setAboutVisible(false)}
               >
-                <Text style={[styles.closeButtonText, { color: theme.card }]}>
+                <Text
+                  style={[
+                    styles.closeButtonText,
+                    { color: theme.onBrand },
+                  ]}
+                >
                   Close
                 </Text>
               </TouchableOpacity>
@@ -377,6 +529,40 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
+  },
+  coverageCard: {
+    borderRadius: 16,
+    padding: 16,
+    marginTop: 22,
+  },
+  coverageTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  coverageLabel: {
+    fontSize: 10.5,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+  },
+  coverageNumber: {
+    fontSize: 26,
+    fontWeight: '700',
+    letterSpacing: -0.5,
+    marginTop: 6,
+  },
+  coverageCities: {
+    fontSize: 10.5,
+    lineHeight: 16,
+    marginTop: 3,
+  },
+  screenVersion: {
+    textAlign: 'center',
+    fontSize: 10.5,
+    marginTop: 26,
+  },
+  modalStrong: {
+    fontWeight: '700',
   },
   modalOverlay: {
     flex: 1,

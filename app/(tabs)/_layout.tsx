@@ -60,10 +60,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="more"
         options={{
-          title: 'Settings',
+          title: 'More',
           tabBarIcon: ({ color }) => (
             <Ionicons
-              name="settings-outline"
+              name="ellipsis-horizontal-outline"
               size={24}
               color={color == null || typeof color === 'number' ? theme.subtext : color}
             />

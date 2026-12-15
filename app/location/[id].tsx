@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   Linking,
   ScrollView,
@@ -42,13 +42,9 @@ export default function LocationDetailsScreen() {
   const { id } = useLocalSearchParams();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { isSaved, toggleSaved, markViewed } = useSavedLocations();
+  const { isSaved, toggleSaved } = useSavedLocations();
 
   const location = locations.find((item) => item.id === id);
-
-  useEffect(() => {
-    if (location) markViewed(location.id);
-  }, [location, markViewed]);
 
   if (!location) {
     return (

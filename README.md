@@ -62,7 +62,7 @@ Each location has a dedicated details page containing:
 
 ### 🔖 Saved Places
 
-Save a location from its detail page and find it again under the Saved tab, along with recently viewed places. Saved data stays on the device with AsyncStorage, so no account is needed.
+Save a location from its detail page and find it again under the Saved tab. Saved data stays on the device with AsyncStorage, so no account is needed.
 
 ### 🏷️ Study Amenities
 
@@ -92,7 +92,7 @@ QuietHaven includes a custom theme system supporting:
 
 * ☀️ Light Mode
 * 🌙 Dark Mode
-* ⚙️ System, Light, or Dark from Settings (the choice is saved)
+* ⚙️ System, Light, or Dark from More (the choice is saved)
 
 ### 📤 Share QuietHaven
 

@@ -18,19 +18,12 @@ import { useTheme } from '../../hooks/useTheme';
 export default function SavedScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { saved, recent, toggleSaved } = useSavedLocations();
+  const { saved, toggleSaved } = useSavedLocations();
 
   const savedLocations = saved.flatMap((id) => {
     const location = locations.find((item) => item.id === id);
     return location ? [location] : [];
   });
-
-  const recentLocations = recent
-    .filter((id) => !saved.includes(id))
-    .flatMap((id) => {
-      const location = locations.find((item) => item.id === id);
-      return location ? [location] : [];
-    });
 
   return (
     <ScrollView
@@ -120,61 +113,6 @@ export default function SavedScreen() {
         </View>
       )}
 
-      {recentLocations.length > 0 && (
-        <>
-          <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
-              Recently viewed
-            </Text>
-          </View>
-
-          {recentLocations.map((location) => (
-            <TouchableOpacity
-              key={location.id}
-              accessibilityRole="button"
-              style={[
-                styles.recentRow,
-                {
-                  backgroundColor: theme.card,
-                  borderColor: theme.border,
-                },
-              ]}
-              onPress={() => router.push(`/location/${location.id}`)}
-            >
-              <View
-                style={[
-                  styles.recentIcon,
-                  { backgroundColor: theme.brandSoft },
-                ]}
-              >
-                <Ionicons
-                  name="time-outline"
-                  size={16}
-                  color={theme.brand}
-                />
-              </View>
-              <View style={styles.recentMain}>
-                <Text
-                  style={[styles.recentName, { color: theme.text }]}
-                >
-                  {location.name}
-                </Text>
-                <Text
-                  style={[styles.recentMeta, { color: theme.subtext }]}
-                >
-                  {location.category}
-                </Text>
-              </View>
-              <Ionicons
-                name="chevron-forward"
-                size={16}
-                color={theme.subtext}
-              />
-            </TouchableOpacity>
-          ))}
-        </>
-      )}
-
       <View
         style={[
           styles.whyCard,
@@ -262,33 +200,6 @@ const styles = StyleSheet.create({
   emptyButtonText: {
     fontSize: 13,
     fontWeight: '700',
-  },
-  recentRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 1,
-    borderRadius: 13,
-    padding: 10,
-    marginBottom: 8,
-  },
-  recentIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  recentMain: {
-    flex: 1,
-  },
-  recentName: {
-    fontSize: 13.5,
-    fontWeight: '700',
-  },
-  recentMeta: {
-    fontSize: 11,
-    marginTop: 2,
   },
   whyCard: {
     borderWidth: 1,
