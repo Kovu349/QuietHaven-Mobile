@@ -189,10 +189,6 @@ export default function MoreScreen() {
         />
       </View>
 
-      <Text style={[styles.screenVersion, { color: theme.subtext }]}>
-        Version 1.0
-      </Text>
-
       <Modal
         visible={showVerify}
         animationType="slide"
@@ -493,12 +489,6 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-  },
-  screenVersion: {
-    fontFamily: Fonts.body,
-    textAlign: 'center',
-    fontSize: 11.6,
-    marginTop: 26,
   },
   modalStrong: {
     fontFamily: Fonts.semibold,

@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '../../components/Icon';
@@ -11,6 +12,13 @@ export default function TabLayout() {
   const resolveColor = (color: unknown) =>
     typeof color === 'string' ? color : theme.subtext;
 
+  // Keep the bar 68px tall on devices without a bottom inset (matching the
+  // mockup), and give notched/gesture devices enough clearance above the home
+  // indicator while keeping the icon and label pushed down in the bar.
+  const bottomPadding =
+    insets.bottom > 0 ? Math.max(insets.bottom - 14, 14) : 11;
+  const tabBarHeight = Math.max(48 + insets.bottom, 68);
+
   return (
     <Tabs
       screenOptions={{
@@ -19,24 +27,52 @@ export default function TabLayout() {
         tabBarActiveTintColor: theme.brand,
         tabBarInactiveTintColor: theme.subtext,
 
-        // Let React Navigation apply the device safe-area insets. Setting a
-        // fixed height/padding here is what broke the tab bar on notched
-        // devices.
         tabBarStyle: {
           backgroundColor: theme.card,
           borderTopWidth: 1,
           borderTopColor: theme.border,
-          height: 58 + insets.bottom,
-          paddingBottom: 0,
+          height: tabBarHeight,
+          paddingBottom: bottomPadding,
         },
 
-        // Push the icon and label to the bottom of the bar, with no gap
-        // between the icon and its label.
-        tabBarItemStyle: {
-          justifyContent: 'flex-end',
-        },
+        // React Navigation's BottomTabItem pins its inner button to flex-start
+        // with padding: 5, ignoring tabBarItemStyle alignment. Override the
+        // button style so icon + label sit at the bottom of the content area
+        // like the mockup.
+        tabBarButton: ({
+          style,
+          children,
+          onPress,
+          onLongPress,
+          testID,
+          'aria-label': ariaLabel,
+          'aria-selected': ariaSelected,
+          role,
+          android_ripple,
+        }) => (
+          <Pressable
+            onPress={onPress}
+            onLongPress={onLongPress}
+            testID={testID}
+            aria-label={ariaLabel}
+            aria-selected={ariaSelected}
+            role={role}
+            android_ripple={android_ripple}
+            style={[
+              style,
+              {
+                justifyContent: 'flex-end',
+                paddingTop: 0,
+                paddingBottom: 0,
+              },
+            ]}
+          >
+            {children}
+          </Pressable>
+        ),
         tabBarIconStyle: {
-          marginBottom: -4,
+          height: 24,
+          marginBottom: 4,
         },
 
         tabBarLabelStyle: {

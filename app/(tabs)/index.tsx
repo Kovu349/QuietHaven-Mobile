@@ -116,17 +116,6 @@ export default function DiscoverScreen() {
             Find a space that fits what you&apos;re doing.
           </Text>
         </View>
-        <View
-          style={[
-            styles.areaPill,
-            { backgroundColor: theme.brandSoft },
-          ]}
-        >
-          <Icon name="pin" size={11} color={theme.brand} />
-          <Text style={[styles.areaText, { color: theme.brand }]}>
-            DFW
-          </Text>
-        </View>
       </View>
 
       <View
@@ -266,20 +255,7 @@ const styles = StyleSheet.create({
   titleText: {
     flex: 1,
   },
-  areaPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: 999,
-    marginTop: 18,
-  },
-  areaText: {
-    fontFamily: Fonts.bold,
-    fontSize: 11.6,
-    letterSpacing: 0.4,
-  },
+
   heading: {
     fontFamily: Fonts.displayBold,
     fontSize: 33,
