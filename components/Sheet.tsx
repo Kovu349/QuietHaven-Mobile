@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
   Animated,
-  KeyboardAvoidingView,
   Modal,
-  Platform,
+  ScrollView,
   StyleSheet,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../hooks/useTheme';
 
@@ -20,9 +20,14 @@ type SheetProps = {
 /**
  * Bottom sheet with a native-driver slide. The built-in Modal slide
  * animates the whole window and stutters on device.
+ *
+ * The sheet stays anchored to the bottom edge and its content scrolls
+ * instead: nothing pushes the sheet itself up. On iOS the scroll view
+ * follows the keyboard, so focused inputs stay visible.
  */
 export function Sheet({ visible, onClose, children }: SheetProps) {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const [progress] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
@@ -59,25 +64,28 @@ export function Sheet({ visible, onClose, children }: SheetProps) {
             style={styles.backdropTouch}
           />
         </Animated.View>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.keyboard}
+        <Animated.View
+          style={[
+            styles.sheet,
+            {
+              backgroundColor: theme.card,
+              paddingBottom: insets.bottom + 12,
+              transform: [{ translateY }],
+            },
+          ]}
         >
-          <Animated.View
-            style={[
-              styles.sheet,
-              {
-                backgroundColor: theme.card,
-                transform: [{ translateY }],
-              },
-            ]}
+          <View
+            style={[styles.grip, { backgroundColor: theme.border }]}
+          />
+          <ScrollView
+            automaticallyAdjustKeyboardInsets
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            bounces={false}
           >
-            <View
-              style={[styles.grip, { backgroundColor: theme.border }]}
-            />
             {children}
-          </Animated.View>
-        </KeyboardAvoidingView>
+          </ScrollView>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -99,15 +107,12 @@ const styles = StyleSheet.create({
   backdropTouch: {
     flex: 1,
   },
-  keyboard: {
-    width: '100%',
-  },
   sheet: {
+    width: '100%',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,
     paddingTop: 10,
-    paddingBottom: 24,
     maxHeight: '88%',
   },
   grip: {
