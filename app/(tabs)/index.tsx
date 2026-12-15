@@ -16,11 +16,15 @@ import { locations } from '../../data/locations';
 import { useTheme } from '../../hooks/useTheme';
 
 const categories = [
-  'All',
-  'Library',
-  'Coffee Shop',
-  'Academic Library',
-];
+  { key: 'All', label: 'All', icon: 'compass-outline' },
+  { key: 'Library', label: 'Libraries', icon: 'library-outline' },
+  { key: 'Coffee Shop', label: 'Coffee shops', icon: 'cafe-outline' },
+  {
+    key: 'Academic Library',
+    label: 'Campus',
+    icon: 'school-outline',
+  },
+] as const;
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -54,13 +58,33 @@ export default function DiscoverScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <Text style={[styles.heading, { color: theme.text }]}>
-        Discover
-      </Text>
-
-      <Text style={[styles.introduction, { color: theme.subtext }]}>
-        Find study-friendly spaces for working, reading, and focusing.
-      </Text>
+      <View style={styles.titleRow}>
+        <View style={styles.titleText}>
+          <Text style={[styles.heading, { color: theme.text }]}>
+            Discover
+          </Text>
+          <Text
+            style={[styles.introduction, { color: theme.subtext }]}
+          >
+            Find a space that fits what you&apos;re doing.
+          </Text>
+        </View>
+        <View
+          style={[
+            styles.areaPill,
+            { backgroundColor: theme.brandSoft },
+          ]}
+        >
+          <Ionicons
+            name="location-outline"
+            size={11}
+            color={theme.brand}
+          />
+          <Text style={[styles.areaText, { color: theme.brand }]}>
+            DFW
+          </Text>
+        </View>
+      </View>
 
       <View
         style={[
@@ -85,10 +109,6 @@ export default function DiscoverScreen() {
         />
       </View>
 
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>
-        Browse by category
-      </Text>
-
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -96,22 +116,23 @@ export default function DiscoverScreen() {
       >
         {categories.map((category) => (
           <FilterChip
-            key={category}
-            label={category}
-            active={activeCategory === category}
-            onPress={() => setActiveCategory(category)}
+            key={category.key}
+            label={category.label}
+            icon={category.icon}
+            active={activeCategory === category.key}
+            onPress={() => setActiveCategory(category.key)}
           />
         ))}
       </ScrollView>
 
       <Text style={[styles.dataNote, { color: theme.subtext }]}>
-        Amenity details come from the current location dataset and may
-        require further confirmation.
+        Amenities are reported by the venue or community and are not
+        independently verified.
       </Text>
 
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
-          Study spots
+          Places in DFW
         </Text>
         <Text style={[styles.resultCount, { color: theme.subtext }]}>
           {filteredLocations.length}
@@ -142,6 +163,28 @@ const styles = StyleSheet.create({
   content: {
     padding: 20,
     paddingBottom: 24,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+  },
+  titleText: {
+    flex: 1,
+  },
+  areaPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 999,
+    marginTop: 8,
+  },
+  areaText: {
+    fontSize: 10.5,
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
   heading: {
     fontSize: 30,

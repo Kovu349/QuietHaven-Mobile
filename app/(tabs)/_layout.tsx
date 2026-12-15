@@ -44,6 +44,20 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
+        name="saved"
+        options={{
+          title: 'Saved',
+          tabBarIcon: ({ color }) => (
+            <Ionicons
+              name="bookmark-outline"
+              size={24}
+              color={color == null || typeof color === 'number' ? theme.subtext : color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
         name="more"
         options={{
           title: 'Settings',

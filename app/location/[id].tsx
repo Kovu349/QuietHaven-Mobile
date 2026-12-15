@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Linking,
   ScrollView,
@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AmenityChip } from '../../components/AmenityChip';
 import { locations } from '../../data/locations';
+import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
 import { openSupportEmail } from '../../lib/email';
 import { formatCheckedDate } from '../../lib/format';
@@ -41,8 +42,13 @@ export default function LocationDetailsScreen() {
   const { id } = useLocalSearchParams();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { isSaved, toggleSaved, markViewed } = useSavedLocations();
 
   const location = locations.find((item) => item.id === id);
+
+  useEffect(() => {
+    if (location) markViewed(location.id);
+  }, [location, markViewed]);
 
   if (!location) {
     return (
@@ -60,6 +66,7 @@ export default function LocationDetailsScreen() {
   }
 
   const hours = location.hours;
+  const saved = isSaved(location.id);
 
   return (
     <ScrollView
@@ -149,24 +156,34 @@ export default function LocationDetailsScreen() {
           </Text>
         </TouchableOpacity>
 
-        <View
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel={saved ? 'Remove from saved' : 'Save location'}
           style={[
             styles.saveButton,
             {
-              backgroundColor: theme.background,
-              borderColor: theme.border,
+              backgroundColor: saved
+                ? theme.brandSoft
+                : theme.background,
+              borderColor: saved ? 'transparent' : theme.border,
             },
           ]}
+          onPress={() => toggleSaved(location.id)}
         >
           <Ionicons
-            name="bookmark-outline"
+            name={saved ? 'bookmark' : 'bookmark-outline'}
             size={18}
-            color={theme.subtext}
+            color={saved ? theme.brand : theme.subtext}
           />
-          <Text style={[styles.saveText, { color: theme.subtext }]}>
-            Save (coming soon)
+          <Text
+            style={[
+              styles.saveText,
+              { color: saved ? theme.chipText : theme.subtext },
+            ]}
+          >
+            {saved ? 'Saved' : 'Save'}
           </Text>
-        </View>
+        </TouchableOpacity>
       </View>
 
       {hours && (

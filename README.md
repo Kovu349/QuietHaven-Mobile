@@ -60,6 +60,10 @@ Each location has a dedicated details page containing:
 * Official website
 * Map directions
 
+### 🔖 Saved Places
+
+Save a location from its detail page and find it again under the Saved tab, along with recently viewed places. Saved data stays on the device with AsyncStorage, so no account is needed.
+
 ### 🏷️ Study Amenities
 
 QuietHaven tracks useful study-related amenities, including:
@@ -241,15 +245,9 @@ QuietHaven intentionally avoids adding features just because other apps have the
 
 ### Saved Locations
 
-The app originally included a Saved tab.
+The app originally included a Saved tab. It was removed during the MVP to keep the experience simpler.
 
-After reviewing the experience, I removed it because:
-
-* The MVP has a curated number of locations
-* Categories and filtering already organize the locations
-* The additional navigation item added complexity
-
-The decision was to keep the core experience simpler.
+It is back now, because saving a place is one of the few features that gives someone a reason to return. It is stored locally with AsyncStorage, so it needs no account or backend.
 
 > **Useful features are better than more features.**
 

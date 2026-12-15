@@ -15,6 +15,8 @@ import { AmenityChip } from './AmenityChip';
 type LocationCardProps = {
   location: Location;
   onPress: () => void;
+  saved?: boolean;
+  onToggleSaved?: () => void;
 };
 
 // Most useful first. The detail screen shows the full list.
@@ -37,6 +39,8 @@ function categoryIcon(category: string): keyof typeof Ionicons.glyphMap {
 export function LocationCard({
   location,
   onPress,
+  saved = false,
+  onToggleSaved,
 }: LocationCardProps) {
   const theme = useTheme();
   const city = cityFromAddress(location.address);
@@ -87,11 +91,33 @@ export function LocationCard({
           </Text>
         </View>
 
-        <Ionicons
-          name="chevron-forward"
-          size={16}
-          color={theme.subtext}
-        />
+        {onToggleSaved ? (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={
+              saved
+                ? `Remove ${location.name} from saved`
+                : `Save ${location.name}`
+            }
+            onPress={onToggleSaved}
+            style={[
+              styles.bookmarkButton,
+              { backgroundColor: theme.brandSoft },
+            ]}
+          >
+            <Ionicons
+              name={saved ? 'bookmark' : 'bookmark-outline'}
+              size={15}
+              color={theme.brand}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="chevron-forward"
+            size={16}
+            color={theme.subtext}
+          />
+        )}
       </View>
 
       <View style={styles.addressRow}>
@@ -178,6 +204,13 @@ const styles = StyleSheet.create({
   titleContainer: {
     flex: 1,
     minWidth: 0,
+  },
+  bookmarkButton: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     fontSize: 15,
