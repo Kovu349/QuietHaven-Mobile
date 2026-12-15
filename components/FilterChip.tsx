@@ -68,15 +68,15 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 20,
-    marginRight: 8,
+    paddingVertical: 9,
+    borderRadius: 999,
+    marginRight: 7,
     borderWidth: 1,
   },
   label: {
     fontFamily: Fonts.semibold,
-    fontSize: 12,
+    fontSize: 11.5,
   },
 });

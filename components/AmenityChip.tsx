@@ -10,14 +10,12 @@ type AmenityChipProps = {
   label: string;
   value: AmenityValue;
   icon: IconName;
-  compact?: boolean;
 };
 
 export function AmenityChip({
   label,
   value,
   icon,
-  compact = false,
 }: AmenityChipProps) {
   const theme = useTheme();
   const isAvailable = value === true;
@@ -40,7 +38,6 @@ export function AmenityChip({
       accessibilityLabel={`${label}: ${statusText}`}
       style={[
         styles.container,
-        compact && styles.compact,
         {
           backgroundColor: isAvailable
             ? theme.brandSoft
@@ -54,13 +51,12 @@ export function AmenityChip({
     >
       <Icon
         name={icon}
-        size={compact ? 12 : 13}
+        size={12}
         color={isAvailable ? theme.brand : theme.subtext}
       />
       <Text
         style={[
           styles.label,
-          compact && styles.compactLabel,
           {
             color: isAvailable
               ? theme.chipText
@@ -78,21 +74,15 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 7,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
     borderWidth: 1,
     borderRadius: 8,
     gap: 5,
   },
-  compact: {
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-  },
   label: {
     fontFamily: Fonts.semibold,
-    fontSize: 13,
-  },
-  compactLabel: {
-    fontSize: 11,
+    fontSize: 10.5,
+    lineHeight: 13,
   },
 });

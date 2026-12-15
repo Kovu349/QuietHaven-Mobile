@@ -24,6 +24,12 @@ import {
   formatCheckedDate,
 } from '../../lib/format';
 
+// Lets the static web export render every location page, so /location/1
+// works on the deployed site as well as in the native app.
+export function generateStaticParams() {
+  return locations.map((location) => ({ id: location.id }));
+}
+
 const days = [
   ['monday', 'Monday'],
   ['tuesday', 'Tuesday'],
@@ -304,7 +310,12 @@ export default function LocationDetailsScreen() {
               No recent reports. Conditions are unknown.
             </Text>
           </View>
-          <Text style={[styles.dataNote, { color: theme.subtext }]}>
+          <Text
+            style={[
+              styles.dataNote,
+              { color: theme.subtext, marginTop: 4 },
+            ]}
+          >
             Be the first to share what it&apos;s like right now.
           </Text>
           <TouchableOpacity
@@ -366,13 +377,20 @@ export default function LocationDetailsScreen() {
             )
           }
         >
-          <Icon name="flag" size={18} color={theme.brand} />
+          <View
+            style={[
+              styles.reportIcon,
+              { backgroundColor: theme.brandSoft },
+            ]}
+          >
+            <Icon name="flag" size={16} color={theme.brand} />
+          </View>
           <Text style={[styles.reportText, { color: theme.text }]}>
             Report a wrong listing
           </Text>
           <Icon
             name="chevronRight"
-            size={18}
+            size={15}
             color={theme.subtext}
           />
         </TouchableOpacity>
@@ -415,7 +433,10 @@ function FactRow({
       <Text
         style={[
           styles.factValue,
-          { color: muted ? theme.subtext : theme.text },
+          {
+            color: muted ? theme.faint : theme.text,
+            fontFamily: muted ? Fonts.medium : Fonts.semibold,
+          },
         ]}
       >
         {value}
@@ -454,7 +475,10 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: Fonts.displayBold,
     fontSize: 27,
+    lineHeight: 29,
     letterSpacing: -0.5,
+    marginTop: 16,
+    marginBottom: 4,
   },
   meta: {
     fontFamily: Fonts.body,
@@ -476,28 +500,28 @@ const styles = StyleSheet.create({
   trustRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
     alignSelf: 'flex-start',
-    marginTop: 15,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: 8,
+    marginTop: 14,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    borderRadius: 11,
   },
   trustText: {
     fontFamily: Fonts.semibold,
-    fontSize: 11,
+    fontSize: 10.5,
   },
   actions: {
     flexDirection: 'row',
     gap: 8,
-    marginTop: 15,
+    marginTop: 14,
   },
   primaryButton: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 14,
+    padding: 13,
     borderRadius: 12,
     gap: 7,
   },
@@ -506,7 +530,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 15,
-    paddingVertical: 14,
+    paddingVertical: 13,
     borderWidth: 1,
     borderRadius: 12,
     gap: 7,
@@ -519,6 +543,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     paddingHorizontal: 14,
+    paddingVertical: 2,
     marginTop: 15,
   },
   fact: {
@@ -575,16 +600,16 @@ const styles = StyleSheet.create({
   },
   hoursDay: {
     fontFamily: Fonts.body,
-    fontSize: 13,
+    fontSize: 12.5,
   },
   hoursValue: {
     flex: 1,
     fontFamily: Fonts.semibold,
-    fontSize: 13,
+    fontSize: 12.5,
     textAlign: 'right',
   },
   section: {
-    marginTop: 24,
+    marginTop: 0,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -592,9 +617,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sectionTitle: {
-    fontFamily: Fonts.display,
-    fontSize: 18,
-    marginBottom: 12,
+    fontFamily: Fonts.displayBold,
+    fontSize: 17,
+    letterSpacing: -0.2,
+    marginTop: 23,
+    marginBottom: 11,
   },
   sectionCount: {
     fontFamily: Fonts.medium,
@@ -621,10 +648,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    padding: 12,
+    padding: 13,
     borderWidth: 1,
     borderRadius: 12,
-    marginTop: 4,
+    marginTop: 12,
   },
   ghostButtonText: {
     fontFamily: Fonts.semibold,
@@ -633,35 +660,43 @@ const styles = StyleSheet.create({
   amenities: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 6,
   },
   dataNote: {
     fontFamily: Fonts.body,
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 10.5,
+    lineHeight: 15.2,
     marginTop: 12,
   },
   notesCard: {
-    padding: 16,
+    padding: 14,
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 14,
   },
   notes: {
     fontFamily: Fonts.body,
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 12.5,
+    lineHeight: 19.4,
   },
   reportRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    padding: 14,
+    gap: 11,
+    paddingHorizontal: 13,
+    paddingVertical: 12,
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 16,
+  },
+  reportIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   reportText: {
     flex: 1,
     fontFamily: Fonts.semibold,
-    fontSize: 15,
+    fontSize: 13,
   },
 });

@@ -64,7 +64,7 @@ export function LocationCard({
         >
           <Icon
             name={categoryIcon(location.category)}
-            size={19}
+            size={20}
             color={theme.brand}
           />
         </View>
@@ -92,7 +92,10 @@ export function LocationCard({
             onPress={onToggleSaved}
             style={[
               styles.bookmarkButton,
-              { backgroundColor: theme.brandSoft },
+              {
+                backgroundColor: theme.brandSoft,
+                borderColor: theme.border,
+              },
             ]}
           >
             <Icon
@@ -102,11 +105,13 @@ export function LocationCard({
             />
           </TouchableOpacity>
         ) : (
-          <Icon
-            name="chevronRight"
-            size={16}
-            color={theme.subtext}
-          />
+          <View style={styles.chevron}>
+            <Icon
+              name="chevronRight"
+              size={16}
+              color={theme.subtext}
+            />
+          </View>
         )}
       </View>
 
@@ -124,7 +129,6 @@ export function LocationCard({
             label={item.label}
             value={location.amenities[item.key]}
             icon={item.icon}
-            compact
           />
         ))}
         {moreCount > 0 && (
@@ -164,19 +168,31 @@ export function LocationCard({
             ? `Checked ${formatCheckedDate(checked)}`
             : 'Not recently verified'}
         </Text>
-        {saved && (
-          <View style={styles.savedTag}>
-            <Icon
-              name="bookmarkFilled"
-              size={11}
-              color={theme.subtext}
-            />
-            <Text
-              style={[styles.trustText, { color: theme.subtext }]}
-            >
-              Saved
-            </Text>
-          </View>
+        {onToggleSaved ? (
+          saved && (
+            <View style={styles.savedTag}>
+              <Icon
+                name="bookmarkFilled"
+                size={11}
+                color={theme.subtext}
+              />
+              <Text
+                style={[styles.trustText, { color: theme.subtext }]}
+              >
+                Saved
+              </Text>
+            </View>
+          )
+        ) : (
+          <Text
+            style={[
+              styles.trustText,
+              styles.trustCity,
+              { color: theme.subtext },
+            ]}
+          >
+            {city}
+          </Text>
         )}
       </View>
     </TouchableOpacity>
@@ -207,9 +223,12 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    fontFamily: Fonts.semibold,
-    fontSize: 15,
-    lineHeight: 19,
+    fontFamily: Fonts.bold,
+    fontSize: 14.5,
+    lineHeight: 18,
+  },
+  chevron: {
+    marginTop: 9,
   },
   category: {
     fontFamily: Fonts.body,
@@ -217,9 +236,10 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   bookmarkButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 9,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -232,7 +252,7 @@ const styles = StyleSheet.create({
   address: {
     flex: 1,
     fontFamily: Fonts.body,
-    fontSize: 12,
+    fontSize: 11.5,
     lineHeight: 16,
   },
   amenities: {
@@ -258,10 +278,14 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingTop: 9,
     borderTopWidth: 1,
+    borderStyle: 'dashed',
   },
   trustText: {
     fontFamily: Fonts.semibold,
-    fontSize: 11,
+    fontSize: 10.5,
+  },
+  trustCity: {
+    marginLeft: 'auto',
   },
   savedTag: {
     flexDirection: 'row',

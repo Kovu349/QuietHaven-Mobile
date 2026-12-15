@@ -5,6 +5,7 @@ export const Colors = {
   light: {
     text: '#202A2E',
     subtext: '#5E686E',
+    faint: '#7C868A',
     background: '#EFEFEC',
     card: '#FFFFFF',
     primary: '#2F6F5E',
@@ -20,6 +21,7 @@ export const Colors = {
   dark: {
     text: '#F3F4F1',
     subtext: '#A7B0B2',
+    faint: '#7D898B',
     background: '#121817',
     card: '#1C2523',
     primary: '#8FD3BE',

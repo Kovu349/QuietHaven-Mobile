@@ -110,6 +110,11 @@ export default function SavedScreen() {
         </View>
       )}
 
+      <View style={styles.sectionHeader}>
+        <Text style={[styles.sectionTitle, { color: theme.text }]}>
+          Why save?
+        </Text>
+      </View>
       <View
         style={[
           styles.whyCard,
@@ -119,9 +124,6 @@ export default function SavedScreen() {
           },
         ]}
       >
-        <Text style={[styles.whyTitle, { color: theme.text }]}>
-          Why save?
-        </Text>
         <Text style={[styles.whyText, { color: theme.subtext }]}>
           Saved places stay on this device. No account needed.
         </Text>
@@ -144,32 +146,33 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: Fonts.body,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13.5,
+    lineHeight: 19.6,
     marginTop: 6,
-    marginBottom: 8,
+    marginBottom: 17,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-    marginTop: 20,
-    marginBottom: 10,
+    marginTop: 23,
+    marginBottom: 11,
   },
   sectionTitle: {
-    fontFamily: Fonts.display,
+    fontFamily: Fonts.displayBold,
     fontSize: 17,
+    letterSpacing: -0.2,
   },
   count: {
     fontFamily: Fonts.semibold,
-    fontSize: 12,
+    fontSize: 10.5,
   },
   empty: {
     alignItems: 'center',
     borderWidth: 1,
     borderRadius: 16,
-    padding: 28,
-    marginTop: 20,
+    paddingVertical: 34,
+    paddingHorizontal: 18,
   },
   emptyIcon: {
     width: 52,
@@ -180,25 +183,25 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   emptyTitle: {
-    fontFamily: Fonts.semibold,
-    fontSize: 15,
+    fontFamily: Fonts.bold,
+    fontSize: 14,
   },
   emptyText: {
     fontFamily: Fonts.body,
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 11.5,
+    lineHeight: 17.25,
     textAlign: 'center',
     marginTop: 5,
     marginBottom: 16,
   },
   emptyButton: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 12,
   },
   emptyButtonText: {
     fontFamily: Fonts.bold,
-    fontSize: 13,
+    fontSize: 12,
   },
   whyCard: {
     borderWidth: 1,
@@ -206,14 +209,9 @@ const styles = StyleSheet.create({
     padding: 14,
     marginTop: 22,
   },
-  whyTitle: {
-    fontFamily: Fonts.semibold,
-    fontSize: 13,
-  },
   whyText: {
     fontFamily: Fonts.body,
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 4,
+    fontSize: 12.5,
+    lineHeight: 19.4,
   },
 });

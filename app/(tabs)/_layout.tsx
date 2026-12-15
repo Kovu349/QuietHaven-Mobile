@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '../../components/Icon';
 import { Fonts } from '../../constants/Typography';
@@ -6,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 
 export default function TabLayout() {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const resolveColor = (color: unknown) =>
     typeof color === 'string' ? color : theme.subtext;
 
@@ -24,11 +26,14 @@ export default function TabLayout() {
           backgroundColor: theme.card,
           borderTopWidth: 1,
           borderTopColor: theme.border,
+          height: 64 + insets.bottom,
+          paddingTop: 10,
+          paddingBottom: insets.bottom + 4,
         },
 
         tabBarLabelStyle: {
           fontFamily: Fonts.semibold,
-          fontSize: 12,
+          fontSize: 10.5,
         },
       }}
     >

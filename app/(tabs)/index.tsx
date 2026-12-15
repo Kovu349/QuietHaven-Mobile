@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -139,7 +140,7 @@ export default function DiscoverScreen() {
       >
         <Icon name="search" size={20} color={theme.subtext} />
         <TextInput
-          placeholder="Search places or addresses"
+          placeholder="Search places, cities, or addresses"
           placeholderTextColor={theme.subtext}
           value={search}
           onChangeText={setSearch}
@@ -175,7 +176,8 @@ export default function DiscoverScreen() {
           Places in DFW
         </Text>
         <Text style={[styles.resultCount, { color: theme.subtext }]}>
-          {filteredLocations.length}
+          {filteredLocations.length}{' '}
+          {filteredLocations.length === 1 ? 'place' : 'places'}
         </Text>
       </View>
 
@@ -188,9 +190,50 @@ export default function DiscoverScreen() {
           />
         ))
       ) : (
-        <Text style={[styles.emptyText, { color: theme.subtext }]}>
-          No locations match your search.
-        </Text>
+        <View
+          style={[
+            styles.empty,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.emptyIcon,
+              { backgroundColor: theme.brandSoft },
+            ]}
+          >
+            <Icon name="search" size={24} color={theme.brand} />
+          </View>
+          <Text style={[styles.emptyTitle, { color: theme.text }]}>
+            No places match
+          </Text>
+          <Text style={[styles.emptyText, { color: theme.subtext }]}>
+            Try another activity, or clear your search and start again.
+          </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={[
+              styles.emptyButton,
+              { backgroundColor: theme.brand },
+            ]}
+            onPress={() => {
+              setSearch('');
+              setActiveActivity('all');
+            }}
+          >
+            <Text
+              style={[
+                styles.emptyButtonText,
+                { color: theme.onBrand },
+              ]}
+            >
+              Clear filters
+            </Text>
+          </TouchableOpacity>
+        </View>
       )}
     </ScrollView>
   );
@@ -219,7 +262,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 999,
-    marginTop: 8,
+    marginTop: 18,
   },
   areaText: {
     fontFamily: Fonts.bold,
@@ -229,37 +272,39 @@ const styles = StyleSheet.create({
   heading: {
     fontFamily: Fonts.displayBold,
     fontSize: 30,
+    lineHeight: 32.4,
     letterSpacing: -0.6,
+    marginBottom: 6,
   },
   introduction: {
     fontFamily: Fonts.body,
-    fontSize: 15,
-    lineHeight: 21,
-    marginTop: 8,
+    fontSize: 13.5,
+    lineHeight: 19.6,
+    marginBottom: 17,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 45,
+    height: 46,
     paddingHorizontal: 12,
     borderWidth: 1,
     borderRadius: 14,
-    marginTop: 20,
   },
   input: {
     flex: 1,
     marginLeft: 10,
     fontFamily: Fonts.body,
+    fontSize: 13.5,
   },
   filters: {
     paddingTop: 12,
-    paddingBottom: 2,
+    paddingBottom: 4,
   },
   microNoteRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 5,
-    marginTop: 10,
+    marginTop: 8,
   },
   microNote: {
     flex: 1,
@@ -273,19 +318,50 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sectionTitle: {
-    fontFamily: Fonts.display,
+    fontFamily: Fonts.displayBold,
     fontSize: 17,
-    marginTop: 24,
-    marginBottom: 12,
+    letterSpacing: -0.2,
+    marginTop: 23,
+    marginBottom: 11,
   },
   resultCount: {
     fontFamily: Fonts.semibold,
-    fontSize: 12,
+    fontSize: 10.5,
+  },
+  empty: {
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingVertical: 34,
+    paddingHorizontal: 18,
+  },
+  emptyIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  emptyTitle: {
+    fontFamily: Fonts.bold,
+    fontSize: 14,
   },
   emptyText: {
     fontFamily: Fonts.body,
-    fontSize: 14,
+    fontSize: 11.5,
+    lineHeight: 17,
     textAlign: 'center',
-    paddingVertical: 24,
+    marginTop: 5,
+    marginBottom: 16,
+  },
+  emptyButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    borderRadius: 12,
+  },
+  emptyButtonText: {
+    fontFamily: Fonts.bold,
+    fontSize: 12,
   },
 });
