@@ -205,6 +205,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     marginBottom: 10,
+    shadowColor: '#202A2E',
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
   header: {
     flexDirection: 'row',
@@ -265,6 +270,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderWidth: 1,
+    borderStyle: 'dashed',
     borderRadius: 8,
   },
   moreText: {

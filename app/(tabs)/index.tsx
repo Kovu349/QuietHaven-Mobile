@@ -146,6 +146,17 @@ export default function DiscoverScreen() {
           onChangeText={setSearch}
           style={[styles.input, { color: theme.text }]}
         />
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel="Clear search"
+          onPress={() => setSearch('')}
+          style={[
+            styles.clearButton,
+            { backgroundColor: theme.background },
+          ]}
+        >
+          <Icon name="x" size={13} color={theme.subtext} />
+        </TouchableOpacity>
       </View>
 
       <ScrollView
@@ -295,6 +306,13 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontFamily: Fonts.body,
     fontSize: 13.5,
+  },
+  clearButton: {
+    width: 22,
+    height: 22,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   filters: {
     paddingTop: 12,

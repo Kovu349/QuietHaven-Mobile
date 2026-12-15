@@ -19,12 +19,18 @@ import { useTheme } from '../../hooks/useTheme';
 export default function SavedScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { saved, toggleSaved } = useSavedLocations();
+  const { saved, savedVersions, toggleSaved } = useSavedLocations();
 
   const savedLocations = saved.flatMap((id) => {
     const location = locations.find((item) => item.id === id);
     return location ? [location] : [];
   });
+
+  const updatedCount = savedLocations.filter(
+    (location) =>
+      savedVersions[location.id] !== undefined &&
+      savedVersions[location.id] !== location.lastVerified
+  ).length;
 
   return (
     <ScrollView
@@ -56,12 +62,33 @@ export default function SavedScreen() {
             </Text>
           </View>
 
+          {updatedCount > 0 && (
+            <View
+              style={[
+                styles.updateBanner,
+                {
+                  backgroundColor: theme.amberSoft,
+                  borderColor: theme.amber,
+                },
+              ]}
+            >
+              <Icon name="clock" size={13} color={theme.amber} />
+              <Text style={[styles.updateText, { color: theme.amber }]}>
+                {updatedCount === 1
+                  ? 'One saved place has new details.'
+                  : `${updatedCount} saved places have new details.`}
+              </Text>
+            </View>
+          )}
+
           {savedLocations.map((location) => (
             <LocationCard
               key={location.id}
               location={location}
               saved
-              onToggleSaved={() => toggleSaved(location.id)}
+              onToggleSaved={() =>
+                toggleSaved(location.id, location.lastVerified)
+              }
               onPress={() => router.push(`/location/${location.id}`)}
             />
           ))}
@@ -125,7 +152,8 @@ export default function SavedScreen() {
         ]}
       >
         <Text style={[styles.whyText, { color: theme.subtext }]}>
-          Saved places stay on this device. No account needed.
+          Saved places stay on this device and will show when their
+          details change. No account needed.
         </Text>
       </View>
     </ScrollView>
@@ -203,11 +231,25 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.bold,
     fontSize: 12,
   },
+  updateBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    padding: 10,
+    borderWidth: 1,
+    borderRadius: 10,
+    marginBottom: 10,
+  },
+  updateText: {
+    flex: 1,
+    fontFamily: Fonts.semibold,
+    fontSize: 11,
+    lineHeight: 15,
+  },
   whyCard: {
     borderWidth: 1,
     borderRadius: 14,
     padding: 14,
-    marginTop: 22,
   },
   whyText: {
     fontFamily: Fonts.body,

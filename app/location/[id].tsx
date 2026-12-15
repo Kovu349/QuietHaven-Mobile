@@ -149,6 +149,16 @@ export default function LocationDetailsScreen() {
         <Text style={[styles.trustText, { color: theme.chipText }]}>
           Hours checked {formatCheckedDate(location.lastVerified)}
         </Text>
+        <TouchableOpacity
+          accessibilityRole="button"
+          style={styles.trustLink}
+          onPress={() => router.push('/more')}
+        >
+          <Text style={[styles.trustLinkText, { color: theme.chipText }]}>
+            How we verify
+          </Text>
+          <Icon name="arrowUpRight" size={10} color={theme.chipText} />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.actions}>
@@ -176,13 +186,13 @@ export default function LocationDetailsScreen() {
           style={[
             styles.secondaryButton,
             {
-              backgroundColor: saved
-                ? theme.brandSoft
-                : theme.card,
-              borderColor: saved ? 'transparent' : theme.brand,
+              backgroundColor: theme.card,
+              borderColor: theme.brand,
             },
           ]}
-          onPress={() => toggleSaved(location.id)}
+          onPress={() =>
+            toggleSaved(location.id, location.lastVerified)
+          }
         >
           <Icon
             name={saved ? 'bookmarkFilled' : 'bookmark'}
@@ -510,6 +520,17 @@ const styles = StyleSheet.create({
   trustText: {
     fontFamily: Fonts.semibold,
     fontSize: 10.5,
+  },
+  trustLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    marginLeft: 'auto',
+  },
+  trustLinkText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 10,
+    textDecorationLine: 'underline',
   },
   actions: {
     flexDirection: 'row',

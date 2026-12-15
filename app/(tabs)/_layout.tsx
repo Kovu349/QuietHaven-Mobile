@@ -44,7 +44,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="compass"
-              size={24}
+              size={21}
               color={resolveColor(color)}
             />
           ),
@@ -58,7 +58,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="bookmark"
-              size={24}
+              size={21}
               color={resolveColor(color)}
             />
           ),
@@ -72,7 +72,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="more"
-              size={24}
+              size={21}
               color={resolveColor(color)}
             />
           ),
