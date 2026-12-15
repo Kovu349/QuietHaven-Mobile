@@ -1,11 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  Animated,
-  KeyboardAvoidingView,
   Linking,
-  Modal,
-  Platform,
   ScrollView,
   Share,
   StyleSheet,
@@ -18,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AmenityChip } from '../../components/AmenityChip';
 import { Icon, type IconName } from '../../components/Icon';
+import { Sheet } from '../../components/Sheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
@@ -470,86 +467,6 @@ function FactRow({
   );
 }
 
-type SheetProps = {
-  visible: boolean;
-  onClose: () => void;
-  children: React.ReactNode;
-};
-
-function Sheet({ visible, onClose, children }: SheetProps) {
-  const theme = useTheme();
-  const [mounted, setMounted] = useState(visible);
-  const progress = React.useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (visible) {
-      setMounted(true);
-      Animated.timing(progress, {
-        toValue: 1,
-        duration: 240,
-        useNativeDriver: true,
-      }).start();
-      return;
-    }
-
-    if (!mounted) return;
-
-    Animated.timing(progress, {
-      toValue: 0,
-      duration: 180,
-      useNativeDriver: true,
-    }).start(({ finished }) => {
-      if (finished) setMounted(false);
-    });
-  }, [visible, mounted, progress]);
-
-  const translateY = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [420, 0],
-  });
-
-  return (
-    <Modal
-      visible={mounted}
-      animationType="none"
-      transparent
-      onRequestClose={onClose}
-    >
-      <View style={styles.sheetLayer}>
-        <Animated.View
-          style={[styles.sheetBackdrop, { opacity: progress }]}
-        >
-          <TouchableOpacity
-            activeOpacity={1}
-            accessibilityLabel="Close"
-            onPress={onClose}
-            style={styles.sheetBackdropTouch}
-          />
-        </Animated.View>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.sheetKeyboard}
-        >
-          <Animated.View
-            style={[
-              styles.sheet,
-              {
-                backgroundColor: theme.card,
-                transform: [{ translateY }],
-              },
-            ]}
-          >
-            <View
-              style={[styles.sheetGrip, { backgroundColor: theme.border }]}
-            />
-            {children}
-          </Animated.View>
-        </KeyboardAvoidingView>
-      </View>
-    </Modal>
-  );
-}
-
 type OptionGroupProps = {
   label: string;
   options: string[];
@@ -626,9 +543,7 @@ function ConditionsSheet({
   const [outlets, setOutlets] = useState<string | null>(null);
   const [note, setNote] = useState('');
 
-  useEffect(() => {
-    if (!visible) return;
-
+  const close = () => {
     setNoise(null);
     setCrowd(null);
     setSeating(null);
@@ -636,9 +551,8 @@ function ConditionsSheet({
     setWifi(null);
     setOutlets(null);
     setNote('');
-  }, [visible]);
-
-  const close = () => onClose();
+    onClose();
+  };
 
   const canShare = Boolean(noise || crowd || seating);
 
@@ -787,11 +701,10 @@ function ListingSheet({
 
   const canSend = text.trim().length > 0;
 
-  useEffect(() => {
-    if (visible) setText('');
-  }, [visible]);
-
-  const close = () => onClose();
+  const close = () => {
+    setText('');
+    onClose();
+  };
 
   const send = () => {
     if (!canSend) return;
@@ -1121,39 +1034,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: Fonts.semibold,
     fontSize: 14.3,
-  },
-  sheetLayer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  sheetBackdrop: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(20, 28, 26, 0.45)',
-  },
-  sheetBackdropTouch: {
-    flex: 1,
-  },
-  sheetKeyboard: {
-    width: '100%',
-  },
-  sheet: {
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 24,
-    maxHeight: '88%',
-  },
-  sheetGrip: {
-    width: 38,
-    height: 4,
-    borderRadius: 2,
-    alignSelf: 'center',
-    marginBottom: 14,
   },
   sheetHeader: {
     flexDirection: 'row',

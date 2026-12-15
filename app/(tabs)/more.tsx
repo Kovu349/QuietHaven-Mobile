@@ -1,11 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import {
-  Modal,
   ScrollView,
   Share,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
 import { Icon, type IconName } from '../../components/Icon';
+import { Sheet } from '../../components/Sheet';
 import { Fonts } from '../../constants/Typography';
 import { useTheme } from '../../hooks/useTheme';
 import { useThemePreference } from '../../hooks/ThemeProvider';
@@ -27,6 +28,10 @@ const themeOptions = [
 export default function MoreScreen() {
   const [aboutVisible, setAboutVisible] = useState(false);
   const [verifyVisible, setVerifyVisible] = useState(false);
+  const [suggestVisible, setSuggestVisible] = useState(false);
+  const [suggestName, setSuggestName] = useState('');
+  const [suggestAddress, setSuggestAddress] = useState('');
+  const [suggestWhy, setSuggestWhy] = useState('');
   const theme = useTheme();
   const { preference, setPreference } = useThemePreference();
   const insets = useSafeAreaInsets();
@@ -56,12 +61,26 @@ export default function MoreScreen() {
     );
   };
 
-  const suggestPlace = () => {
-    openSupportEmail(
-      'QuietHaven place suggestion',
-      'Place name:\n\nAddress or city:\n\nWhy should we add it?\n'
-    );
+  const closeSuggest = () => {
+    setSuggestVisible(false);
+    setSuggestName('');
+    setSuggestAddress('');
+    setSuggestWhy('');
   };
+
+  const submitSuggestion = () => {
+    const lines = [
+      `Place: ${suggestName.trim()}`,
+      `Address or city: ${suggestAddress.trim()}`,
+    ];
+
+    if (suggestWhy.trim()) lines.push('', `Why: ${suggestWhy.trim()}`);
+
+    openSupportEmail('QuietHaven place suggestion', lines.join('\n'));
+    closeSuggest();
+  };
+
+  const canSuggest = suggestName.trim().length > 0;
 
   const sendFeedback = () => {
     openSupportEmail('QuietHaven feedback');
@@ -149,7 +168,7 @@ export default function MoreScreen() {
         <ActionRow
           icon="plus"
           label="Suggest a place"
-          onPress={suggestPlace}
+          onPress={() => setSuggestVisible(true)}
           theme={theme}
         />
       </View>
@@ -189,175 +208,216 @@ export default function MoreScreen() {
         />
       </View>
 
-      <Modal
-        visible={showVerify}
-        animationType="slide"
-        transparent
-        onRequestClose={closeVerify}
-      >
-        <View style={styles.modalOverlay}>
-          <View
-            style={[
-              styles.modalContent,
-              {
-                backgroundColor: theme.card,
-                borderColor: theme.border,
-              },
-            ]}
-          >
-            <ScrollView
-              contentContainerStyle={styles.modalScrollContent}
-              showsVerticalScrollIndicator={false}
+      <Sheet visible={showVerify} onClose={closeVerify}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.modalHeader}>
+            <Text style={[styles.modalTitle, { color: theme.text }]}>
+              How we verify
+            </Text>
+            <TouchableOpacity
+              accessibilityLabel="Close How we verify"
+              onPress={closeVerify}
+              style={styles.closeIconButton}
             >
-              <View style={styles.modalHeader}>
-                <Text style={[styles.modalTitle, { color: theme.text }]}>
-                  How we verify
-                </Text>
-                <TouchableOpacity
-                  accessibilityLabel="Close How we verify"
-                  onPress={closeVerify}
-                  style={styles.closeIconButton}
-                >
-                  <Icon name="x" size={24} color={theme.subtext} />
-                </TouchableOpacity>
-              </View>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                QuietHaven separates what we know from what people
-                report.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                <Text style={styles.modalStrong}>Verified{'\n'}</Text>
-                Checked against an official source or in person, with
-                the date and source recorded.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                <Text style={styles.modalStrong}>
-                  Not recently verified{'\n'}
-                </Text>
-                No recent check. Details may have changed since the
-                last one.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                <Text style={styles.modalStrong}>
-                  Community report{'\n'}
-                </Text>
-                What someone saw recently. Reports expire after a few
-                hours so old conditions never look current.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                <Text style={styles.modalStrong}>Sponsored{'\n'}</Text>
-                Paid placement, always labeled. It never changes
-                whether a place is a good fit.
-              </Text>
-
-              <TouchableOpacity
-                style={[
-                  styles.closeButton,
-                  { backgroundColor: theme.brand },
-                ]}
-                onPress={closeVerify}
-              >
-                <Text
-                  style={[
-                    styles.closeButtonText,
-                    { color: theme.onBrand },
-                  ]}
-                >
-                  Close
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
+              <Icon name="x" size={24} color={theme.subtext} />
+            </TouchableOpacity>
           </View>
-        </View>
-      </Modal>
 
-      <Modal
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            QuietHaven separates what we know from what people
+            report.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            <Text style={styles.modalStrong}>Verified{'\n'}</Text>
+            Checked against an official source or in person, with
+            the date and source recorded.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            <Text style={styles.modalStrong}>
+              Not recently verified{'\n'}
+            </Text>
+            No recent check. Details may have changed since the
+            last one.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            <Text style={styles.modalStrong}>
+              Community report{'\n'}
+            </Text>
+            What someone saw recently. Reports expire after a few
+            hours so old conditions never look current.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            <Text style={styles.modalStrong}>Sponsored{'\n'}</Text>
+            Paid placement, always labeled. It never changes
+            whether a place is a good fit.
+          </Text>
+
+          <TouchableOpacity
+            style={[styles.closeButton, { backgroundColor: theme.brand }]}
+            onPress={closeVerify}
+          >
+            <Text
+              style={[styles.closeButtonText, { color: theme.onBrand }]}
+            >
+              Close
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </Sheet>
+
+      <Sheet
         visible={aboutVisible}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setAboutVisible(false)}
+        onClose={() => setAboutVisible(false)}
       >
-        <View style={styles.modalOverlay}>
-          <View
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.modalHeader}>
+            <Text style={[styles.modalTitle, { color: theme.text }]}>
+              About QuietHaven
+            </Text>
+            <TouchableOpacity
+              accessibilityLabel="Close About QuietHaven"
+              onPress={() => setAboutVisible(false)}
+              style={styles.closeIconButton}
+            >
+              <Icon name="x" size={24} color={theme.subtext} />
+            </TouchableOpacity>
+          </View>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            QuietHaven helps you decide where to study, work, read, or
+            meet across Dallas–Fort Worth. It is built for students,
+            remote workers, and anyone who needs a reliable place to
+            focus.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            We separate what has been checked from what the community
+            reports, and we say when we don&apos;t know instead of
+            guessing.
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.text }]}>
+            What&apos;s inside:{'\n'}
+            • Libraries, coffee shops, and campus spaces{'\n'}
+            • Weekly hours and reported amenities{'\n'}
+            • How recently each listing was checked{'\n'}
+            • Directions and official website links
+          </Text>
+
+          <Text style={[styles.modalText, { color: theme.subtext }]}>
+            Saved places and community condition reports are coming next.
+          </Text>
+
+          <Text style={[styles.versionText, { color: theme.subtext }]}>
+            Version 1.0
+          </Text>
+
+          <TouchableOpacity
+            style={[styles.closeButton, { backgroundColor: theme.brand }]}
+            onPress={() => setAboutVisible(false)}
+          >
+            <Text
+              style={[styles.closeButtonText, { color: theme.onBrand }]}
+            >
+              Close
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </Sheet>
+
+      <Sheet visible={suggestVisible} onClose={closeSuggest}>
+        <View style={styles.modalHeader}>
+          <Text style={[styles.modalTitle, { color: theme.text }]}>
+            Suggest a place
+          </Text>
+          <TouchableOpacity
+            accessibilityLabel="Close Suggest a place"
+            onPress={closeSuggest}
+            style={styles.closeIconButton}
+          >
+            <Icon name="x" size={24} color={theme.subtext} />
+          </TouchableOpacity>
+        </View>
+
+        <Text style={[styles.modalText, { color: theme.text }]}>
+          Know a good study spot we&apos;re missing? Tell us about it.
+        </Text>
+
+        <TextInput
+          value={suggestName}
+          onChangeText={setSuggestName}
+          placeholder="Place name"
+          placeholderTextColor={theme.subtext}
+          style={[
+            styles.sheetInput,
+            {
+              color: theme.text,
+              borderColor: theme.border,
+              backgroundColor: theme.background,
+            },
+          ]}
+        />
+        <TextInput
+          value={suggestAddress}
+          onChangeText={setSuggestAddress}
+          placeholder="Address or city"
+          placeholderTextColor={theme.subtext}
+          style={[
+            styles.sheetInput,
+            {
+              color: theme.text,
+              borderColor: theme.border,
+              backgroundColor: theme.background,
+            },
+          ]}
+        />
+        <TextInput
+          value={suggestWhy}
+          onChangeText={setSuggestWhy}
+          placeholder="Why should we add it? (optional)"
+          placeholderTextColor={theme.subtext}
+          multiline
+          style={[
+            styles.sheetTextarea,
+            {
+              color: theme.text,
+              borderColor: theme.border,
+              backgroundColor: theme.background,
+            },
+          ]}
+        />
+
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canSuggest }}
+          style={[
+            styles.closeButton,
+            {
+              backgroundColor: canSuggest
+                ? theme.brand
+                : theme.brandSoft,
+            },
+          ]}
+          onPress={submitSuggestion}
+        >
+          <Text
             style={[
-              styles.modalContent,
+              styles.closeButtonText,
               {
-                backgroundColor: theme.card,
-                borderColor: theme.border,
+                color: canSuggest
+                  ? theme.onBrand
+                  : theme.chipText,
               },
             ]}
           >
-            <ScrollView
-              contentContainerStyle={styles.modalScrollContent}
-              showsVerticalScrollIndicator={false}
-            >
-              <View style={styles.modalHeader}>
-                <Text style={[styles.modalTitle, { color: theme.text }]}>
-                  About QuietHaven
-                </Text>
-                <TouchableOpacity
-                  accessibilityLabel="Close About QuietHaven"
-                  onPress={() => setAboutVisible(false)}
-                  style={styles.closeIconButton}
-                >
-                  <Icon name="x" size={24} color={theme.subtext} />
-                </TouchableOpacity>
-              </View>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                QuietHaven helps you decide where to study, work, read, or
-                meet across Dallas–Fort Worth. It is built for students,
-                remote workers, and anyone who needs a reliable place to
-                focus.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                We separate what has been checked from what the community
-                reports, and we say when we don&apos;t know instead of
-                guessing.
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.text }]}>
-                What&apos;s inside:{'\n'}
-                • Libraries, coffee shops, and campus spaces{'\n'}
-                • Weekly hours and reported amenities{'\n'}
-                • How recently each listing was checked{'\n'}
-                • Directions and official website links
-              </Text>
-
-              <Text style={[styles.modalText, { color: theme.subtext }]}>
-                Saved places and community condition reports are coming next.
-              </Text>
-
-              <Text style={[styles.versionText, { color: theme.subtext }]}>
-                Version 1.0
-              </Text>
-
-              <TouchableOpacity
-                style={[
-                  styles.closeButton,
-                  { backgroundColor: theme.brand },
-                ]}
-                onPress={() => setAboutVisible(false)}
-              >
-                <Text
-                  style={[
-                    styles.closeButtonText,
-                    { color: theme.onBrand },
-                  ]}
-                >
-                  Close
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
+            Submit suggestion
+          </Text>
+        </TouchableOpacity>
+      </Sheet>
     </ScrollView>
   );
 }
@@ -493,22 +553,22 @@ const styles = StyleSheet.create({
   modalStrong: {
     fontFamily: Fonts.semibold,
   },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-  },
-  modalContent: {
-    width: '100%',
-    maxHeight: '85%',
+  sheetInput: {
     borderWidth: 1,
-    borderRadius: 20,
-    overflow: 'hidden',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 9,
+    fontFamily: Fonts.body,
+    fontSize: 13.8,
   },
-  modalScrollContent: {
-    padding: 24,
+  sheetTextarea: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    minHeight: 88,
+    marginBottom: 9,
+    fontFamily: Fonts.body,
+    fontSize: 13.8,
   },
   modalHeader: {
     flexDirection: 'row',
