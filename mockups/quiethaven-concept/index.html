@@ -690,7 +690,7 @@
       </div>
 
       <div class="note-card note-card--quiet">
-        <strong>Dec 14, 2026 data pass:</strong> all 15 listings were checked against official sources for identity and weekly hours. Four needed address corrections. Live conditions cannot be verified remotely, so they stay community-reported with an expiry. Community report states are shown as they will appear once reports have a backend; the shipped app currently emails reports.
+        <strong>Dec 14, 2026 data pass:</strong> all 15 listings were checked against official sources for identity and weekly hours. Four needed address corrections. Live conditions cannot be verified remotely, so they stay community-reported with an expiry. Reports are submitted to the QuietHaven backend and expire automatically after three hours.
       </div>
     </aside>
   </main>
@@ -951,13 +951,9 @@
     const minutes = Math.max(0, Math.round((Date.now() - report.at) / 60000));
     if (minutes < 1) return 'just now';
     if (minutes < 60) return minutes + ' min ago';
-    return Math.round(minutes / 60) + ' hours ago';
-  }
-
-  function reportExpiry(report) {
-    const left = Math.max(0, 180 - Math.round((Date.now() - report.at) / 60000));
-    if (left < 60) return left + ' minutes';
-    return Math.round(left / 60) + ' hours';
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return hours + ' hr ago';
+    return Math.round(hours / 24) + ' d ago';
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1223,9 +1219,8 @@
               (report.seating ? '<span class="chip chip--sage">' + icon('seat', 12) + 'Seating: ' + cap(report.seating) + '</span>' : '') +
             '</div>' +
             '<div class="condition-meta">' + icon('clock', 11) +
-              (report.count > 1 ? report.count + ' recent reports · ' : '') +
-              (reportAge(report) === 'just now' ? 'reported just now' : 'last report ' + reportAge(report)) +
-              ' · expires in about ' + reportExpiry(report) + '</div>'
+              (report.count === 1 ? '1 report' : report.count + ' reports') +
+              ' · last ' + reportAge(report) + '</div>'
           : '<div class="condition-empty">' + icon('users', 18) + 'No recent reports. Conditions are unknown.</div>' +
             '<p class="micro-note">Be the first to share what it\'s like right now.</p>') +
         '<button class="btn btn--ghost btn--full" data-action="sheet" data-sheet="report" data-id="' + l.id + '">' + icon('plus', 14) + (report ? 'Update report' : 'Report conditions') + '</button>' +
@@ -1267,7 +1262,7 @@
           '<textarea class="textarea" rows="2" data-report-note placeholder="Anything else? (optional)">' + esc(d.note) + '</textarea>'
         : '') +
       '<button class="btn btn--primary btn--full' + (hasSelection ? '' : ' is-disabled') + '" data-action="submit-report" data-id="' + id + '">Share report</button>' +
-      '<p class="micro-note center">No account needed. Please only report what you can see.</p>';
+      '<p class="micro-note center">Reports are public and expire after 3 hours. Please only report what you can see.</p>';
   }
 
   function renderVerifySheet() {

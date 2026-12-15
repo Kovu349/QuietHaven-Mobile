@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Linking,
   ScrollView,
   Share,
@@ -24,13 +25,22 @@ import { openSupportEmail } from '../../lib/email';
 import {
   cityFromAddress,
   formatCheckedDate,
+  formatRelativeTime,
 } from '../../lib/format';
+import {
+  fetchLocationConditions,
+  submitConditionReport,
+  type LocationConditions,
+} from '../../lib/reports';
 
 // Lets the static web export render every location page, so /location/1
 // works on the deployed site as well as in the native app.
 export function generateStaticParams() {
   return locations.map((location) => ({ id: location.id }));
 }
+
+const cap = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
 
 const days = [
   ['monday', 'Monday'],
@@ -49,8 +59,29 @@ export default function LocationDetailsScreen() {
   const { isSaved, toggleSaved } = useSavedLocations();
   const [conditionsVisible, setConditionsVisible] = useState(false);
   const [listingVisible, setListingVisible] = useState(false);
+  const [conditions, setConditions] =
+    useState<LocationConditions | null>(null);
+  const [conditionsRefresh, setConditionsRefresh] = useState(0);
 
   const location = locations.find((item) => item.id === id);
+
+  useEffect(() => {
+    if (!location) return;
+
+    let active = true;
+
+    fetchLocationConditions(location.slug)
+      .then((data) => {
+        if (active) setConditions(data);
+      })
+      .catch(() => {
+        if (active) setConditions(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [location, conditionsRefresh]);
 
   if (!location) {
     return (
@@ -226,15 +257,23 @@ export default function LocationDetailsScreen() {
         <FactRow
           icon="volume"
           label="Noise"
-          value="No recent reports"
-          muted
+          value={
+            conditions?.noise
+              ? `${cap(conditions.noise)} · ${formatRelativeTime(conditions.last_reported_at)}`
+              : 'No recent reports'
+          }
+          muted={!conditions?.noise}
           theme={theme}
         />
         <FactRow
           icon="users"
           label="Crowd"
-          value="No recent reports"
-          muted
+          value={
+            conditions?.crowd
+              ? `${cap(conditions.crowd)} · ${formatRelativeTime(conditions.last_reported_at)}`
+              : 'No recent reports'
+          }
+          muted={!conditions?.crowd}
           last
           theme={theme}
         />
@@ -318,25 +357,65 @@ export default function LocationDetailsScreen() {
             },
           ]}
         >
-          <View style={styles.conditionEmpty}>
-            <Icon name="users" size={18} color={theme.subtext} />
-            <Text
-              style={[
-                styles.conditionEmptyText,
-                { color: theme.subtext },
-              ]}
-            >
-              No recent reports. Conditions are unknown.
-            </Text>
-          </View>
-          <Text
-            style={[
-              styles.dataNote,
-              { color: theme.subtext, marginTop: 4 },
-            ]}
-          >
-            Be the first to share what it&apos;s like right now.
-          </Text>
+          {conditions ? (
+            <>
+              <View style={styles.conditionChips}>
+                {conditions.noise && (
+                  <ConditionChip
+                    icon="volume"
+                    label={`Noise: ${cap(conditions.noise)}`}
+                  />
+                )}
+                {conditions.crowd && (
+                  <ConditionChip
+                    icon="users"
+                    label={`Crowd: ${cap(conditions.crowd)}`}
+                  />
+                )}
+                {conditions.seating && (
+                  <ConditionChip
+                    icon="seat"
+                    label={`Seating: ${cap(conditions.seating)}`}
+                  />
+                )}
+              </View>
+              <View style={styles.conditionMeta}>
+                <Icon name="clock" size={11} color={theme.subtext} />
+                <Text
+                  style={[
+                    styles.conditionMetaText,
+                    { color: theme.subtext },
+                  ]}
+                >
+                  {conditions.report_count}{' '}
+                  {conditions.report_count === 1 ? 'report' : 'reports'} ·
+                  last {formatRelativeTime(conditions.last_reported_at)}
+                </Text>
+              </View>
+            </>
+          ) : (
+            <>
+              <View style={styles.conditionEmpty}>
+                <Icon name="users" size={18} color={theme.subtext} />
+                <Text
+                  style={[
+                    styles.conditionEmptyText,
+                    { color: theme.subtext },
+                  ]}
+                >
+                  No recent reports. Conditions are unknown.
+                </Text>
+              </View>
+              <Text
+                style={[
+                  styles.dataNote,
+                  { color: theme.subtext, marginTop: 4 },
+                ]}
+              >
+                Be the first to share what it&apos;s like right now.
+              </Text>
+            </>
+          )}
           <TouchableOpacity
             accessibilityRole="button"
             style={[styles.ghostButton, { borderColor: theme.border }]}
@@ -344,7 +423,7 @@ export default function LocationDetailsScreen() {
           >
             <Icon name="plus" size={14} color={theme.brand} />
             <Text style={[styles.ghostButtonText, { color: theme.brand }]}>
-              Report conditions
+              {conditions ? 'Update report' : 'Report conditions'}
             </Text>
           </TouchableOpacity>
         </View>
@@ -408,8 +487,8 @@ export default function LocationDetailsScreen() {
       <ConditionsSheet
         visible={conditionsVisible}
         onClose={() => setConditionsVisible(false)}
-        locationName={location.name}
-        address={location.address}
+        locationSlug={location.slug}
+        onSubmitted={() => setConditionsRefresh((value) => value + 1)}
       />
       <ListingSheet
         visible={listingVisible}
@@ -528,12 +607,19 @@ type ReportSheetProps = {
   address: string;
 };
 
+type ConditionsSheetProps = {
+  visible: boolean;
+  onClose: () => void;
+  locationSlug: string;
+  onSubmitted: () => void;
+};
+
 function ConditionsSheet({
   visible,
   onClose,
-  locationName,
-  address,
-}: ReportSheetProps) {
+  locationSlug,
+  onSubmitted,
+}: ConditionsSheetProps) {
   const theme = useTheme();
   const [noise, setNoise] = useState<string | null>(null);
   const [crowd, setCrowd] = useState<string | null>(null);
@@ -542,6 +628,8 @@ function ConditionsSheet({
   const [wifi, setWifi] = useState<string | null>(null);
   const [outlets, setOutlets] = useState<string | null>(null);
   const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const close = () => {
     setNoise(null);
@@ -556,27 +644,40 @@ function ConditionsSheet({
 
   const canShare = Boolean(noise || crowd || seating);
 
-  const share = () => {
-    if (!canShare) return;
+  const share = async () => {
+    if (!canShare || submitting) return;
 
-    const lines = [
-      `Listing: ${locationName}`,
-      `Address: ${address}`,
-      '',
-      `Noise: ${noise ?? 'Not reported'}`,
-      `Crowd: ${crowd ?? 'Not reported'}`,
-      `Seating: ${seating ?? 'Not reported'}`,
-    ];
+    setSubmitting(true);
+    setSubmitError(null);
 
-    if (wifi) lines.push(`Wi-Fi working: ${wifi}`);
-    if (outlets) lines.push(`Outlets working: ${outlets}`);
-    if (note.trim()) lines.push('', `Notes: ${note.trim()}`);
+    try {
+      await submitConditionReport({
+        locationSlug,
+        noise,
+        crowd,
+        seating,
+        wifiWorking:
+          wifi === 'Working' ? true : wifi === 'Not working' ? false : null,
+        outletsWorking:
+          outlets === 'Working'
+            ? true
+            : outlets === 'Not working'
+              ? false
+              : null,
+        note,
+      });
 
-    openSupportEmail(
-      `QuietHaven conditions: ${locationName}`,
-      lines.join('\n')
-    );
-    close();
+      close();
+      onSubmitted();
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Could not send the report.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -594,8 +695,7 @@ function ConditionsSheet({
         </TouchableOpacity>
       </View>
       <Text style={[styles.sheetSub, { color: theme.subtext }]}>
-        Takes about five seconds. Your email app opens with the report
-        filled in.
+        Takes about five seconds. Reports expire automatically.
       </Text>
 
       <OptionGroup
@@ -667,24 +767,37 @@ function ConditionsSheet({
 
       <TouchableOpacity
         accessibilityRole="button"
-        accessibilityState={{ disabled: !canShare }}
+        accessibilityState={{ disabled: !canShare || submitting }}
         onPress={share}
         style={[
           styles.sheetPrimary,
-          { backgroundColor: canShare ? theme.brand : theme.brandSoft },
+          {
+            backgroundColor:
+              canShare && !submitting ? theme.brand : theme.brandSoft,
+          },
         ]}
       >
-        <Text
-          style={[
-            styles.sheetPrimaryText,
-            { color: canShare ? theme.onBrand : theme.chipText },
-          ]}
-        >
-          Share report
-        </Text>
+        {submitting ? (
+          <ActivityIndicator color={theme.onBrand} />
+        ) : (
+          <Text
+            style={[
+              styles.sheetPrimaryText,
+              { color: canShare ? theme.onBrand : theme.chipText },
+            ]}
+          >
+            Share report
+          </Text>
+        )}
       </TouchableOpacity>
+      {submitError && (
+        <Text style={[styles.reportError, { color: theme.amber }]}>
+          {submitError}
+        </Text>
+      )}
       <Text style={[styles.sheetNote, { color: theme.subtext }]}>
-        No account needed. Please only report what you can see.
+        Reports are public and expire after 3 hours. Please only report
+        what you can see.
       </Text>
     </Sheet>
   );
@@ -767,6 +880,21 @@ function ListingSheet({
         </Text>
       </TouchableOpacity>
     </Sheet>
+  );
+}
+
+function ConditionChip({ icon, label }: { icon: IconName; label: string }) {
+  const theme = useTheme();
+
+  return (
+    <View
+      style={[styles.conditionChip, { backgroundColor: theme.brandSoft }]}
+    >
+      <Icon name={icon} size={12} color={theme.brand} />
+      <Text style={[styles.conditionChipText, { color: theme.chipText }]}>
+        {label}
+      </Text>
+    </View>
   );
 }
 
@@ -978,6 +1106,41 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.medium,
     fontSize: 13.8,
     lineHeight: 18.7,
+  },
+  conditionChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  conditionChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  conditionChipText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 11.6,
+  },
+  conditionMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginTop: 9,
+  },
+  conditionMetaText: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16,
+  },
+  reportError: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16,
+    marginTop: 10,
+    textAlign: 'center',
   },
   ghostButton: {
     flexDirection: 'row',
