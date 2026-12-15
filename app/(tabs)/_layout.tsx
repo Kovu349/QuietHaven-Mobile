@@ -1,11 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
+import { Icon } from '../../components/Icon';
 import { Fonts } from '../../constants/Typography';
 import { useTheme } from '../../hooks/useTheme';
 
 export default function TabLayout() {
   const theme = useTheme();
+  const resolveColor = (color: unknown) =>
+    typeof color === 'string' ? color : theme.subtext;
 
   return (
     <Tabs
@@ -35,10 +37,10 @@ export default function TabLayout() {
         options={{
           title: 'Discover',
           tabBarIcon: ({ color }) => (
-            <Ionicons
-              name="compass-outline"
+            <Icon
+              name="compass"
               size={24}
-              color={color == null || typeof color === 'number' ? theme.subtext : color}
+              color={resolveColor(color)}
             />
           ),
         }}
@@ -49,10 +51,10 @@ export default function TabLayout() {
         options={{
           title: 'Saved',
           tabBarIcon: ({ color }) => (
-            <Ionicons
-              name="bookmark-outline"
+            <Icon
+              name="bookmark"
               size={24}
-              color={color == null || typeof color === 'number' ? theme.subtext : color}
+              color={resolveColor(color)}
             />
           ),
         }}
@@ -63,10 +65,10 @@ export default function TabLayout() {
         options={{
           title: 'More',
           tabBarIcon: ({ color }) => (
-            <Ionicons
-              name="ellipsis-horizontal-outline"
+            <Icon
+              name="more"
               size={24}
-              color={color == null || typeof color === 'number' ? theme.subtext : color}
+              color={resolveColor(color)}
             />
           ),
         }}

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
 import {
@@ -10,6 +9,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Icon } from '../../components/Icon';
 import { LocationCard } from '../../components/LocationCard';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
@@ -82,11 +82,7 @@ export default function SavedScreen() {
               { backgroundColor: theme.brandSoft },
             ]}
           >
-            <Ionicons
-              name="bookmark-outline"
-              size={24}
-              color={theme.brand}
-            />
+            <Icon name="bookmark" size={24} color={theme.brand} />
           </View>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>
             Nothing saved yet

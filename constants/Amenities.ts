@@ -2,14 +2,10 @@
 // Order matches the concept mockup.
 export const Amenities = [
   { key: 'wifi', label: 'Wi-Fi', icon: 'wifi' },
-  { key: 'outlets', label: 'Outlets', icon: 'power-plug-outline' },
-  { key: 'restrooms', label: 'Restrooms', icon: 'toilet' },
-  { key: 'seating', label: 'Seating', icon: 'seat-outline' },
-  {
-    key: 'studyRooms',
-    label: 'Study rooms',
-    icon: 'book-open-page-variant-outline',
-  },
-  { key: 'parking', label: 'Parking', icon: 'parking' },
+  { key: 'outlets', label: 'Outlets', icon: 'plug' },
+  { key: 'restrooms', label: 'Restrooms', icon: 'restroom' },
+  { key: 'seating', label: 'Seating', icon: 'seat' },
+  { key: 'studyRooms', label: 'Study rooms', icon: 'book' },
+  { key: 'parking', label: 'Parking', icon: 'car' },
   { key: 'computers', label: 'Computers', icon: 'laptop' },
 ] as const;

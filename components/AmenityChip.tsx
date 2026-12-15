@@ -1,15 +1,15 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Fonts } from '../constants/Typography';
 import type { AmenityValue } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
-import { Fonts } from '../constants/Typography';
+import { Icon, type IconName } from './Icon';
 
 type AmenityChipProps = {
   label: string;
   value: AmenityValue;
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  icon: IconName;
   compact?: boolean;
 };
 
@@ -52,7 +52,7 @@ export function AmenityChip({
         },
       ]}
     >
-      <MaterialCommunityIcons
+      <Icon
         name={icon}
         size={compact ? 12 : 13}
         color={isAvailable ? theme.brand : theme.subtext}
@@ -89,8 +89,8 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   label: {
-    fontSize: 13,
     fontFamily: Fonts.semibold,
+    fontSize: 13,
   },
   compactLabel: {
     fontSize: 11,

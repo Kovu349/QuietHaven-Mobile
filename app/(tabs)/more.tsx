@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   Modal,
@@ -12,6 +11,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
+import { Icon, type IconName } from '../../components/Icon';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import { useTheme } from '../../hooks/useTheme';
@@ -105,21 +105,21 @@ export default function MoreScreen() {
         ]}
       >
         <ActionRow
-          icon="shield-outline"
+          icon="shield"
           label="How we verify"
           onPress={() => setVerifyVisible(true)}
           theme={theme}
         />
         <Divider color={theme.border} />
         <ActionRow
-          icon="flag-outline"
+          icon="flag"
           label="Report a wrong listing"
           onPress={reportListing}
           theme={theme}
         />
         <Divider color={theme.border} />
         <ActionRow
-          icon="add-circle-outline"
+          icon="plus"
           label="Suggest a place"
           onPress={suggestPlace}
           theme={theme}
@@ -140,21 +140,21 @@ export default function MoreScreen() {
         ]}
       >
         <ActionRow
-          icon="share-outline"
+          icon="share"
           label="Share QuietHaven"
           onPress={shareApp}
           theme={theme}
         />
         <Divider color={theme.border} />
         <ActionRow
-          icon="mail-outline"
+          icon="mail"
           label="Send feedback"
           onPress={sendFeedback}
           theme={theme}
         />
         <Divider color={theme.border} />
         <ActionRow
-          icon="information-circle-outline"
+          icon="info"
           label="About QuietHaven"
           onPress={() => setAboutVisible(true)}
           theme={theme}
@@ -168,11 +168,7 @@ export default function MoreScreen() {
         ]}
       >
         <View style={styles.coverageTitle}>
-          <Ionicons
-            name="location-outline"
-            size={12}
-            color={theme.brand}
-          />
+          <Icon name="pin" size={12} color={theme.brand} />
           <Text
             style={[
               styles.coverageLabel,
@@ -258,11 +254,7 @@ export default function MoreScreen() {
                   onPress={() => setVerifyVisible(false)}
                   style={styles.closeIconButton}
                 >
-                  <Ionicons
-                    name="close"
-                    size={24}
-                    color={theme.subtext}
-                  />
+                  <Icon name="x" size={24} color={theme.subtext} />
                 </TouchableOpacity>
               </View>
 
@@ -349,11 +341,7 @@ export default function MoreScreen() {
                   onPress={() => setAboutVisible(false)}
                   style={styles.closeIconButton}
                 >
-                  <Ionicons
-                    name="close"
-                    size={24}
-                    color={theme.subtext}
-                  />
+                  <Icon name="x" size={24} color={theme.subtext} />
                 </TouchableOpacity>
               </View>
 
@@ -413,7 +401,7 @@ export default function MoreScreen() {
 type Theme = ReturnType<typeof useTheme>;
 
 type ActionRowProps = {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   label: string;
   onPress: () => void;
   theme: Theme;
@@ -438,18 +426,14 @@ function ActionRow({
             { backgroundColor: theme.brandSoft },
           ]}
         >
-          <Ionicons
-            name={icon}
-            size={20}
-            color={theme.brand}
-          />
+          <Icon name={icon} size={20} color={theme.brand} />
         </View>
         <Text style={[styles.actionText, { color: theme.text }]}>
           {label}
         </Text>
       </View>
-      <Ionicons
-        name="chevron-forward"
+      <Icon
+        name="chevronRight"
         size={20}
         color={theme.subtext}
       />

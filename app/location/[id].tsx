@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import {
@@ -13,6 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AmenityChip } from '../../components/AmenityChip';
+import { Icon, type IconName } from '../../components/Icon';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
@@ -99,7 +99,7 @@ export default function LocationDetailsScreen() {
             },
           ]}
         >
-          <Ionicons name="chevron-back" size={20} color={theme.text} />
+          <Icon name="chevronLeft" size={20} color={theme.text} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -114,7 +114,7 @@ export default function LocationDetailsScreen() {
             },
           ]}
         >
-          <Ionicons name="share-outline" size={17} color={theme.text} />
+          <Icon name="share" size={17} color={theme.text} />
         </TouchableOpacity>
       </View>
 
@@ -127,11 +127,7 @@ export default function LocationDetailsScreen() {
       </Text>
 
       <View style={styles.addressRow}>
-        <Ionicons
-          name="location-outline"
-          size={14}
-          color={theme.subtext}
-        />
+        <Icon name="pin" size={14} color={theme.subtext} />
         <Text style={[styles.address, { color: theme.subtext }]}>
           {location.address}
         </Text>
@@ -143,11 +139,7 @@ export default function LocationDetailsScreen() {
           { backgroundColor: theme.brandSoft },
         ]}
       >
-        <Ionicons
-          name="shield-checkmark-outline"
-          size={13}
-          color={theme.brand}
-        />
+        <Icon name="shield" size={13} color={theme.brand} />
         <Text style={[styles.trustText, { color: theme.chipText }]}>
           Hours checked {formatCheckedDate(location.lastVerified)}
         </Text>
@@ -166,7 +158,7 @@ export default function LocationDetailsScreen() {
             )
           }
         >
-          <Ionicons name="navigate-outline" size={15} color={theme.onBrand} />
+          <Icon name="pin" size={15} color={theme.onBrand} />
           <Text style={[styles.buttonText, { color: theme.onBrand }]}>
             Directions
           </Text>
@@ -186,8 +178,8 @@ export default function LocationDetailsScreen() {
           ]}
           onPress={() => toggleSaved(location.id)}
         >
-          <Ionicons
-            name={saved ? 'bookmark' : 'bookmark-outline'}
+          <Icon
+            name={saved ? 'bookmarkFilled' : 'bookmark'}
             size={15}
             color={theme.brand}
           />
@@ -207,14 +199,14 @@ export default function LocationDetailsScreen() {
         ]}
       >
         <FactRow
-          icon="volume-medium-outline"
+          icon="volume"
           label="Noise"
           value="No recent reports"
           muted
           theme={theme}
         />
         <FactRow
-          icon="people-outline"
+          icon="users"
           label="Crowd"
           value="No recent reports"
           muted
@@ -258,7 +250,7 @@ export default function LocationDetailsScreen() {
         style={styles.linkRow}
         onPress={() => Linking.openURL(location.website)}
       >
-        <Ionicons name="open-outline" size={13} color={theme.brand} />
+        <Icon name="arrowUpRight" size={13} color={theme.brand} />
         <Text style={[styles.linkText, { color: theme.brand }]}>
           Official website · hours & details
         </Text>
@@ -281,6 +273,56 @@ export default function LocationDetailsScreen() {
         <Text style={[styles.dataNote, { color: theme.subtext }]}>
           Reported by the venue or community. Not independently checked.
         </Text>
+      </View>
+
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>
+            Right now
+          </Text>
+          <Text style={[styles.sectionCount, { color: theme.subtext }]}>
+            Community reports
+          </Text>
+        </View>
+        <View
+          style={[
+            styles.conditionCard,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            },
+          ]}
+        >
+          <View style={styles.conditionEmpty}>
+            <Icon name="users" size={18} color={theme.subtext} />
+            <Text
+              style={[
+                styles.conditionEmptyText,
+                { color: theme.subtext },
+              ]}
+            >
+              No recent reports. Conditions are unknown.
+            </Text>
+          </View>
+          <Text style={[styles.dataNote, { color: theme.subtext }]}>
+            Be the first to share what it&apos;s like right now.
+          </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={[styles.ghostButton, { borderColor: theme.border }]}
+            onPress={() =>
+              openSupportEmail(
+                `QuietHaven conditions: ${location.name}`,
+                `Listing: ${location.name}\nAddress: ${location.address}\n\nNoise:\nCrowd:\nSeating:\n\nAnything else?\n`
+              )
+            }
+          >
+            <Icon name="plus" size={14} color={theme.brand} />
+            <Text style={[styles.ghostButtonText, { color: theme.brand }]}>
+              Report conditions
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {location.notes && (
@@ -324,12 +366,12 @@ export default function LocationDetailsScreen() {
             )
           }
         >
-          <Ionicons name="flag-outline" size={18} color={theme.brand} />
+          <Icon name="flag" size={18} color={theme.brand} />
           <Text style={[styles.reportText, { color: theme.text }]}>
             Report a wrong listing
           </Text>
-          <Ionicons
-            name="chevron-forward"
+          <Icon
+            name="chevronRight"
             size={18}
             color={theme.subtext}
           />
@@ -340,7 +382,7 @@ export default function LocationDetailsScreen() {
 }
 
 type FactRowProps = {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   label: string;
   value: string;
   muted?: boolean;
@@ -365,7 +407,7 @@ function FactRow({
       ]}
     >
       <View style={styles.factLabelGroup}>
-        <Ionicons name={icon} size={14} color={theme.subtext} />
+        <Icon name={icon} size={14} color={theme.subtext} />
         <Text style={[styles.factLabel, { color: theme.subtext }]}>
           {label}
         </Text>
@@ -544,10 +586,49 @@ const styles = StyleSheet.create({
   section: {
     marginTop: 24,
   },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
   sectionTitle: {
     fontFamily: Fonts.display,
     fontSize: 18,
     marginBottom: 12,
+  },
+  sectionCount: {
+    fontFamily: Fonts.medium,
+    fontSize: 10.5,
+  },
+  conditionCard: {
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 14,
+  },
+  conditionEmpty: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  conditionEmptyText: {
+    flex: 1,
+    fontFamily: Fonts.medium,
+    fontSize: 12.5,
+    lineHeight: 17,
+  },
+  ghostButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    padding: 12,
+    borderWidth: 1,
+    borderRadius: 12,
+    marginTop: 4,
+  },
+  ghostButtonText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 13,
   },
   amenities: {
     flexDirection: 'row',

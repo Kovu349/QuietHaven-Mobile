@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
   StyleSheet,
@@ -8,12 +7,13 @@ import {
 
 import { Fonts } from '../constants/Typography';
 import { useTheme } from '../hooks/useTheme';
+import { Icon, type IconName } from './Icon';
 
 type FilterChipProps = {
   label: string;
   active: boolean;
   onPress: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
 };
 
 export function FilterChip({
@@ -42,7 +42,7 @@ export function FilterChip({
       ]}
     >
       {icon && (
-        <Ionicons
+        <Icon
           name={icon}
           size={13}
           color={active ? theme.card : theme.subtext}

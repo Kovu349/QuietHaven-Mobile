@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
   StyleSheet,
@@ -13,6 +12,7 @@ import type { Location } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
 import { cityFromAddress, formatCheckedDate } from '../lib/format';
 import { AmenityChip } from './AmenityChip';
+import { Icon, type IconName } from './Icon';
 
 type LocationCardProps = {
   location: Location;
@@ -21,10 +21,10 @@ type LocationCardProps = {
   onToggleSaved?: () => void;
 };
 
-function categoryIcon(category: string): keyof typeof Ionicons.glyphMap {
-  if (category === 'Coffee Shop') return 'cafe-outline';
-  if (category === 'Academic Library') return 'school-outline';
-  return 'library-outline';
+function categoryIcon(category: string): IconName {
+  if (category === 'Coffee Shop') return 'coffee';
+  if (category === 'Academic Library') return 'cap';
+  return 'library';
 }
 
 export function LocationCard({
@@ -62,7 +62,7 @@ export function LocationCard({
             { backgroundColor: theme.brandSoft },
           ]}
         >
-          <Ionicons
+          <Icon
             name={categoryIcon(location.category)}
             size={19}
             color={theme.brand}
@@ -95,15 +95,15 @@ export function LocationCard({
               { backgroundColor: theme.brandSoft },
             ]}
           >
-            <Ionicons
-              name={saved ? 'bookmark' : 'bookmark-outline'}
+            <Icon
+              name={saved ? 'bookmarkFilled' : 'bookmark'}
               size={15}
               color={theme.brand}
             />
           </TouchableOpacity>
         ) : (
-          <Ionicons
-            name="chevron-forward"
+          <Icon
+            name="chevronRight"
             size={16}
             color={theme.subtext}
           />
@@ -111,11 +111,7 @@ export function LocationCard({
       </View>
 
       <View style={styles.addressRow}>
-        <Ionicons
-          name="location-outline"
-          size={13}
-          color={theme.subtext}
-        />
+        <Icon name="pin" size={13} color={theme.subtext} />
         <Text style={[styles.address, { color: theme.subtext }]}>
           {location.address}
         </Text>
@@ -153,8 +149,8 @@ export function LocationCard({
           { borderTopColor: theme.border },
         ]}
       >
-        <Ionicons
-          name={checked ? 'shield-checkmark-outline' : 'shield-outline'}
+        <Icon
+          name="shield"
           size={13}
           color={checked ? theme.brand : theme.amber}
         />
@@ -170,8 +166,8 @@ export function LocationCard({
         </Text>
         {saved && (
           <View style={styles.savedTag}>
-            <Ionicons
-              name="bookmark"
+            <Icon
+              name="bookmarkFilled"
               size={11}
               color={theme.subtext}
             />

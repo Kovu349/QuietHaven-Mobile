@@ -7,10 +7,10 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
+import { Icon, type IconName } from '../../components/Icon';
 import { LocationCard } from '../../components/LocationCard';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
@@ -20,7 +20,7 @@ import { useTheme } from '../../hooks/useTheme';
 type Activity = {
   key: string;
   label: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   matches: (location: Location) => boolean;
 };
 
@@ -28,13 +28,13 @@ const activities: Activity[] = [
   {
     key: 'all',
     label: 'All',
-    icon: 'compass-outline',
+    icon: 'compass',
     matches: () => true,
   },
   {
     key: 'quiet',
     label: 'Quiet study',
-    icon: 'volume-medium-outline',
+    icon: 'volume',
     matches: (location) =>
       location.category.includes('Library') ||
       location.amenities.studyRooms === true,
@@ -42,7 +42,7 @@ const activities: Activity[] = [
   {
     key: 'work',
     label: 'Remote work',
-    icon: 'laptop-outline',
+    icon: 'laptop',
     matches: (location) =>
       location.amenities.wifi === true &&
       location.amenities.outlets === true,
@@ -50,19 +50,19 @@ const activities: Activity[] = [
   {
     key: 'reading',
     label: 'Reading',
-    icon: 'book-outline',
+    icon: 'book',
     matches: (location) => location.amenities.seating === true,
   },
   {
     key: 'group',
     label: 'Group work',
-    icon: 'people-outline',
+    icon: 'users',
     matches: (location) => location.amenities.studyRooms === true,
   },
   {
     key: 'meeting',
     label: 'Meetings',
-    icon: 'cafe-outline',
+    icon: 'coffee',
     matches: (location) =>
       location.category === 'Coffee Shop' ||
       location.amenities.studyRooms === true,
@@ -121,11 +121,7 @@ export default function DiscoverScreen() {
             { backgroundColor: theme.brandSoft },
           ]}
         >
-          <Ionicons
-            name="location-outline"
-            size={11}
-            color={theme.brand}
-          />
+          <Icon name="pin" size={11} color={theme.brand} />
           <Text style={[styles.areaText, { color: theme.brand }]}>
             DFW
           </Text>
@@ -141,11 +137,7 @@ export default function DiscoverScreen() {
           },
         ]}
       >
-        <Ionicons
-          name="search-outline"
-          size={20}
-          color={theme.subtext}
-        />
+        <Icon name="search" size={20} color={theme.subtext} />
         <TextInput
           placeholder="Search places or addresses"
           placeholderTextColor={theme.subtext}
@@ -172,11 +164,7 @@ export default function DiscoverScreen() {
       </ScrollView>
 
       <View style={styles.microNoteRow}>
-        <Ionicons
-          name="information-circle-outline"
-          size={12}
-          color={theme.subtext}
-        />
+        <Icon name="info" size={12} color={theme.subtext} />
         <Text style={[styles.microNote, { color: theme.subtext }]}>
           Activity filters use reported amenities and may be incomplete.
         </Text>
