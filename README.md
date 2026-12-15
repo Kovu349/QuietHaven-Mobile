@@ -34,6 +34,8 @@ The current MVP contains **15 curated study locations**:
 
 Every location was researched individually using available official sources and other relevant information rather than assuming that every location offers the same amenities.
 
+On **December 14, 2026**, all 15 listings were checked again for identity and weekly hours. Four addresses needed corrections. The sources and open questions are recorded in [`docs/verification/2026-12-14-location-audit.md`](./docs/verification/2026-12-14-location-audit.md).
+
 ---
 
 # ✨ Features
@@ -52,8 +54,9 @@ Each location has a dedicated details page containing:
 
 * Location name
 * Address
-* Description
-* Available amenities
+* Weekly hours, with a checked date
+* Amenities marked as confirmed, unavailable, or not confirmed
+* Notes when available
 * Official website
 * Map directions
 
@@ -85,6 +88,7 @@ QuietHaven includes a custom theme system supporting:
 
 * ☀️ Light Mode
 * 🌙 Dark Mode
+* ⚙️ System, Light, or Dark from Settings (the choice is saved)
 
 ### 📤 Share QuietHaven
 
@@ -92,9 +96,21 @@ QuietHaven uses the native device sharing functionality so users can easily shar
 
 ### ✉️ Feedback
 
-Users can send feedback directly from the app.
+Users can send feedback, report a wrong listing, or suggest a place directly from the app. These open a prefilled email until a backend is added.
 
 Feedback helped shape the product throughout public testing.
+
+---
+
+# 📌 Data Accuracy
+
+QuietHaven separates what has been checked from what has been reported.
+
+* **Identity and weekly hours** were checked against official sources on December 14, 2026.
+* **Amenities** are legacy values and were not re-verified. They are shown as reported, not guaranteed.
+* **Live conditions** (noise, crowd, seating right now) are not available yet. They must come from recent community reports with an expiry, never from static data.
+
+See [`docs/verification/2026-12-14-location-audit.md`](./docs/verification/2026-12-14-location-audit.md) for the sources.
 
 ---
 
@@ -241,6 +257,8 @@ The decision was to keep the core experience simpler.
 
 # 📱 Distribution
 
+> ⚠️ The links below were built for **SDK 54**. After the SDK 58 upgrade they are outdated and new builds will be posted. For local testing, run `npx expo start -c` and use the current Expo Go.
+
 ## Android
 
 QuietHaven has a standalone Android APK available for public testing.
@@ -263,8 +281,8 @@ https://expo.dev/preview/update?message=QuietHaven+first+public+test&updateRunti
 
 # 🛠️ Tech Stack
 
-* React Native
-* Expo
+* React Native 0.88
+* Expo SDK 58
 * Expo Router
 * TypeScript
 
