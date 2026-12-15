@@ -12,6 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
+import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import { useTheme } from '../../hooks/useTheme';
 import { useThemePreference } from '../../hooks/ThemeProvider';
@@ -476,17 +477,18 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   headerTitle: {
+    fontFamily: Fonts.displayBold,
     fontSize: 28,
-    fontWeight: '800',
   },
   headerSubtitle: {
+    fontFamily: Fonts.body,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 8,
   },
   sectionTitle: {
+    fontFamily: Fonts.display,
     fontSize: 17,
-    fontWeight: '700',
     marginTop: 24,
     marginBottom: 12,
   },
@@ -503,6 +505,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   appearanceHint: {
+    fontFamily: Fonts.body,
     fontSize: 12,
     lineHeight: 17,
     marginTop: 10,
@@ -523,8 +526,8 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   actionText: {
+    fontFamily: Fonts.semibold,
     fontSize: 16,
-    fontWeight: '600',
     marginLeft: 12,
   },
   divider: {
@@ -541,28 +544,30 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   coverageLabel: {
+    fontFamily: Fonts.semibold,
     fontSize: 10.5,
-    fontWeight: '700',
     letterSpacing: 0.6,
   },
   coverageNumber: {
+    fontFamily: Fonts.displayBold,
     fontSize: 26,
-    fontWeight: '700',
     letterSpacing: -0.5,
     marginTop: 6,
   },
   coverageCities: {
+    fontFamily: Fonts.body,
     fontSize: 10.5,
     lineHeight: 16,
     marginTop: 3,
   },
   screenVersion: {
+    fontFamily: Fonts.body,
     textAlign: 'center',
     fontSize: 10.5,
     marginTop: 26,
   },
   modalStrong: {
-    fontWeight: '700',
+    fontFamily: Fonts.semibold,
   },
   modalOverlay: {
     flex: 1,
@@ -589,19 +594,21 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     flex: 1,
+    fontFamily: Fonts.displayBold,
     fontSize: 22,
-    fontWeight: '800',
   },
   closeIconButton: {
     padding: 4,
     marginLeft: 12,
   },
   modalText: {
+    fontFamily: Fonts.body,
     fontSize: 15,
     lineHeight: 22,
     marginBottom: 12,
   },
   versionText: {
+    fontFamily: Fonts.body,
     fontSize: 14,
     marginBottom: 8,
   },
@@ -612,6 +619,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   closeButtonText: {
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
   },
 });

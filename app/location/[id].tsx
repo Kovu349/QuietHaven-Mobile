@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Linking,
   ScrollView,
@@ -13,6 +13,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AmenityChip } from '../../components/AmenityChip';
+import { Amenities } from '../../constants/Amenities';
+import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
@@ -21,16 +23,6 @@ import {
   cityFromAddress,
   formatCheckedDate,
 } from '../../lib/format';
-
-const amenityLabels = [
-  ['wifi', 'Wi-Fi'],
-  ['outlets', 'Outlets'],
-  ['restrooms', 'Restrooms'],
-  ['seating', 'Seating'],
-  ['studyRooms', 'Study rooms'],
-  ['parking', 'Parking'],
-  ['computers', 'Computers'],
-] as const;
 
 const days = [
   ['monday', 'Monday'],
@@ -42,22 +34,11 @@ const days = [
   ['sunday', 'Sunday'],
 ] as const;
 
-const dayKeys = [
-  'sunday',
-  'monday',
-  'tuesday',
-  'wednesday',
-  'thursday',
-  'friday',
-  'saturday',
-] as const;
-
 export default function LocationDetailsScreen() {
   const { id } = useLocalSearchParams();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { isSaved, toggleSaved } = useSavedLocations();
-  const [showWeek, setShowWeek] = useState(false);
 
   const location = locations.find((item) => item.id === id);
 
@@ -78,8 +59,6 @@ export default function LocationDetailsScreen() {
 
   const hours = location.hours;
   const city = cityFromAddress(location.address);
-  const todayKey = dayKeys[new Date().getDay()];
-  const hoursToday = hours?.[todayKey] ?? 'Not confirmed';
   const saved = isSaved(location.id);
 
   const shareLocation = async () => {
@@ -228,13 +207,6 @@ export default function LocationDetailsScreen() {
         ]}
       >
         <FactRow
-          icon="time-outline"
-          label="Hours today"
-          value={hoursToday}
-          muted={hoursToday === 'Not confirmed'}
-          theme={theme}
-        />
-        <FactRow
           icon="volume-medium-outline"
           label="Noise"
           value="No recent reports"
@@ -252,55 +224,33 @@ export default function LocationDetailsScreen() {
       </View>
 
       {hours && (
-        <>
-          <TouchableOpacity
-            accessibilityRole="button"
-            style={styles.weekToggle}
-            onPress={() => setShowWeek((value) => !value)}
-          >
-            <Text style={[styles.linkText, { color: theme.brand }]}>
-              {showWeek ? 'Hide full week' : 'See full week'}
-            </Text>
-            <Ionicons
-              name={showWeek ? 'chevron-up' : 'chevron-down'}
-              size={13}
-              color={theme.brand}
-            />
-          </TouchableOpacity>
-
-          {showWeek && (
+        <View
+          style={[
+            styles.hoursCard,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            },
+          ]}
+        >
+          {days.map(([key, label], index) => (
             <View
+              key={key}
               style={[
-                styles.hoursCard,
-                {
-                  backgroundColor: theme.card,
-                  borderColor: theme.border,
-                },
+                styles.hoursRow,
+                index === days.length - 1 && styles.hoursRowLast,
+                { borderBottomColor: theme.border },
               ]}
             >
-              {days.map(([key, label], index) => (
-                <View
-                  key={key}
-                  style={[
-                    styles.hoursRow,
-                    index === days.length - 1 && styles.hoursRowLast,
-                  ]}
-                >
-                  <Text
-                    style={[styles.hoursDay, { color: theme.subtext }]}
-                  >
-                    {label}
-                  </Text>
-                  <Text
-                    style={[styles.hoursValue, { color: theme.text }]}
-                  >
-                    {hours[key] ?? 'Unknown'}
-                  </Text>
-                </View>
-              ))}
+              <Text style={[styles.hoursDay, { color: theme.subtext }]}>
+                {label}
+              </Text>
+              <Text style={[styles.hoursValue, { color: theme.text }]}>
+                {hours[key] ?? 'Unknown'}
+              </Text>
             </View>
-          )}
-        </>
+          ))}
+        </View>
       )}
 
       <TouchableOpacity
@@ -319,10 +269,11 @@ export default function LocationDetailsScreen() {
           Amenities
         </Text>
         <View style={styles.amenities}>
-          {amenityLabels.map(([key, label]) => (
+          {Amenities.map(({ key, label, icon }) => (
             <AmenityChip
               key={key}
               label={label}
+              icon={icon}
               value={location.amenities[key]}
             />
           ))}
@@ -459,11 +410,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
+    fontFamily: Fonts.displayBold,
     fontSize: 27,
-    fontWeight: '800',
     letterSpacing: -0.5,
   },
   meta: {
+    fontFamily: Fonts.body,
     fontSize: 12,
     marginTop: 4,
   },
@@ -475,6 +427,7 @@ const styles = StyleSheet.create({
   },
   address: {
     flex: 1,
+    fontFamily: Fonts.body,
     fontSize: 12.5,
     lineHeight: 18,
   },
@@ -489,8 +442,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   trustText: {
+    fontFamily: Fonts.semibold,
     fontSize: 11,
-    fontWeight: '600',
   },
   actions: {
     flexDirection: 'row',
@@ -517,8 +470,8 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   buttonText: {
+    fontFamily: Fonts.bold,
     fontSize: 13,
-    fontWeight: '700',
   },
   factList: {
     borderWidth: 1,
@@ -543,19 +496,13 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   factLabel: {
+    fontFamily: Fonts.body,
     fontSize: 12.5,
   },
   factValue: {
+    fontFamily: Fonts.semibold,
     fontSize: 12.5,
-    fontWeight: '600',
     textAlign: 'right',
-  },
-  weekToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    alignSelf: 'flex-start',
-    marginTop: 10,
   },
   linkRow: {
     flexDirection: 'row',
@@ -565,8 +512,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   linkText: {
+    fontFamily: Fonts.semibold,
     fontSize: 11.5,
-    fontWeight: '600',
   },
   hoursCard: {
     borderWidth: 1,
@@ -580,26 +527,26 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(128, 128, 128, 0.18)',
   },
   hoursRowLast: {
     borderBottomWidth: 0,
   },
   hoursDay: {
+    fontFamily: Fonts.body,
     fontSize: 13,
   },
   hoursValue: {
     flex: 1,
+    fontFamily: Fonts.semibold,
     fontSize: 13,
-    fontWeight: '600',
     textAlign: 'right',
   },
   section: {
     marginTop: 24,
   },
   sectionTitle: {
+    fontFamily: Fonts.display,
     fontSize: 18,
-    fontWeight: '700',
     marginBottom: 12,
   },
   amenities: {
@@ -608,6 +555,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dataNote: {
+    fontFamily: Fonts.body,
     fontSize: 12,
     lineHeight: 17,
     marginTop: 12,
@@ -618,6 +566,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   notes: {
+    fontFamily: Fonts.body,
     fontSize: 15,
     lineHeight: 22,
   },
@@ -631,7 +580,7 @@ const styles = StyleSheet.create({
   },
   reportText: {
     flex: 1,
+    fontFamily: Fonts.semibold,
     fontSize: 15,
-    fontWeight: '600',
   },
 });

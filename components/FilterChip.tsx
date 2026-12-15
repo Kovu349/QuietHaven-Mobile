@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 
+import { Fonts } from '../constants/Typography';
 import { useTheme } from '../hooks/useTheme';
 
 type FilterChipProps = {
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   label: {
+    fontFamily: Fonts.semibold,
     fontSize: 12,
-    fontWeight: '600',
   },
 });

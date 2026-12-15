@@ -7,6 +7,8 @@ import {
   View,
 } from 'react-native';
 
+import { Amenities } from '../constants/Amenities';
+import { Fonts } from '../constants/Typography';
 import type { Location } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
 import { cityFromAddress, formatCheckedDate } from '../lib/format';
@@ -18,17 +20,6 @@ type LocationCardProps = {
   saved?: boolean;
   onToggleSaved?: () => void;
 };
-
-// Same order as the concept mockup. The detail screen shows the full list.
-const amenityPriority = [
-  ['wifi', 'Wi-Fi'],
-  ['outlets', 'Outlets'],
-  ['restrooms', 'Restrooms'],
-  ['seating', 'Seating'],
-  ['studyRooms', 'Study rooms'],
-  ['parking', 'Parking'],
-  ['computers', 'Computers'],
-] as const;
 
 function categoryIcon(category: string): keyof typeof Ionicons.glyphMap {
   if (category === 'Coffee Shop') return 'cafe-outline';
@@ -46,11 +37,10 @@ export function LocationCard({
   const city = cityFromAddress(location.address);
   const checked = location.lastVerified;
 
-  const shownAmenities = amenityPriority
-    .filter(([key]) => location.amenities[key] === true)
-    .slice(0, 3);
-  const moreCount =
-    amenityPriority.length - shownAmenities.length;
+  const shownAmenities = Amenities.filter(
+    ({ key }) => location.amenities[key] === true
+  ).slice(0, 3);
+  const moreCount = Amenities.length - shownAmenities.length;
 
   return (
     <TouchableOpacity
@@ -132,11 +122,12 @@ export function LocationCard({
       </View>
 
       <View style={styles.amenities}>
-        {shownAmenities.map(([key, label]) => (
+        {shownAmenities.map((item) => (
           <AmenityChip
-            key={key}
-            label={label}
-            value={location.amenities[key]}
+            key={item.key}
+            label={item.label}
+            value={location.amenities[item.key]}
+            icon={item.icon}
             compact
           />
         ))}
@@ -219,21 +210,22 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
   },
+  name: {
+    fontFamily: Fonts.semibold,
+    fontSize: 15,
+    lineHeight: 19,
+  },
+  category: {
+    fontFamily: Fonts.body,
+    fontSize: 11,
+    marginTop: 2,
+  },
   bookmarkButton: {
     width: 30,
     height: 30,
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  name: {
-    fontSize: 15,
-    fontWeight: '700',
-    lineHeight: 19,
-  },
-  category: {
-    fontSize: 11,
-    marginTop: 2,
   },
   addressRow: {
     flexDirection: 'row',
@@ -243,6 +235,7 @@ const styles = StyleSheet.create({
   },
   address: {
     flex: 1,
+    fontFamily: Fonts.body,
     fontSize: 12,
     lineHeight: 16,
   },
@@ -259,8 +252,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   moreText: {
+    fontFamily: Fonts.semibold,
     fontSize: 11,
-    fontWeight: '600',
   },
   trustRow: {
     flexDirection: 'row',
@@ -271,8 +264,8 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
   },
   trustText: {
+    fontFamily: Fonts.semibold,
     fontSize: 11,
-    fontWeight: '600',
   },
   savedTag: {
     flexDirection: 'row',

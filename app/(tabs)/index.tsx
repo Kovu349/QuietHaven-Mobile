@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
 import { LocationCard } from '../../components/LocationCard';
+import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
@@ -233,16 +234,17 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   areaText: {
+    fontFamily: Fonts.bold,
     fontSize: 10.5,
-    fontWeight: '700',
     letterSpacing: 0.4,
   },
   heading: {
+    fontFamily: Fonts.displayBold,
     fontSize: 30,
-    fontWeight: '800',
     letterSpacing: -0.6,
   },
   introduction: {
+    fontFamily: Fonts.body,
     fontSize: 15,
     lineHeight: 21,
     marginTop: 8,
@@ -259,6 +261,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     marginLeft: 10,
+    fontFamily: Fonts.body,
   },
   filters: {
     paddingTop: 12,
@@ -272,6 +275,7 @@ const styles = StyleSheet.create({
   },
   microNote: {
     flex: 1,
+    fontFamily: Fonts.body,
     fontSize: 10.5,
     lineHeight: 15,
   },
@@ -281,16 +285,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sectionTitle: {
+    fontFamily: Fonts.display,
     fontSize: 17,
-    fontWeight: '700',
     marginTop: 24,
     marginBottom: 12,
   },
   resultCount: {
+    fontFamily: Fonts.semibold,
     fontSize: 12,
-    fontWeight: '600',
   },
   emptyText: {
+    fontFamily: Fonts.body,
     fontSize: 14,
     textAlign: 'center',
     paddingVertical: 24,

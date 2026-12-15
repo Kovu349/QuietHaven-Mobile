@@ -1,36 +1,39 @@
-import { Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { AmenityValue } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
+import { Fonts } from '../constants/Typography';
 
 type AmenityChipProps = {
   label: string;
   value: AmenityValue;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   compact?: boolean;
 };
 
 export function AmenityChip({
   label,
   value,
+  icon,
   compact = false,
 }: AmenityChipProps) {
   const theme = useTheme();
   const isAvailable = value === true;
   const isUnavailable = value === false;
 
-  const iconName = isAvailable
-    ? 'checkmark'
-    : isUnavailable
-      ? 'close'
-      : 'help';
-
   const statusText = isAvailable
     ? 'available'
     : isUnavailable
       ? 'unavailable'
       : 'not confirmed';
+
+  const displayLabel = isAvailable
+    ? label
+    : isUnavailable
+      ? `No ${label}`
+      : `${label}?`;
 
   return (
     <View
@@ -45,12 +48,13 @@ export function AmenityChip({
           borderColor: isAvailable
             ? 'transparent'
             : theme.border,
+          borderStyle: isAvailable ? 'solid' : 'dashed',
         },
       ]}
     >
-      <Ionicons
-        name={iconName}
-        size={compact ? 12 : 14}
+      <MaterialCommunityIcons
+        name={icon}
+        size={compact ? 12 : 13}
         color={isAvailable ? theme.brand : theme.subtext}
       />
       <Text
@@ -64,7 +68,7 @@ export function AmenityChip({
           },
         ]}
       >
-        {label}
+        {displayLabel}
       </Text>
     </View>
   );
@@ -86,7 +90,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: Fonts.semibold,
   },
   compactLabel: {
     fontSize: 11,

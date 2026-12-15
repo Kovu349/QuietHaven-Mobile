@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LocationCard } from '../../components/LocationCard';
+import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
@@ -141,11 +142,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   title: {
+    fontFamily: Fonts.displayBold,
     fontSize: 30,
-    fontWeight: '800',
     letterSpacing: -0.6,
   },
   subtitle: {
+    fontFamily: Fonts.body,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 6,
@@ -159,12 +161,12 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitle: {
+    fontFamily: Fonts.display,
     fontSize: 17,
-    fontWeight: '700',
   },
   count: {
+    fontFamily: Fonts.semibold,
     fontSize: 12,
-    fontWeight: '600',
   },
   empty: {
     alignItems: 'center',
@@ -182,10 +184,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   emptyTitle: {
+    fontFamily: Fonts.semibold,
     fontSize: 15,
-    fontWeight: '700',
   },
   emptyText: {
+    fontFamily: Fonts.body,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
@@ -198,8 +201,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   emptyButtonText: {
+    fontFamily: Fonts.bold,
     fontSize: 13,
-    fontWeight: '700',
   },
   whyCard: {
     borderWidth: 1,
@@ -208,10 +211,11 @@ const styles = StyleSheet.create({
     marginTop: 22,
   },
   whyTitle: {
+    fontFamily: Fonts.semibold,
     fontSize: 13,
-    fontWeight: '700',
   },
   whyText: {
+    fontFamily: Fonts.body,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 4,

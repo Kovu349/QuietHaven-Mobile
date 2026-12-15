@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
+import { Fonts } from '../../constants/Typography';
 import { useTheme } from '../../hooks/useTheme';
 
 export default function TabLayout() {
@@ -24,8 +25,8 @@ export default function TabLayout() {
         },
 
         tabBarLabelStyle: {
+          fontFamily: Fonts.semibold,
           fontSize: 12,
-          fontWeight: '600',
         },
       }}
     >
