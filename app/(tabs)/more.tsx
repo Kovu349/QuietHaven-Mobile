@@ -42,7 +42,7 @@ export default function MoreScreen() {
     try {
       await Share.share({
         message:
-          'Check out QuietHaven! Find peaceful libraries, coffee shops, and study spaces near you.',
+          'Check out QuietHaven! Find peaceful libraries, coffee shops, and study spaces near you: https://quiethaven.pages.dev',
       });
     } catch (error) {
       console.error('Error sharing app:', error);

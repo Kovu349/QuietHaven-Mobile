@@ -76,7 +76,7 @@ export default function LocationDetailsScreen() {
   const shareLocation = async () => {
     try {
       await Share.share({
-        message: `${location.name} · ${location.address} — found on QuietHaven`,
+        message: `${location.name} · ${location.address} — found on QuietHaven: https://quiethaven.pages.dev`,
       });
     } catch {
       // The user cancelled the share sheet.
