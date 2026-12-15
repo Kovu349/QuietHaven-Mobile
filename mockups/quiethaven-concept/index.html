@@ -94,8 +94,9 @@
 
   .phone {
     position: relative;
-    width: 390px;
-    height: 844px;
+    /* iPhone 12: 390 x 844 of screen, plus the 10px bezel. */
+    width: 410px;
+    height: 864px;
     background: var(--mist);
     border: 10px solid #1C2422;
     border-radius: 56px;
@@ -664,7 +665,7 @@
       </div>
 
       <div class="note-card note-card--quiet">
-        <strong>Dec 14, 2026 data pass:</strong> all 15 listings were checked against official sources for identity and weekly hours. Four needed address corrections. Live conditions cannot be verified remotely, so they stay community-reported with an expiry.
+        <strong>Dec 14, 2026 data pass:</strong> all 15 listings were checked against official sources for identity and weekly hours. Four needed address corrections. Live conditions cannot be verified remotely, so they stay community-reported with an expiry. Community report states are shown as they will appear once reports have a backend; the shipped app currently emails reports.
       </div>
     </aside>
   </main>
@@ -875,7 +876,16 @@
     search: '',
     activity: 'all',
     saved: new Set(loadSaved()),
-    reports: {},
+    // Seed one community report so the "other users" state is visible.
+    reports: {
+      'garland-central-library': {
+        noise: 'quiet',
+        crowd: 'moderate',
+        seating: 'limited',
+        at: Date.now() - 12 * 60 * 1000,
+        count: 3
+      }
+    },
     sheet: null,
     draft: { noise: null, crowd: null, seating: null }
   };
@@ -892,6 +902,19 @@
      ============================================================ */
   const getLocation = id => LOCATIONS.find(l => l.id === id);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  function reportAge(report) {
+    const minutes = Math.max(0, Math.round((Date.now() - report.at) / 60000));
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return minutes + ' min ago';
+    return Math.round(minutes / 60) + ' hours ago';
+  }
+
+  function reportExpiry(report) {
+    const left = Math.max(0, 180 - Math.round((Date.now() - report.at) / 60000));
+    if (left < 60) return left + ' minutes';
+    return Math.round(left / 60) + ' hours';
+  }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function filteredLocations() {
@@ -1132,8 +1155,8 @@
 
       '<div class="fact-list">' +
         factRow('clock', 'Hours today', hoursToday(l), hoursToday(l) === 'Not confirmed') +
-        factRow('volume', 'Noise', 'No recent reports', true) +
-        factRow('users', 'Crowd', 'No recent reports', true) +
+        factRow('volume', 'Noise', report && report.noise ? cap(report.noise) + ' · ' + reportAge(report) : 'No recent reports', !(report && report.noise)) +
+        factRow('users', 'Crowd', report && report.crowd ? cap(report.crowd) + ' · ' + reportAge(report) : 'No recent reports', !(report && report.crowd)) +
       '</div>' +
 
       '<a class="link-row" href="' + esc(l.website) + '" target="_blank" rel="noreferrer">' + icon('arrowUpRight', 13) + 'Official website · hours & details</a>' +
@@ -1150,7 +1173,10 @@
               (report.crowd ? '<span class="chip chip--sage">' + icon('users', 12) + 'Crowd: ' + cap(report.crowd) + '</span>' : '') +
               (report.seating ? '<span class="chip chip--sage">' + icon('seat', 12) + 'Seating: ' + cap(report.seating) + '</span>' : '') +
             '</div>' +
-            '<div class="condition-meta">' + icon('clock', 11) + 'Reported just now · expires in about 3 hours</div>'
+            '<div class="condition-meta">' + icon('clock', 11) +
+              (report.count > 1 ? report.count + ' recent reports · ' : '') +
+              (reportAge(report) === 'just now' ? 'reported just now' : 'last report ' + reportAge(report)) +
+              ' · expires in about ' + reportExpiry(report) + '</div>'
           : '<div class="condition-empty">' + icon('users', 18) + 'No recent reports. Conditions are unknown.</div>' +
             '<p class="micro-note">Be the first to share what it\'s like right now.</p>') +
         '<button class="btn btn--ghost btn--full" data-action="sheet" data-sheet="report" data-id="' + l.id + '">' + icon('plus', 14) + (report ? 'Update report' : 'Report conditions') + '</button>' +
@@ -1297,7 +1323,13 @@
   function submitReport(id) {
     const d = state.draft;
     if (!d.noise && !d.crowd && !d.seating) { toast('Pick at least one condition.'); return; }
-    state.reports[id] = { noise: d.noise, crowd: d.crowd, seating: d.seating, at: Date.now() };
+    state.reports[id] = {
+      noise: d.noise,
+      crowd: d.crowd,
+      seating: d.seating,
+      at: Date.now(),
+      count: (state.reports[id]?.count ?? 0) + 1
+    };
     state.sheet = null;
     render();
     toast('Thanks! Your report expires in about 3 hours.');
