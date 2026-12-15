@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
-    lineHeight: 13,
+    fontSize: 11.6,
+    lineHeight: 14.3,
   },
 });

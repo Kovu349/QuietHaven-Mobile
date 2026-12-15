@@ -229,15 +229,15 @@ const styles = StyleSheet.create({
   },
   name: {
     fontFamily: Fonts.bold,
-    fontSize: 14.5,
-    lineHeight: 18,
+    fontSize: 16,
+    lineHeight: 19.8,
   },
   chevron: {
     marginTop: 9,
   },
   category: {
     fontFamily: Fonts.body,
-    fontSize: 11,
+    fontSize: 12.1,
     marginTop: 2,
   },
   bookmarkButton: {
@@ -257,8 +257,8 @@ const styles = StyleSheet.create({
   address: {
     flex: 1,
     fontFamily: Fonts.body,
-    fontSize: 11.5,
-    lineHeight: 16,
+    fontSize: 12.7,
+    lineHeight: 17.6,
   },
   amenities: {
     flexDirection: 'row',
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   },
   moreText: {
     fontFamily: Fonts.semibold,
-    fontSize: 11,
+    fontSize: 12.1,
   },
   trustRow: {
     flexDirection: 'row',
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
   },
   trustText: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11.6,
   },
   trustCity: {
     marginLeft: 'auto',

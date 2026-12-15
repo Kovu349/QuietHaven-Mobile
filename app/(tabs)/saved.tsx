@@ -169,13 +169,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: Fonts.displayBold,
-    fontSize: 30,
+    fontSize: 33,
     letterSpacing: -0.6,
   },
   subtitle: {
     fontFamily: Fonts.body,
-    fontSize: 13.5,
-    lineHeight: 19.6,
+    fontSize: 14.9,
+    lineHeight: 21.6,
     marginTop: 6,
     marginBottom: 17,
   },
@@ -188,12 +188,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: Fonts.displayBold,
-    fontSize: 17,
+    fontSize: 18.7,
     letterSpacing: -0.2,
   },
   count: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11.6,
   },
   empty: {
     alignItems: 'center',
@@ -212,12 +212,12 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontFamily: Fonts.bold,
-    fontSize: 14,
+    fontSize: 15.4,
   },
   emptyText: {
     fontFamily: Fonts.body,
-    fontSize: 11.5,
-    lineHeight: 17.25,
+    fontSize: 12.7,
+    lineHeight: 19,
     textAlign: 'center',
     marginTop: 5,
     marginBottom: 16,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   },
   emptyButtonText: {
     fontFamily: Fonts.bold,
-    fontSize: 12,
+    fontSize: 13.2,
   },
   updateBanner: {
     flexDirection: 'row',
@@ -243,8 +243,8 @@ const styles = StyleSheet.create({
   updateText: {
     flex: 1,
     fontFamily: Fonts.semibold,
-    fontSize: 11,
-    lineHeight: 15,
+    fontSize: 12.1,
+    lineHeight: 16.5,
   },
   whyCard: {
     borderWidth: 1,
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   },
   whyText: {
     fontFamily: Fonts.body,
-    fontSize: 12.5,
-    lineHeight: 19.4,
+    fontSize: 13.8,
+    lineHeight: 21.3,
   },
 });

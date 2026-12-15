@@ -462,19 +462,19 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: Fonts.displayBold,
-    fontSize: 30,
-    lineHeight: 32.4,
+    fontSize: 33,
+    lineHeight: 35.6,
     letterSpacing: -0.6,
   },
   headerSubtitle: {
     fontFamily: Fonts.body,
-    fontSize: 13.5,
-    lineHeight: 19.6,
+    fontSize: 14.9,
+    lineHeight: 21.6,
     marginTop: 6,
   },
   sectionTitle: {
     fontFamily: Fonts.displayBold,
-    fontSize: 17,
+    fontSize: 18.7,
     letterSpacing: -0.2,
     marginTop: 23,
     marginBottom: 11,
@@ -494,8 +494,8 @@ const styles = StyleSheet.create({
   },
   appearanceHint: {
     fontFamily: Fonts.body,
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 13.2,
+    lineHeight: 18.7,
     marginTop: 10,
   },
   actionRow: {
@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
   },
   actionText: {
     fontFamily: Fonts.semibold,
-    fontSize: 13,
+    fontSize: 14.3,
     marginLeft: 11,
   },
   divider: {
@@ -538,25 +538,25 @@ const styles = StyleSheet.create({
   },
   coverageLabel: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11.6,
     letterSpacing: 0.6,
   },
   coverageNumber: {
     fontFamily: Fonts.displayBold,
-    fontSize: 26,
+    fontSize: 28.6,
     letterSpacing: -0.5,
     marginTop: 6,
   },
   coverageCities: {
     fontFamily: Fonts.body,
-    fontSize: 10.5,
-    lineHeight: 16,
+    fontSize: 11.6,
+    lineHeight: 17.6,
     marginTop: 3,
   },
   screenVersion: {
     fontFamily: Fonts.body,
     textAlign: 'center',
-    fontSize: 10.5,
+    fontSize: 11.6,
     marginTop: 26,
   },
   modalStrong: {
@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     flex: 1,
     fontFamily: Fonts.displayBold,
-    fontSize: 19,
+    fontSize: 20.9,
     letterSpacing: -0.3,
   },
   closeIconButton: {
@@ -597,13 +597,13 @@ const styles = StyleSheet.create({
   },
   modalText: {
     fontFamily: Fonts.body,
-    fontSize: 12.5,
-    lineHeight: 18.75,
+    fontSize: 13.8,
+    lineHeight: 20.6,
     marginBottom: 12,
   },
   versionText: {
     fontFamily: Fonts.body,
-    fontSize: 10.5,
+    fontSize: 11.6,
     marginBottom: 8,
   },
   closeButton: {

@@ -484,15 +484,15 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: Fonts.displayBold,
-    fontSize: 27,
-    lineHeight: 29,
+    fontSize: 29.7,
+    lineHeight: 31.9,
     letterSpacing: -0.5,
     marginTop: 16,
     marginBottom: 4,
   },
   meta: {
     fontFamily: Fonts.body,
-    fontSize: 12,
+    fontSize: 13.2,
     marginTop: 4,
   },
   addressRow: {
@@ -504,14 +504,14 @@ const styles = StyleSheet.create({
   address: {
     flex: 1,
     fontFamily: Fonts.body,
-    fontSize: 12.5,
-    lineHeight: 18,
+    fontSize: 13.8,
+    lineHeight: 19.8,
   },
   trustRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    alignSelf: 'flex-start',
+    alignSelf: 'stretch',
     marginTop: 14,
     paddingHorizontal: 11,
     paddingVertical: 9,
@@ -519,7 +519,7 @@ const styles = StyleSheet.create({
   },
   trustText: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11.6,
   },
   trustLink: {
     flexDirection: 'row',
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
   },
   trustLinkText: {
     fontFamily: Fonts.semibold,
-    fontSize: 10,
+    fontSize: 11,
     textDecorationLine: 'underline',
   },
   actions: {
@@ -558,7 +558,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: Fonts.bold,
-    fontSize: 13,
+    fontSize: 14.3,
   },
   factList: {
     borderWidth: 1,
@@ -585,11 +585,11 @@ const styles = StyleSheet.create({
   },
   factLabel: {
     fontFamily: Fonts.body,
-    fontSize: 12.5,
+    fontSize: 13.8,
   },
   factValue: {
     fontFamily: Fonts.semibold,
-    fontSize: 12.5,
+    fontSize: 13.8,
     textAlign: 'right',
   },
   linkRow: {
@@ -601,7 +601,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontFamily: Fonts.semibold,
-    fontSize: 11.5,
+    fontSize: 12.7,
   },
   hoursCard: {
     borderWidth: 1,
@@ -621,12 +621,12 @@ const styles = StyleSheet.create({
   },
   hoursDay: {
     fontFamily: Fonts.body,
-    fontSize: 12.5,
+    fontSize: 13.8,
   },
   hoursValue: {
     flex: 1,
     fontFamily: Fonts.semibold,
-    fontSize: 12.5,
+    fontSize: 13.8,
     textAlign: 'right',
   },
   section: {
@@ -639,14 +639,14 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: Fonts.displayBold,
-    fontSize: 17,
+    fontSize: 18.7,
     letterSpacing: -0.2,
     marginTop: 23,
     marginBottom: 11,
   },
   sectionCount: {
     fontFamily: Fonts.medium,
-    fontSize: 10.5,
+    fontSize: 11.6,
   },
   conditionCard: {
     borderWidth: 1,
@@ -661,8 +661,8 @@ const styles = StyleSheet.create({
   conditionEmptyText: {
     flex: 1,
     fontFamily: Fonts.medium,
-    fontSize: 12.5,
-    lineHeight: 17,
+    fontSize: 13.8,
+    lineHeight: 18.7,
   },
   ghostButton: {
     flexDirection: 'row',
@@ -676,7 +676,7 @@ const styles = StyleSheet.create({
   },
   ghostButtonText: {
     fontFamily: Fonts.semibold,
-    fontSize: 13,
+    fontSize: 14.3,
   },
   amenities: {
     flexDirection: 'row',
@@ -685,8 +685,8 @@ const styles = StyleSheet.create({
   },
   dataNote: {
     fontFamily: Fonts.body,
-    fontSize: 10.5,
-    lineHeight: 15.2,
+    fontSize: 11.6,
+    lineHeight: 16.7,
     marginTop: 12,
   },
   notesCard: {
@@ -696,8 +696,8 @@ const styles = StyleSheet.create({
   },
   notes: {
     fontFamily: Fonts.body,
-    fontSize: 12.5,
-    lineHeight: 19.4,
+    fontSize: 13.8,
+    lineHeight: 21.3,
   },
   reportRow: {
     flexDirection: 'row',
@@ -718,6 +718,6 @@ const styles = StyleSheet.create({
   reportText: {
     flex: 1,
     fontFamily: Fonts.semibold,
-    fontSize: 13,
+    fontSize: 14.3,
   },
 });

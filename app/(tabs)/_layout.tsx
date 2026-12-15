@@ -27,13 +27,18 @@ export default function TabLayout() {
           borderTopWidth: 1,
           borderTopColor: theme.border,
           height: 64 + insets.bottom,
-          paddingTop: 10,
-          paddingBottom: insets.bottom + 4,
+          paddingBottom: insets.bottom,
+        },
+
+        // Push the icon and label toward the bottom of the bar.
+        tabBarItemStyle: {
+          justifyContent: 'flex-end',
+          paddingBottom: 8,
         },
 
         tabBarLabelStyle: {
           fontFamily: Fonts.semibold,
-          fontSize: 10.5,
+          fontSize: 11.6,
         },
       }}
     >

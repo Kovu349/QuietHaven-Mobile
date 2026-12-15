@@ -277,20 +277,20 @@ const styles = StyleSheet.create({
   },
   areaText: {
     fontFamily: Fonts.bold,
-    fontSize: 10.5,
+    fontSize: 11.6,
     letterSpacing: 0.4,
   },
   heading: {
     fontFamily: Fonts.displayBold,
-    fontSize: 30,
-    lineHeight: 32.4,
+    fontSize: 33,
+    lineHeight: 35.6,
     letterSpacing: -0.6,
     marginBottom: 6,
   },
   introduction: {
     fontFamily: Fonts.body,
-    fontSize: 13.5,
-    lineHeight: 19.6,
+    fontSize: 14.9,
+    lineHeight: 21.6,
     marginBottom: 17,
   },
   searchContainer: {
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     fontFamily: Fonts.body,
-    fontSize: 13.5,
+    fontSize: 14.9,
   },
   clearButton: {
     width: 22,
@@ -327,8 +327,8 @@ const styles = StyleSheet.create({
   microNote: {
     flex: 1,
     fontFamily: Fonts.body,
-    fontSize: 10.5,
-    lineHeight: 15,
+    fontSize: 11.6,
+    lineHeight: 16.5,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -337,14 +337,14 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: Fonts.displayBold,
-    fontSize: 17,
+    fontSize: 18.7,
     letterSpacing: -0.2,
     marginTop: 23,
     marginBottom: 11,
   },
   resultCount: {
     fontFamily: Fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11.6,
   },
   empty: {
     alignItems: 'center',
@@ -363,12 +363,12 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontFamily: Fonts.bold,
-    fontSize: 14,
+    fontSize: 15.4,
   },
   emptyText: {
     fontFamily: Fonts.body,
-    fontSize: 11.5,
-    lineHeight: 17,
+    fontSize: 12.7,
+    lineHeight: 18.7,
     textAlign: 'center',
     marginTop: 5,
     marginBottom: 16,
@@ -380,6 +380,6 @@ const styles = StyleSheet.create({
   },
   emptyButtonText: {
     fontFamily: Fonts.bold,
-    fontSize: 12,
+    fontSize: 13.2,
   },
 });

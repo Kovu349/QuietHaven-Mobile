@@ -77,6 +77,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: Fonts.semibold,
-    fontSize: 11.5,
+    fontSize: 12.7,
   },
 });
