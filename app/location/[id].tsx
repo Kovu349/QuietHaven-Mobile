@@ -1,11 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  KeyboardAvoidingView,
   Linking,
+  Modal,
+  Platform,
   ScrollView,
   Share,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -45,6 +49,8 @@ export default function LocationDetailsScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { isSaved, toggleSaved } = useSavedLocations();
+  const [conditionsVisible, setConditionsVisible] = useState(false);
+  const [listingVisible, setListingVisible] = useState(false);
 
   const location = locations.find((item) => item.id === id);
 
@@ -336,12 +342,7 @@ export default function LocationDetailsScreen() {
           <TouchableOpacity
             accessibilityRole="button"
             style={[styles.ghostButton, { borderColor: theme.border }]}
-            onPress={() =>
-              openSupportEmail(
-                `QuietHaven conditions: ${location.name}`,
-                `Listing: ${location.name}\nAddress: ${location.address}\n\nNoise:\nCrowd:\nSeating:\n\nAnything else?\n`
-              )
-            }
+            onPress={() => setConditionsVisible(true)}
           >
             <Icon name="plus" size={14} color={theme.brand} />
             <Text style={[styles.ghostButtonText, { color: theme.brand }]}>
@@ -385,12 +386,7 @@ export default function LocationDetailsScreen() {
               borderColor: theme.border,
             },
           ]}
-          onPress={() =>
-            openSupportEmail(
-              `QuietHaven listing report: ${location.name}`,
-              `Listing: ${location.name}\nAddress: ${location.address}\n\nWhat looks wrong?\n`
-            )
-          }
+          onPress={() => setListingVisible(true)}
         >
           <View
             style={[
@@ -410,6 +406,19 @@ export default function LocationDetailsScreen() {
           />
         </TouchableOpacity>
       </View>
+
+      <ConditionsSheet
+        visible={conditionsVisible}
+        onClose={() => setConditionsVisible(false)}
+        locationName={location.name}
+        address={location.address}
+      />
+      <ListingSheet
+        visible={listingVisible}
+        onClose={() => setListingVisible(false)}
+        locationName={location.name}
+        address={location.address}
+      />
     </ScrollView>
   );
 }
@@ -457,6 +466,352 @@ function FactRow({
         {value}
       </Text>
     </View>
+  );
+}
+
+type SheetProps = {
+  visible: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+};
+
+function Sheet({ visible, onClose, children }: SheetProps) {
+  const theme = useTheme();
+
+  return (
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent
+      onRequestClose={onClose}
+    >
+      <View style={styles.sheetLayer}>
+        <TouchableOpacity
+          activeOpacity={1}
+          accessibilityLabel="Close"
+          onPress={onClose}
+          style={styles.sheetBackdrop}
+        />
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.sheetKeyboard}
+        >
+          <View style={[styles.sheet, { backgroundColor: theme.card }]}>
+            <View
+              style={[styles.sheetGrip, { backgroundColor: theme.border }]}
+            />
+            {children}
+          </View>
+        </KeyboardAvoidingView>
+      </View>
+    </Modal>
+  );
+}
+
+type OptionGroupProps = {
+  label: string;
+  options: string[];
+  value: string | null;
+  onChange: (value: string) => void;
+};
+
+function OptionGroup({
+  label,
+  options,
+  value,
+  onChange,
+}: OptionGroupProps) {
+  const theme = useTheme();
+
+  return (
+    <View style={styles.optionGroup}>
+      <Text style={[styles.optionLabel, { color: theme.subtext }]}>
+        {label}
+      </Text>
+      <View style={styles.optionRow}>
+        {options.map((option) => {
+          const active = value === option;
+
+          return (
+            <TouchableOpacity
+              key={option}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => onChange(option)}
+              style={[
+                styles.option,
+                {
+                  backgroundColor: active ? theme.brand : theme.card,
+                  borderColor: active ? theme.brand : theme.border,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.optionText,
+                  { color: active ? theme.onBrand : theme.text },
+                ]}
+              >
+                {option}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+type ReportSheetProps = {
+  visible: boolean;
+  onClose: () => void;
+  locationName: string;
+  address: string;
+};
+
+function ConditionsSheet({
+  visible,
+  onClose,
+  locationName,
+  address,
+}: ReportSheetProps) {
+  const theme = useTheme();
+  const [noise, setNoise] = useState<string | null>(null);
+  const [crowd, setCrowd] = useState<string | null>(null);
+  const [seating, setSeating] = useState<string | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
+  const [wifi, setWifi] = useState<string | null>(null);
+  const [outlets, setOutlets] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+
+  const reset = () => {
+    setNoise(null);
+    setCrowd(null);
+    setSeating(null);
+    setShowDetails(false);
+    setWifi(null);
+    setOutlets(null);
+    setNote('');
+  };
+
+  const close = () => {
+    reset();
+    onClose();
+  };
+
+  const canShare = Boolean(noise || crowd || seating);
+
+  const share = () => {
+    if (!canShare) return;
+
+    const lines = [
+      `Listing: ${locationName}`,
+      `Address: ${address}`,
+      '',
+      `Noise: ${noise ?? 'Not reported'}`,
+      `Crowd: ${crowd ?? 'Not reported'}`,
+      `Seating: ${seating ?? 'Not reported'}`,
+    ];
+
+    if (wifi) lines.push(`Wi-Fi working: ${wifi}`);
+    if (outlets) lines.push(`Outlets working: ${outlets}`);
+    if (note.trim()) lines.push('', `Notes: ${note.trim()}`);
+
+    openSupportEmail(
+      `QuietHaven conditions: ${locationName}`,
+      lines.join('\n')
+    );
+    close();
+  };
+
+  return (
+    <Sheet visible={visible} onClose={close}>
+      <View style={styles.sheetHeader}>
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          What&apos;s it like right now?
+        </Text>
+        <TouchableOpacity
+          accessibilityLabel="Close conditions report"
+          onPress={close}
+          style={styles.sheetClose}
+        >
+          <Icon name="x" size={18} color={theme.subtext} />
+        </TouchableOpacity>
+      </View>
+      <Text style={[styles.sheetSub, { color: theme.subtext }]}>
+        Takes about five seconds. Your email app opens with the report
+        filled in.
+      </Text>
+
+      <OptionGroup
+        label="NOISE"
+        options={['Quiet', 'Moderate', 'Lively']}
+        value={noise}
+        onChange={setNoise}
+      />
+      <OptionGroup
+        label="CROWD"
+        options={['Low', 'Moderate', 'High']}
+        value={crowd}
+        onChange={setCrowd}
+      />
+      <OptionGroup
+        label="SEATING"
+        options={['Plenty', 'Limited', 'None']}
+        value={seating}
+        onChange={setSeating}
+      />
+
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showDetails }}
+        onPress={() => setShowDetails((value) => !value)}
+        style={styles.detailsToggle}
+      >
+        <Text style={[styles.detailsToggleText, { color: theme.brand }]}>
+          {showDetails ? 'Hide details' : 'Add details (optional)'}
+        </Text>
+        <Icon
+          name={showDetails ? 'chevronUp' : 'chevronDown'}
+          size={13}
+          color={theme.brand}
+        />
+      </TouchableOpacity>
+
+      {showDetails && (
+        <>
+          <OptionGroup
+            label="WI-FI"
+            options={['Working', 'Not working']}
+            value={wifi}
+            onChange={setWifi}
+          />
+          <OptionGroup
+            label="OUTLETS"
+            options={['Working', 'Not working']}
+            value={outlets}
+            onChange={setOutlets}
+          />
+          <TextInput
+            value={note}
+            onChangeText={setNote}
+            placeholder="Anything else? (optional)"
+            placeholderTextColor={theme.subtext}
+            multiline
+            style={[
+              styles.sheetInput,
+              {
+                color: theme.text,
+                borderColor: theme.border,
+                backgroundColor: theme.background,
+              },
+            ]}
+          />
+        </>
+      )}
+
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !canShare }}
+        onPress={share}
+        style={[
+          styles.sheetPrimary,
+          { backgroundColor: canShare ? theme.brand : theme.brandSoft },
+        ]}
+      >
+        <Text
+          style={[
+            styles.sheetPrimaryText,
+            { color: canShare ? theme.onBrand : theme.chipText },
+          ]}
+        >
+          Share report
+        </Text>
+      </TouchableOpacity>
+      <Text style={[styles.sheetNote, { color: theme.subtext }]}>
+        No account needed. Please only report what you can see.
+      </Text>
+    </Sheet>
+  );
+}
+
+function ListingSheet({
+  visible,
+  onClose,
+  locationName,
+  address,
+}: ReportSheetProps) {
+  const theme = useTheme();
+  const [text, setText] = useState('');
+
+  const canSend = text.trim().length > 0;
+
+  const close = () => {
+    setText('');
+    onClose();
+  };
+
+  const send = () => {
+    if (!canSend) return;
+
+    openSupportEmail(
+      `QuietHaven listing report: ${locationName}`,
+      `Listing: ${locationName}\nAddress: ${address}\n\n${text.trim()}`
+    );
+    close();
+  };
+
+  return (
+    <Sheet visible={visible} onClose={close}>
+      <View style={styles.sheetHeader}>
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          Report a wrong listing
+        </Text>
+        <TouchableOpacity
+          accessibilityLabel="Close listing report"
+          onPress={close}
+          style={styles.sheetClose}
+        >
+          <Icon name="x" size={18} color={theme.subtext} />
+        </TouchableOpacity>
+      </View>
+      <Text style={[styles.sheetSub, { color: theme.subtext }]}>
+        Tell us what looks off at {locationName}. We review every report.
+      </Text>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="e.g. The hours are wrong, or this place has closed."
+        placeholderTextColor={theme.subtext}
+        multiline
+        style={[
+          styles.sheetTextarea,
+          {
+            color: theme.text,
+            borderColor: theme.border,
+            backgroundColor: theme.background,
+          },
+        ]}
+      />
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !canSend }}
+        onPress={send}
+        style={[
+          styles.sheetPrimary,
+          { backgroundColor: canSend ? theme.brand : theme.brandSoft },
+        ]}
+      >
+        <Text
+          style={[
+            styles.sheetPrimaryText,
+            { color: canSend ? theme.onBrand : theme.chipText },
+          ]}
+        >
+          Send report
+        </Text>
+      </TouchableOpacity>
+    </Sheet>
   );
 }
 
@@ -724,5 +1079,127 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: Fonts.semibold,
     fontSize: 14.3,
+  },
+  sheetLayer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  sheetBackdrop: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: 'rgba(20, 28, 26, 0.45)',
+  },
+  sheetKeyboard: {
+    width: '100%',
+  },
+  sheet: {
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 24,
+    maxHeight: '88%',
+  },
+  sheetGrip: {
+    width: 38,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 14,
+  },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  sheetTitle: {
+    flex: 1,
+    fontFamily: Fonts.displayBold,
+    fontSize: 20.9,
+    letterSpacing: -0.3,
+  },
+  sheetClose: {
+    padding: 4,
+  },
+  sheetSub: {
+    fontFamily: Fonts.body,
+    fontSize: 12.7,
+    lineHeight: 18.7,
+    marginTop: 5,
+    marginBottom: 14,
+  },
+  optionGroup: {
+    marginTop: 10,
+  },
+  optionLabel: {
+    fontFamily: Fonts.semibold,
+    fontSize: 11.6,
+    letterSpacing: 0.4,
+    marginBottom: 7,
+  },
+  optionRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 7,
+  },
+  option: {
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderWidth: 1,
+    borderRadius: 10,
+  },
+  optionText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 13.2,
+  },
+  detailsToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 14,
+    alignSelf: 'flex-start',
+  },
+  detailsToggleText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 12.7,
+  },
+  sheetInput: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    marginTop: 12,
+    minHeight: 64,
+    fontFamily: Fonts.body,
+    fontSize: 13.8,
+  },
+  sheetTextarea: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    minHeight: 120,
+    fontFamily: Fonts.body,
+    fontSize: 13.8,
+  },
+  sheetPrimary: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 14,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+  sheetPrimaryText: {
+    fontFamily: Fonts.bold,
+    fontSize: 14.3,
+  },
+  sheetNote: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16,
+    textAlign: 'center',
+    marginTop: 10,
   },
 });
