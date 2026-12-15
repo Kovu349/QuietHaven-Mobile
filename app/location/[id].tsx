@@ -152,7 +152,12 @@ export default function LocationDetailsScreen() {
         <TouchableOpacity
           accessibilityRole="button"
           style={styles.trustLink}
-          onPress={() => router.push('/more')}
+          onPress={() =>
+            router.push({
+              pathname: '/more',
+              params: { sheet: 'verify' },
+            })
+          }
         >
           <Text style={[styles.trustLinkText, { color: theme.chipText }]}>
             How we verify

@@ -26,14 +26,13 @@ export default function TabLayout() {
           backgroundColor: theme.card,
           borderTopWidth: 1,
           borderTopColor: theme.border,
-          height: 64 + insets.bottom,
-          paddingBottom: insets.bottom,
+          height: 58 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom - 12, 4),
         },
 
-        // Push the icon and label toward the bottom of the bar.
+        // Push the icon and label to the bottom of the bar.
         tabBarItemStyle: {
           justifyContent: 'flex-end',
-          paddingBottom: 8,
         },
 
         tabBarLabelStyle: {
@@ -73,10 +72,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="more"
         options={{
-          title: 'More',
+          title: 'Settings',
           tabBarIcon: ({ color }) => (
             <Icon
-              name="more"
+              name="settings"
               size={21}
               color={resolveColor(color)}
             />

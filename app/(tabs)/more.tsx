@@ -1,3 +1,4 @@
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import {
   Modal,
@@ -13,11 +14,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FilterChip } from '../../components/FilterChip';
 import { Icon, type IconName } from '../../components/Icon';
 import { Fonts } from '../../constants/Typography';
-import { locations } from '../../data/locations';
 import { useTheme } from '../../hooks/useTheme';
 import { useThemePreference } from '../../hooks/ThemeProvider';
 import { openSupportEmail } from '../../lib/email';
-import { cityFromAddress } from '../../lib/format';
 
 const themeOptions = [
   ['system', 'System'],
@@ -31,15 +30,13 @@ export default function MoreScreen() {
   const theme = useTheme();
   const { preference, setPreference } = useThemePreference();
   const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ sheet?: string }>();
+  const showVerify = verifyVisible || params.sheet === 'verify';
 
-  const cityCounts = locations.reduce<Record<string, number>>(
-    (counts, location) => {
-      const city = cityFromAddress(location.address) || 'Other';
-      counts[city] = (counts[city] ?? 0) + 1;
-      return counts;
-    },
-    {}
-  );
+  const closeVerify = () => {
+    setVerifyVisible(false);
+    if (params.sheet === 'verify') router.setParams({ sheet: '' });
+  };
 
   const shareApp = async () => {
     try {
@@ -84,10 +81,41 @@ export default function MoreScreen() {
     >
       <View style={styles.header}>
         <Text style={[styles.headerTitle, { color: theme.text }]}>
-          More
+          Settings
         </Text>
         <Text style={[styles.headerSubtitle, { color: theme.subtext }]}>
-          Help us keep QuietHaven accurate and useful.
+          Manage QuietHaven and help us keep it accurate.
+        </Text>
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        Appearance
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          styles.appearanceCard,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <View style={styles.appearanceRow}>
+          {themeOptions.map(([value, label]) => (
+            <FilterChip
+              key={value}
+              label={label}
+              active={preference === value}
+              onPress={() => setPreference(value)}
+            />
+          ))}
+        </View>
+        <Text
+          style={[styles.appearanceHint, { color: theme.subtext }]}
+        >
+          System follows your device&apos;s dark mode setting.
         </Text>
       </View>
 
@@ -161,75 +189,15 @@ export default function MoreScreen() {
         />
       </View>
 
-      <View
-        style={[
-          styles.coverageCard,
-          { backgroundColor: theme.brandSoft },
-        ]}
-      >
-        <View style={styles.coverageTitle}>
-          <Icon name="pin" size={12} color={theme.brand} />
-          <Text
-            style={[
-              styles.coverageLabel,
-              { color: theme.chipText },
-            ]}
-          >
-            DALLAS–FORT WORTH
-          </Text>
-        </View>
-        <Text style={[styles.coverageNumber, { color: theme.text }]}>
-          {locations.length} places
-        </Text>
-        <Text
-          style={[styles.coverageCities, { color: theme.subtext }]}
-        >
-          {Object.entries(cityCounts)
-            .map(([city, count]) => `${city} ${count}`)
-            .join(' · ')}
-        </Text>
-      </View>
-
       <Text style={[styles.screenVersion, { color: theme.subtext }]}>
         Version 1.0
       </Text>
 
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>
-        Appearance
-      </Text>
-
-      <View
-        style={[
-          styles.card,
-          styles.appearanceCard,
-          {
-            backgroundColor: theme.card,
-            borderColor: theme.border,
-          },
-        ]}
-      >
-        <View style={styles.appearanceRow}>
-          {themeOptions.map(([value, label]) => (
-            <FilterChip
-              key={value}
-              label={label}
-              active={preference === value}
-              onPress={() => setPreference(value)}
-            />
-          ))}
-        </View>
-        <Text
-          style={[styles.appearanceHint, { color: theme.subtext }]}
-        >
-          System follows your device&apos;s dark mode setting.
-        </Text>
-      </View>
-
       <Modal
-        visible={verifyVisible}
+        visible={showVerify}
         animationType="slide"
         transparent
-        onRequestClose={() => setVerifyVisible(false)}
+        onRequestClose={closeVerify}
       >
         <View style={styles.modalOverlay}>
           <View
@@ -251,7 +219,7 @@ export default function MoreScreen() {
                 </Text>
                 <TouchableOpacity
                   accessibilityLabel="Close How we verify"
-                  onPress={() => setVerifyVisible(false)}
+                  onPress={closeVerify}
                   style={styles.closeIconButton}
                 >
                   <Icon name="x" size={24} color={theme.subtext} />
@@ -296,7 +264,7 @@ export default function MoreScreen() {
                   styles.closeButton,
                   { backgroundColor: theme.brand },
                 ]}
-                onPress={() => setVerifyVisible(false)}
+                onPress={closeVerify}
               >
                 <Text
                   style={[
@@ -525,33 +493,6 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-  },
-  coverageCard: {
-    borderRadius: 16,
-    padding: 16,
-    marginTop: 22,
-  },
-  coverageTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  coverageLabel: {
-    fontFamily: Fonts.semibold,
-    fontSize: 11.6,
-    letterSpacing: 0.6,
-  },
-  coverageNumber: {
-    fontFamily: Fonts.displayBold,
-    fontSize: 28.6,
-    letterSpacing: -0.5,
-    marginTop: 6,
-  },
-  coverageCities: {
-    fontFamily: Fonts.body,
-    fontSize: 11.6,
-    lineHeight: 17.6,
-    marginTop: 3,
   },
   screenVersion: {
     fontFamily: Fonts.body,
