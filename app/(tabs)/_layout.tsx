@@ -27,12 +27,16 @@ export default function TabLayout() {
           borderTopWidth: 1,
           borderTopColor: theme.border,
           height: 58 + insets.bottom,
-          paddingBottom: Math.max(insets.bottom - 12, 4),
+          paddingBottom: Math.max(insets.bottom - 12, 2),
         },
 
-        // Push the icon and label to the bottom of the bar.
+        // Push the icon and label to the bottom of the bar, with no gap
+        // between the icon and its label.
         tabBarItemStyle: {
           justifyContent: 'flex-end',
+        },
+        tabBarIconStyle: {
+          marginBottom: -4,
         },
 
         tabBarLabelStyle: {
@@ -48,7 +52,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="compass"
-              size={21}
+              size={24}
               color={resolveColor(color)}
             />
           ),
@@ -62,7 +66,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="bookmark"
-              size={21}
+              size={24}
               color={resolveColor(color)}
             />
           ),
@@ -76,7 +80,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Icon
               name="settings"
-              size={21}
+              size={24}
               color={resolveColor(color)}
             />
           ),
