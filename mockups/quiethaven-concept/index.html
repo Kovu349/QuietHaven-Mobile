@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · Improved Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2F6F5E;
+    --teal-deep: #24584A;
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --mist: #EFEFEC;
+    --surface: #FFFFFF;
+    --sage: #DCE8E2;
+    --sage-deep: #C7DAD1;
+    --amber: #C98A2E;
+    --amber-bg: #FBF3E0;
+    --amber-line: #F0DFC0;
+    --line: #E3E4DF;
+    --radius-card: 16px;
+    --radius-chip: 8px;
+    --shadow-card: 0 1px 2px rgba(32, 42, 46, .04);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 620px at 6% -12%, #E3EDE8 0%, transparent 58%),
+      radial-gradient(900px 520px at 102% 4%, #F7EBD5 0%, transparent 55%),
+      var(--mist);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 1280px; margin: 0 auto; padding: 36px 32px 48px; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .brandline { display: flex; align-items: center; gap: 14px; }
+
+  .leaf-badge {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--sage); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(47, 111, 94, .16);
+  }
+  .leaf-badge img { width: 30px; height: 30px; object-fit: contain; }
+
+  .page-header h1 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 25px; line-height: 1.1; margin: 0;
+    letter-spacing: -.4px;
+    display: flex; align-items: center; gap: 9px;
+  }
+
+  .page-header h1 span {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--teal);
+    background: var(--sage); border-radius: 999px; padding: 4px 8px;
+  }
+
+  .page-header p { margin: 5px 0 0; font-size: 13px; color: var(--slate); }
+
+  .concept-pill {
+    font-size: 11px; font-weight: 600; color: var(--slate);
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .65);
+    padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  }
+
+  .stage {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  /* ---------- Phone ---------- */
+  .phone-shell { flex: 0 0 auto; }
+
+  .phone {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    background: var(--mist);
+    border: 10px solid #1C2422;
+    border-radius: 56px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+      0 34px 90px rgba(32, 42, 46, .28),
+      0 2px 0 rgba(255, 255, 255, .55) inset;
+  }
+
+  .status-bar {
+    flex: 0 0 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    background: var(--mist);
+    position: relative;
+    z-index: 12;
+  }
+
+  .status-icons { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+
+  .dynamic-island {
+    position: absolute;
+    top: 11px; left: 50%; transform: translateX(-50%);
+    width: 108px; height: 29px;
+    border-radius: 20px;
+    background: #101615;
+    z-index: 20;
+  }
+
+  .app { flex: 1; min-height: 0; position: relative; }
+
+  .screen {
+    height: 100%;
+    overflow-y: auto;
+    padding: 4px 20px 26px;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen--detail { padding-top: 2px; }
+
+  .tabbar {
+    flex: 0 0 68px;
+    height: 68px;
+    display: flex;
+    background: rgba(255, 255, 255, .94);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    z-index: 15;
+  }
+
+  .tab {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px;
+    border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 10.5px; font-weight: 600;
+    color: var(--slate);
+    padding-top: 6px;
+    transition: color .15s ease;
+  }
+  .tab.active { color: var(--teal); }
+  .tab:focus-visible { outline: 2px solid var(--teal); outline-offset: -4px; border-radius: 10px; }
+
+  /* ---------- App primitives ---------- */
+  .screen-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 30px; line-height: 1.08; letter-spacing: -.6px;
+    margin: 12px 0 6px;
+  }
+  .screen-sub { font-size: 13.5px; line-height: 1.45; color: var(--slate); margin: 0 0 17px; }
+
+  .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .area-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 18px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .05em;
+    color: var(--teal); background: var(--sage);
+    border-radius: 999px; padding: 5px 9px;
+    white-space: nowrap;
+  }
+
+  .search {
+    display: flex; align-items: center; gap: 9px;
+    height: 46px; padding: 0 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--slate);
+  }
+  .search input {
+    flex: 1; min-width: 0;
+    border: 0; outline: 0; background: transparent;
+    font: inherit; font-size: 13.5px; color: var(--ink);
+  }
+  .search input::placeholder { color: #8A9397; }
+  .search-clear {
+    border: 0; background: var(--mist); color: var(--slate);
+    width: 22px; height: 22px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .search:focus-within { border-color: var(--sage-deep); box-shadow: 0 0 0 3px rgba(47, 111, 94, .08); }
+
+  .chip-scroll {
+    display: flex; gap: 7px;
+    overflow-x: auto;
+    padding: 12px 1px 4px;
+    scrollbar-width: none;
+  }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+
+  .activity {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--slate);
+    font: inherit; font-size: 11.5px; font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .activity.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .activity:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .micro-note {
+    display: flex; align-items: flex-start; gap: 5px;
+    font-size: 10.5px; line-height: 1.45; color: #7C868A;
+    margin: 8px 0 0;
+  }
+  .micro-note.center { justify-content: center; text-align: center; }
+
+  .section-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: -.2px;
+    margin: 23px 0 11px;
+  }
+  .section-title .count {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; font-weight: 600; color: var(--slate);
+    letter-spacing: 0;
+  }
+
+  /* ---------- Place cards ---------- */
+  .place {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    outline: none;
+  }
+  .place:hover { transform: translateY(-1px); box-shadow: 0 7px 20px rgba(32, 42, 46, .08); border-color: #D8DBD4; }
+  .place:focus-visible { box-shadow: 0 0 0 3px rgba(47, 111, 94, .18); border-color: var(--sage-deep); }
+
+  .place-top { display: flex; align-items: flex-start; gap: 11px; }
+  .place-icon {
+    flex: 0 0 auto;
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--sage); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .place-icon--sm { width: 34px; height: 34px; border-radius: 10px; }
+  .place-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .place-name { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+  .place-cat { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .place-chevron { color: #9AA2A4; margin-top: 9px; }
+
+  .place-addr {
+    display: flex; align-items: flex-start; gap: 5px;
+    font-size: 11.5px; line-height: 1.4; color: var(--slate);
+    margin-top: 10px;
+  }
+  .place-addr svg { flex: 0 0 auto; margin-top: 1px; }
+
+  .place-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+
+  .place-trust {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-top: 9px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .bookmark-btn {
+    flex: 0 0 auto;
+    width: 32px; height: 32px; border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--sage); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .bookmark-btn:hover { background: var(--sage-deep); }
+
+  /* ---------- Chips & trust ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 8px;
+    border-radius: var(--radius-chip);
+    font-size: 10.5px; font-weight: 600; line-height: 1.25;
+    white-space: nowrap;
+  }
+  .chip--sage { background: var(--sage); color: #24584A; }
+  .chip--ghost { background: transparent; border: 1px dashed #C9CDC7; color: var(--slate); }
+  .chip--amber { background: var(--amber-bg); color: #8A5A12; border: 1px solid var(--amber-line); letter-spacing: .05em; }
+
+  .trust { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; }
+  .trust--warn { color: #8A5A12; }
+  .trust--ok { color: var(--teal); }
+  .trust--muted { color: var(--slate); }
+
+  /* ---------- Detail ---------- */
+  .detail-top { display: flex; align-items: center; justify-content: space-between; padding: 7px 0 12px; }
+
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .icon-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .icon-btn--plain { border: 0; background: transparent; width: 32px; height: 32px; color: var(--slate); }
+
+
+  .detail-name {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 27px; line-height: 1.08; letter-spacing: -.5px;
+    margin: 16px 0 4px;
+  }
+  .detail-meta { font-size: 12px; color: var(--slate); }
+  .detail-addr { display: flex; align-items: flex-start; gap: 5px; font-size: 12.5px; line-height: 1.4; color: var(--slate); margin-top: 9px; }
+  .detail-addr svg { flex: 0 0 auto; margin-top: 1px; }
+
+  .trust-banner {
+    display: flex; gap: 10px;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 13px;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-line);
+    color: #8A5A12;
+  }
+  .trust-banner-icon { flex: 0 0 auto; margin-top: 1px; }
+  .trust-banner .title { font-size: 12px; font-weight: 700; color: #7A4E0C; }
+  .trust-banner .body { font-size: 11px; line-height: 1.45; color: #8A5A12; margin-top: 2px; }
+  .trust-banner--ok { background: var(--sage); border-color: var(--sage-deep); color: #24584A; }
+  .trust-banner--ok .title { color: #1D4A3D; }
+  .trust-banner--ok .body { color: #3F6257; }
+  .trust-banner--ok .link-btn { color: #1D4A3D; }
+
+  .trust-row {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 14px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--sage);
+    border: 1px solid var(--sage-deep);
+    color: #24584A;
+    font-size: 10.5px; font-weight: 600;
+  }
+  .trust-row .link-btn { margin: 0 0 0 auto; color: #1D4A3D; font-size: 10px; }
+
+
+
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    border: 0; background: none; padding: 0;
+    margin-top: 6px;
+    font: inherit; font-size: 11px; font-weight: 700;
+    color: #7A4E0C; text-decoration: underline; text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .actions .btn--primary { flex: 1; }
+  .actions .btn--secondary { flex: 0 0 auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: 0; border-radius: 12px;
+    padding: 13px 15px;
+    font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .btn--primary { background: var(--teal); color: #fff; }
+  .btn--primary:hover { background: var(--teal-deep); }
+  .btn--secondary { background: var(--surface); color: var(--teal); border: 1px solid var(--teal); }
+  .btn--ghost { background: transparent; color: var(--teal); border: 1px solid var(--line); }
+  .btn--ghost:hover { border-color: var(--sage-deep); background: rgba(220, 232, 226, .35); }
+  .btn--full { width: 100%; margin-top: 12px; }
+  .btn.is-disabled { opacity: .45; }
+
+  .fact-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2px 14px;
+    margin-top: 15px;
+  }
+  .fact {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10.5px 0;
+    border-bottom: 1px solid #EEF0EC;
+    font-size: 12.5px;
+  }
+  .fact:last-child { border-bottom: 0; }
+  .fact-label { display: flex; align-items: center; gap: 7px; color: var(--slate); }
+  .fact-value { font-weight: 600; text-align: right; }
+  .fact-value.unknown { color: #8A9397; font-weight: 500; }
+
+  .link-row {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 10px;
+    font-size: 11.5px; font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+  }
+  .link-row:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+  .amenity-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .condition-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .condition-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .condition-meta { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--slate); margin-top: 9px; }
+  .condition-empty { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--slate); }
+  .condition-card .micro-note { margin-top: 4px; }
+
+  .notes-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 12.5px; line-height: 1.55; color: #3D4A4F;
+  }
+
+  .action-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .action-row {
+    width: 100%;
+    display: flex; align-items: center; gap: 11px;
+    padding: 12px 13px;
+    background: var(--surface);
+    border: 0; border-bottom: 1px solid #EEF0EC;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--ink);
+    text-align: left; cursor: pointer;
+  }
+  .action-row:last-child { border-bottom: 0; }
+  .action-row:hover { background: #FAFAF8; }
+  .action-row > svg:last-child { margin-left: auto; color: var(--slate); }
+  .action-icon {
+    flex: 0 0 auto;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--sage); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .coverage-card { margin-top: 22px; background: var(--sage); border-radius: 16px; padding: 16px; }
+  .coverage-title { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #24584A; }
+  .coverage-num { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 26px; font-weight: 700; color: #1D4A3D; margin-top: 6px; letter-spacing: -.5px; }
+  .coverage-cities { font-size: 10.5px; line-height: 1.55; color: #3F6257; margin-top: 3px; }
+
+  .version { text-align: center; font-size: 10.5px; color: var(--slate); margin-top: 26px; }
+
+  /* ---------- Empty states ---------- */
+  .empty {
+    text-align: center;
+    padding: 34px 18px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .empty-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: var(--sage); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .empty-title { font-size: 14px; font-weight: 700; }
+  .empty p { font-size: 11.5px; line-height: 1.5; color: var(--slate); margin: 5px 0 16px; }
+  .empty .btn { font-size: 12px; padding: 11px 14px; }
+
+  .recent-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .recent-row > svg:last-child { margin-left: auto; color: #9AA2A4; }
+
+  /* ---------- Sheets ---------- */
+  #sheet-root { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+  #sheet-root:empty { display: none; }
+  .sheet-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; pointer-events: auto; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(20, 28, 26, .45); animation: fadeIn .18s ease; }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-height: 84%;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 20px 22px;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .16);
+    animation: sheetUp .22s cubic-bezier(.2, .8, .2, 1);
+    scrollbar-width: none;
+  }
+  .sheet::-webkit-scrollbar { display: none; }
+  .sheet-grip { width: 38px; height: 4px; border-radius: 2px; background: #D5D8D2; margin: 0 auto 13px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet-head h2 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 19px; margin: 0; letter-spacing: -.3px; }
+  .sheet-sub { font-size: 11.5px; line-height: 1.5; color: var(--slate); margin: 5px 0 14px; }
+  .sheet-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--slate); margin-top: 13px; }
+
+  .option-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 7px 0 4px; }
+  .option {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font: inherit; font-size: 12px; font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .option.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .option:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .textarea, .text-input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font: inherit; font-size: 13px; color: var(--ink);
+    background: #FCFCFA;
+    outline: none;
+    margin-bottom: 9px;
+  }
+  .textarea { resize: vertical; min-height: 88px; }
+  .textarea:focus, .text-input:focus { border-color: var(--sage-deep); box-shadow: 0 0 0 3px rgba(47, 111, 94, .08); }
+
+  .verify-list { display: flex; flex-direction: column; gap: 13px; }
+  .verify-item p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--slate); }
+
+  @keyframes sheetUp { from { transform: translateY(34px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  #toast-root { position: absolute; left: 0; right: 0; bottom: 82px; z-index: 90; pointer-events: none; }
+  .toast {
+    margin: 0 20px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px; font-weight: 500;
+    line-height: 1.4;
+    padding: 11px 14px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+    animation: toastIn .2s ease;
+  }
+  @keyframes toastIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* ---------- Notes panel ---------- */
+  .notes { width: 372px; padding-top: 10px; }
+  .notes h2 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 17px; letter-spacing: -.2px;
+    margin: 0 0 10px;
+  }
+  .note-card {
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(32, 42, 46, .08);
+    border-radius: 16px;
+    padding: 15px 17px;
+    margin-bottom: 11px;
+    backdrop-filter: blur(6px);
+  }
+  .notes ul { margin: 0; padding-left: 17px; font-size: 12.5px; line-height: 1.58; color: #3D4A4F; }
+  .notes li { margin-bottom: 6px; }
+  .notes li:last-child { margin-bottom: 0; }
+  .notes li strong { color: var(--ink); }
+  .state-legend { display: flex; flex-direction: column; gap: 9px; }
+  .state-row { display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--slate); }
+  .state-row > span:first-child { flex: 0 0 auto; }
+  .note-card--quiet { font-size: 11.5px; line-height: 1.55; color: var(--slate); }
+  .note-card--quiet strong { color: var(--ink); }
+
+  .page-footer { margin-top: 30px; text-align: center; font-size: 10.5px; color: #8A9397; }
+
+  @media (max-width: 980px) {
+    .stage { flex-direction: column; align-items: center; }
+    .notes { width: min(100%, 560px); }
+    .page-header { align-items: flex-start; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div class="brandline">
+      <span class="leaf-badge" id="brand-leaf"></span>
+      <div>
+        <h1>QuietHaven <span>Concept</span></h1>
+        <p>An interactive mockup of the improved discovery experience.</p>
+      </div>
+    </div>
+    <div class="concept-pill">Design review · interactive</div>
+  </header>
+
+  <main class="stage">
+    <div class="phone-shell">
+      <div class="phone">
+        <div class="dynamic-island"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.2a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+            <svg width="23" height="11" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
+          </div>
+        </div>
+        <div class="app" id="app"></div>
+        <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+        <div id="sheet-root"></div>
+        <div id="toast-root" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <h2>What changed</h2>
+      <div class="note-card">
+        <ul>
+          <li><strong>Truthful trust language.</strong> Unverified amenities are “reported”, never “available”. Every listing carries a freshness state.</li>
+          <li><strong>Activity-first discovery.</strong> Quiet study, remote work, reading, group work, meetings — driven by actual attributes.</li>
+          <li><strong>Decision-ready detail.</strong> Hours, conditions, amenities by confidence, directions, save.</li>
+          <li><strong>Three-tab IA.</strong> Discover · Saved · More, matching the design system sheet.</li>
+          <li><strong>Five-second reporting.</strong> Noise, crowd, seating; reports expire automatically.</li>
+          <li><strong>Saved + recently viewed</strong>, persisted locally and ready for the real app.</li>
+        </ul>
+      </div>
+
+      <h2>Example states</h2>
+      <div class="note-card">
+        <div class="state-legend">
+          <div class="state-row"><span class="trust trust--ok" id="ex-verified"></span> Baseline fact, fresh</div>
+          <div class="state-row"><span class="trust trust--warn" id="ex-unverified"></span> No recent check</div>
+          <div class="state-row"><span class="chip chip--sage" id="ex-report"></span> Community report, expires</div>
+          <div class="state-row"><span class="chip chip--amber">SPONSORED</span> Always labeled, never re-ranked</div>
+        </div>
+      </div>
+
+      <div class="note-card note-card--quiet">
+        <strong>Dec 14, 2026 data pass:</strong> all 15 listings were checked against official sources for identity and weekly hours. Four needed address corrections. Live conditions cannot be verified remotely, so they stay community-reported with an expiry.
+      </div>
+    </aside>
+  </main>
+
+  <footer class="page-footer">
+    QuietHaven concept · interactive HTML mockup · designed from the QuietHaven Design System
+  </footer>
+</div>
+
+<script>
+  /* ============================================================
+     Icons
+     ============================================================ */
+  const ICONS = {
+    leaf: '<path d="M20 4C11 4 5 9 5 17c0 1.5.3 2.6.7 3.4C7 12 12 8 18 7c-5 2-9 6-10.5 13 1 .4 2 .6 3.2.6C18 20.6 20 13 20 4Z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z"/>',
+    bookmark: '<path d="M6 4h12v17l-6-4-6 4V4Z"/>',
+    bookmarkFilled: '<path d="M6 4h12v17l-6-4-6 4V4Z" fill="currentColor"/>',
+    more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    chevronRight: '<path d="m9 5 7 7-7 7"/>',
+    chevronLeft: '<path d="m15 5-7 7 7 7"/>',
+    pin: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    wifi: '<path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.2a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+    plug: '<path d="M9 2v5"/><path d="M15 2v5"/><path d="M6 7h12v3a6 6 0 0 1-12 0V7Z"/><path d="M12 16v6"/>',
+    restroom: '<path d="M7 4h10v16H7z"/><circle cx="14" cy="12" r="1"/>',
+    seat: '<path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4H4v-4Z"/><path d="M6 17v3"/><path d="M18 17v3"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 3v18"/>',
+    car: '<path d="m5 12 1.5-4.5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 1.5L19 12"/><path d="M4 12h16v5H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>',
+    laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+    volume: '<path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.5A5.5 5.5 0 0 1 21 20"/>',
+    shield: '<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 5h11l-2 4 2 4H5"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.3"/><path d="m8.3 13.2 7.4 4.3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    x: '<path d="m6 6 12 12"/><path d="m18 6-12 12"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><circle cx="12" cy="17" r=".5"/>',
+    arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    coffee: '<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M6 3v2"/><path d="M10 3v2"/><path d="M14 3v2"/>',
+    library: '<path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/>',
+    cap: '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/>'
+  };
+
+  function icon(name, size = 18) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+
+  document.getElementById('brand-leaf').innerHTML = '<img src="../../assets/images/leaf.png" alt="" />';
+  document.getElementById('ex-verified').innerHTML = icon('shield', 13) + ' Checked Nov 2026 · official source';
+  document.getElementById('ex-unverified').innerHTML = icon('shield', 13) + ' Not recently verified';
+  document.getElementById('ex-report').innerHTML = icon('volume', 12) + ' Noise: Quiet';
+
+  /* ============================================================
+     Data (identity fields are the real current dataset)
+     ============================================================ */
+  const LOCATIONS = [
+    {
+      id: 'garland-central-library', name: 'Garland Central Library', category: 'Library', city: 'Garland',
+      address: '625 Austin St, Garland, TX', website: 'http://www.library.garlandtx.gov',
+      notes: 'Group study rooms for 1–8 people are available for library patrons.',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: true, parking: true, computers: null }
+    },
+    {
+      id: 'north-garland-library', name: 'North Garland Library', category: 'Library', city: 'Garland',
+      address: '3845 N Garland Ave, Garland, TX', website: 'http://www.library.garlandtx.gov',
+      notes: 'Group study rooms are available for library patrons.',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: true, parking: true, computers: null }
+    },
+    {
+      id: 'south-garland-library', name: 'South Garland Library', category: 'Library', city: 'Garland',
+      address: '4845 Broadway Blvd, Garland, TX', website: 'http://www.library.garlandtx.gov',
+      notes: 'Includes group study rooms available for collaborative study sessions.',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: true, parking: true, computers: null }
+    },
+    {
+      id: 'richardson-public-library', name: 'Richardson Public Library', category: 'Library', city: 'Richardson',
+      address: '421 W. Arapaho Rd, Richardson, TX 75080', website: 'https://www.cor.net/departments/public-library',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'plano-public-library', name: 'Plano Public Library', category: 'Library', city: 'Plano',
+      address: '2501 Coit Rd, Plano, TX 75075', website: 'https://www.plano.gov/plano-public-library',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'rowlett-public-library', name: 'Rowlett Public Library', category: 'Library', city: 'Rowlett',
+      address: '3900 Main St, Rowlett, TX', website: 'https://www.rowletttx.gov/93/Library',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: '1418-coffee', name: '1418 Coffee', category: 'Coffee Shop', city: 'Plano',
+      address: '1418 K Ave, Plano, TX', website: 'https://www.1418coffee.com/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'rosalind-coffee', name: 'Rosalind Coffee', category: 'Coffee Shop', city: 'Garland',
+      address: '107 N 6th St, Garland, TX 75040', website: 'https://www.rosalindcoffeetx.com/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'black-rock-coffee-bar', name: 'Black Rock Coffee Bar', category: 'Coffee Shop', city: 'Garland',
+      address: '5200 N Garland Ave, Garland, TX 75040', website: 'https://www.br.coffee/locations/garland-ave-george-bush-toll-rd',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'scooters-coffee', name: "Scooter's Coffee", category: 'Coffee Shop', city: 'Garland',
+      address: '2904 Lavon Dr, Garland, TX 75040', website: 'https://www.scooterscoffee.com/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'mudleaf-coffee', name: 'Mudleaf Coffee', category: 'Coffee Shop', city: 'Plano',
+      address: '3100 Independence Pkwy #300, Plano, TX 75075', website: 'https://mudleafcoffee.com/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'dallas-college-richland-library', name: 'Dallas College Richland Library', category: 'Academic Library', city: 'Dallas',
+      address: '12800 Abrams Rd, Dallas, TX', website: 'https://www.dallascollege.edu/resources/learning-commons/library/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'ut-dallas-library', name: 'UT Dallas Library', category: 'Academic Library', city: 'Richardson',
+      address: '800 W Campbell Rd, Richardson, TX', website: 'https://library.utdallas.edu/',
+      notes: 'Visitors must present a valid government-issued photo ID to enter.',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: true, parking: null, computers: true }
+    },
+    {
+      id: 'collin-college-plano-library', name: 'Collin College Plano Library', category: 'Academic Library', city: 'Plano',
+      address: '2800 E. Spring Creek Parkway Plano, TX 75074', website: 'https://www.collin.edu/library/',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: null }
+    },
+    {
+      id: 'smu-fondren-library', name: 'SMU Fondren Library', category: 'Academic Library', city: 'Dallas',
+      address: '6414 Robert S. Hyer Ln, Dallas, TX 75205', website: 'https://www.smu.edu/libraries',
+      amenities: { wifi: true, outlets: true, restrooms: true, seating: true, studyRooms: null, parking: null, computers: true }
+    }
+  ];
+
+  // Weekly hours from official sources, checked 2026-12-14. Order is Sunday
+  // through Saturday to match Date#getDay.
+  const HOURS = {
+    'garland-central-library': ['2:00 PM–6:00 PM', '9:00 AM–8:00 PM', '9:00 AM–8:00 PM', '9:00 AM–8:00 PM', '9:00 AM–8:00 PM', '10:00 AM–6:00 PM', '10:00 AM–6:00 PM'],
+    'north-garland-library': ['Closed', 'Closed', '12:00 PM–8:00 PM', '10:00 AM–6:00 PM', '12:00 PM–8:00 PM', '10:00 AM–6:00 PM', '10:00 AM–6:00 PM'],
+    'south-garland-library': ['Closed', 'Closed', '12:00 PM–8:00 PM', '10:00 AM–6:00 PM', '12:00 PM–8:00 PM', '10:00 AM–6:00 PM', '10:00 AM–6:00 PM'],
+    'richardson-public-library': ['2:00 PM–6:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '10:00 AM–6:00 PM', '10:00 AM–6:00 PM'],
+    'plano-public-library': ['1:00 PM–5:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '9:00 AM–9:00 PM', '9:00 AM–6:00 PM', '10:00 AM–6:00 PM'],
+    'rowlett-public-library': ['Closed', '9:30 AM–8:30 PM', '9:30 AM–8:30 PM', '9:30 AM–8:30 PM', '9:30 AM–8:30 PM', '9:30 AM–5:30 PM', '9:30 AM–5:30 PM'],
+    '1418-coffee': ['8:00 AM–5:00 PM', '6:00 AM–9:00 PM', '6:00 AM–9:00 PM', '6:00 AM–9:00 PM', '6:00 AM–9:00 PM', '6:00 AM–9:00 PM', '8:00 AM–9:00 PM'],
+    'rosalind-coffee': ['8:00 AM–3:00 PM', '7:00 AM–3:00 PM', '7:00 AM–3:00 PM', '7:00 AM–3:00 PM', '7:00 AM–3:00 PM', '7:00 AM–5:00 PM', '8:00 AM–5:00 PM'],
+    'black-rock-coffee-bar': ['6:00 AM–8:00 PM', '5:00 AM–8:00 PM', '5:00 AM–8:00 PM', '5:00 AM–8:00 PM', '5:00 AM–8:00 PM', '5:00 AM–8:00 PM', '6:00 AM–8:00 PM'],
+    'scooters-coffee': ['5:30 AM–8:00 PM', '5:30 AM–8:00 PM', '5:30 AM–8:00 PM', '5:30 AM–8:00 PM', '5:30 AM–8:00 PM', '5:30 AM–8:00 PM', '5:30 AM–8:00 PM'],
+    'mudleaf-coffee': ['Closed', '7:00 AM–8:00 PM', '7:00 AM–8:00 PM', '7:00 AM–8:00 PM', '7:00 AM–8:00 PM', '7:00 AM–8:00 PM', '7:00 AM–8:00 PM'],
+    'dallas-college-richland-library': ['Closed', '8:00 AM–8:00 PM', '8:00 AM–8:00 PM', '8:00 AM–8:00 PM', '8:00 AM–8:00 PM', '8:00 AM–5:00 PM', '9:00 AM–2:00 PM'],
+    'ut-dallas-library': ['11:00 AM–8:00 PM', '7:30 AM–10:00 PM', '7:30 AM–10:00 PM', '7:30 AM–10:00 PM', '7:30 AM–10:00 PM', '7:30 AM–8:00 PM', '9:00 AM–6:00 PM'],
+    'collin-college-plano-library': ['Closed', '7:45 AM–8:00 PM', '7:45 AM–8:00 PM', '7:45 AM–8:00 PM', '7:45 AM–8:00 PM', '7:45 AM–5:00 PM', '8:00 AM–4:00 PM'],
+    'smu-fondren-library': ['10:00 AM–9:00 PM', '7:30 AM–9:00 PM', '7:30 AM–9:00 PM', '7:30 AM–9:00 PM', '7:30 AM–9:00 PM', '7:30 AM–9:00 PM', '10:00 AM–6:00 PM']
+  };
+
+  const hoursToday = l => (HOURS[l.id] ? HOURS[l.id][new Date().getDay()] : 'Not confirmed');
+
+  const CATEGORY_ICON = { 'Library': 'library', 'Coffee Shop': 'coffee', 'Academic Library': 'cap' };
+
+  const AMENITIES = [
+    ['wifi', 'Wi-Fi', 'wifi'],
+    ['outlets', 'Outlets', 'plug'],
+    ['restrooms', 'Restrooms', 'restroom'],
+    ['seating', 'Seating', 'seat'],
+    ['studyRooms', 'Study rooms', 'book'],
+    ['parking', 'Parking', 'car'],
+    ['computers', 'Computers', 'laptop']
+  ];
+
+  const ACTIVITIES = [
+    { key: 'all', label: 'All', icon: 'compass', test: () => true },
+    { key: 'quiet', label: 'Quiet study', icon: 'volume', test: l => l.category.includes('Library') || l.amenities.studyRooms === true },
+    { key: 'work', label: 'Remote work', icon: 'laptop', test: l => l.amenities.wifi === true && l.amenities.outlets === true },
+    { key: 'reading', label: 'Reading', icon: 'book', test: l => l.amenities.seating === true },
+    { key: 'group', label: 'Group work', icon: 'users', test: l => l.amenities.studyRooms === true },
+    { key: 'meeting', label: 'Meetings', icon: 'coffee', test: l => l.category === 'Coffee Shop' || l.amenities.studyRooms === true }
+  ];
+
+  /* ============================================================
+     State
+     ============================================================ */
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem('qh-concept-saved');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) { /* localStorage unavailable on file:// in some setups */ }
+    return ['garland-central-library', '1418-coffee'];
+  }
+
+  function persistSaved() {
+    try { localStorage.setItem('qh-concept-saved', JSON.stringify([...state.saved])); } catch (e) { /* noop */ }
+  }
+
+  const state = {
+    tab: 'discover',
+    selectedId: null,
+    search: '',
+    activity: 'all',
+    saved: new Set(loadSaved()),
+    recent: [],
+    reports: {},
+    sheet: null,
+    draft: { noise: null, crowd: null, seating: null }
+  };
+
+  const els = {
+    app: document.getElementById('app'),
+    tabbar: document.getElementById('tabbar'),
+    sheetRoot: document.getElementById('sheet-root'),
+    toastRoot: document.getElementById('toast-root')
+  };
+
+  /* ============================================================
+     Helpers
+     ============================================================ */
+  const getLocation = id => LOCATIONS.find(l => l.id === id);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function filteredLocations() {
+    const q = state.search.trim().toLowerCase();
+    const activity = ACTIVITIES.find(a => a.key === state.activity) || ACTIVITIES[0];
+    return LOCATIONS.filter(l => {
+      if (!activity.test(l)) return false;
+      if (!q) return true;
+      return [l.name, l.category, l.address, l.city].some(v => v.toLowerCase().includes(q));
+    });
+  }
+
+  function amenityText(value, label) {
+    if (value === true) return label;
+    if (value === false) return 'No ' + label.toLowerCase();
+    return label + '?';
+  }
+
+  function amenityChip(key, label, iconName, value) {
+    const cls = value === true ? 'chip--sage' : value === false ? 'chip--ghost' : 'chip--ghost';
+    return '<span class="chip ' + cls + '">' + icon(iconName, 12) + esc(amenityText(value, label)) + '</span>';
+  }
+
+  // Reflects the Dec 14, 2026 verification pass. Only identity + hours were
+  // checked; live conditions are never "verified" here.
+  function trustState(l) {
+    if (l.id === 'richardson-public-library') {
+      return {
+        level: 'warn',
+        text: 'Address recently changed',
+        detail: 'The library moved after renovations. Some city pages still show the old or temporary address.'
+      };
+    }
+    if (l.id === 'rosalind-coffee') {
+      return {
+        level: 'warn',
+        text: 'Hours conflict across sources',
+        detail: 'Official pages disagree on closing times. Call before visiting.'
+      };
+    }
+    return {
+      level: 'ok',
+      text: 'Checked Dec 14, 2026',
+      detail: 'Identity and weekly hours were checked against the venue or operator website. Amenities and live conditions are not verified.'
+    };
+  }
+
+  function toast(message) {
+    clearTimeout(toast._timer);
+    els.toastRoot.innerHTML = '<div class="toast">' + esc(message) + '</div>';
+    toast._timer = setTimeout(() => { els.toastRoot.innerHTML = ''; }, 3200);
+  }
+
+  function shareText(text) {
+    if (navigator.share) {
+      return navigator.share({ text }).catch(() => {});
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text)
+        .then(() => toast('Copied to clipboard.'))
+        .catch(() => toast('Sharing is not available in this preview.'));
+    }
+    toast('Sharing is not available in this preview.');
+    return Promise.resolve();
+  }
+
+  /* ============================================================
+     Discover
+     ============================================================ */
+  function renderPlaceCard(l) {
+    const known = AMENITIES.filter(([key]) => l.amenities[key] === true).slice(0, 3);
+    const trust = trustState(l);
+    return '<div class="place" role="button" tabindex="0" data-action="open" data-id="' + l.id + '" aria-label="' + esc(l.name) + ', ' + esc(l.category) + ', view details">' +
+      '<div class="place-top">' +
+        '<span class="place-icon">' + icon(CATEGORY_ICON[l.category] || 'pin', 20) + '</span>' +
+        '<span class="place-main"><span class="place-name">' + esc(l.name) + '</span><span class="place-cat">' + esc(l.category) + ' · ' + esc(l.city) + '</span></span>' +
+        '<span class="place-chevron">' + icon('chevronRight', 16) + '</span>' +
+      '</div>' +
+      '<div class="place-addr">' + icon('pin', 13) + '<span>' + esc(l.address) + '</span></div>' +
+      '<div class="place-chips">' +
+        (known.length
+          ? known.map(([, label, ic]) => '<span class="chip chip--sage">' + icon(ic, 12) + esc(label) + '</span>').join('') +
+            (AMENITIES.length > known.length ? '<span class="chip chip--ghost">+' + (AMENITIES.length - known.length) + ' more</span>' : '')
+          : '<span class="chip chip--ghost">' + icon('help', 12) + 'Amenities not confirmed</span>') +
+      '</div>' +
+      '<div class="place-trust">' +
+        '<span class="trust trust--' + trust.level + '">' + icon('shield', 12) + esc(trust.text) + '</span>' +
+        '<span class="trust trust--muted">' + esc(l.city) + '</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderResults(list) {
+    if (!list.length) {
+      return '<div class="empty">' +
+        '<div class="empty-icon">' + icon('search', 24) + '</div>' +
+        '<div class="empty-title">No places match</div>' +
+        '<p>Try another activity, or clear your search and start again.</p>' +
+        '<button class="btn btn--primary" data-action="reset-filters">Clear filters</button>' +
+      '</div>';
+    }
+    return list.map(renderPlaceCard).join('');
+  }
+
+  function renderDiscover() {
+    const results = filteredLocations();
+    return '<div class="title-row"><div>' +
+        '<h1 class="screen-title">Discover</h1>' +
+        '<p class="screen-sub">Find a space that fits what you\'re doing.</p>' +
+      '</div><span class="area-pill">' + icon('pin', 11) + 'DFW</span></div>' +
+      '<div class="search">' + icon('search', 18) +
+        '<input data-search placeholder="Search places, cities, or addresses" value="' + esc(state.search) + '" aria-label="Search places">' +
+        '<button class="search-clear" data-action="clear-search" aria-label="Clear search"' + (state.search ? '' : ' hidden') + '>' + icon('x', 13) + '</button>' +
+      '</div>' +
+      '<div class="chip-scroll" role="group" aria-label="What do you want to do?">' +
+        ACTIVITIES.map(a => '<button class="activity' + (state.activity === a.key ? ' active' : '') + '" data-action="activity" data-activity="' + a.key + '">' + icon(a.icon, 14) + esc(a.label) + '</button>').join('') +
+      '</div>' +
+      '<p class="micro-note">' + icon('info', 12) + 'Activity filters use reported amenities and may be incomplete.</p>' +
+      '<div class="section-title"><span>Places in DFW</span><span class="count" id="result-count">' + results.length + ' ' + (results.length === 1 ? 'place' : 'places') + '</span></div>' +
+      '<div id="results">' + renderResults(results) + '</div>';
+  }
+
+  /* ============================================================
+     Saved
+     ============================================================ */
+  function renderSavedCard(l) {
+    const known = AMENITIES.filter(([key]) => l.amenities[key] === true).slice(0, 3);
+    const trust = trustState(l);
+    return '<div class="place" role="button" tabindex="0" data-action="open" data-id="' + l.id + '" aria-label="' + esc(l.name) + ', saved. View details">' +
+      '<div class="place-top">' +
+        '<span class="place-icon">' + icon(CATEGORY_ICON[l.category] || 'pin', 20) + '</span>' +
+        '<span class="place-main"><span class="place-name">' + esc(l.name) + '</span><span class="place-cat">' + esc(l.category) + ' · ' + esc(l.city) + '</span></span>' +
+        '<button class="bookmark-btn" data-action="save" data-id="' + l.id + '" aria-label="Remove ' + esc(l.name) + ' from saved">' + icon('bookmarkFilled', 16) + '</button>' +
+      '</div>' +
+      '<div class="place-addr">' + icon('pin', 13) + '<span>' + esc(l.address) + '</span></div>' +
+      '<div class="place-chips">' +
+        (known.length
+          ? known.map(([, label, ic]) => '<span class="chip chip--sage">' + icon(ic, 12) + esc(label) + '</span>').join('') +
+            (AMENITIES.length > known.length ? '<span class="chip chip--ghost">+' + (AMENITIES.length - known.length) + ' more</span>' : '')
+          : '<span class="chip chip--ghost">' + icon('help', 12) + 'Amenities not confirmed</span>') +
+      '</div>' +
+      '<div class="place-trust">' +
+        '<span class="trust trust--' + trust.level + '">' + icon('shield', 12) + esc(trust.text) + '</span>' +
+        '<span class="trust trust--muted">' + icon('bookmark', 12) + 'Saved</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderRecentRow(l) {
+    return '<div class="recent-row" role="button" tabindex="0" data-action="open" data-id="' + l.id + '">' +
+      '<span class="place-icon place-icon--sm">' + icon(CATEGORY_ICON[l.category] || 'pin', 16) + '</span>' +
+      '<span class="place-main"><span class="place-name">' + esc(l.name) + '</span><span class="place-cat">' + esc(l.category) + ' · ' + esc(l.city) + '</span></span>' +
+      icon('chevronRight', 15) +
+    '</div>';
+  }
+
+  function renderSaved() {
+    const items = LOCATIONS.filter(l => state.saved.has(l.id));
+    const recent = state.recent.filter(id => !state.saved.has(id)).map(getLocation).filter(Boolean);
+
+    return '<h1 class="screen-title">Saved</h1>' +
+      '<p class="screen-sub">Places you want to come back to.</p>' +
+      (items.length
+        ? '<div class="section-title"><span>Your places</span><span class="count">' + items.length + '</span></div>' + items.map(renderSavedCard).join('')
+        : '<div class="empty">' +
+            '<div class="empty-icon">' + icon('bookmark', 24) + '</div>' +
+            '<div class="empty-title">Nothing saved yet</div>' +
+            '<p>Save a place from Discover to keep it here.</p>' +
+            '<button class="btn btn--primary" data-action="tab" data-tab="discover">Discover places</button>' +
+          '</div>') +
+      (recent.length
+        ? '<div class="section-title"><span>Recently viewed</span></div>' + recent.map(renderRecentRow).join('')
+        : '') +
+      '<div class="section-title"><span>Why save?</span></div>' +
+      '<div class="notes-card">Saved places stay on this device and will show when their details change. No account needed.</div>';
+  }
+
+  /* ============================================================
+     More
+     ============================================================ */
+  function actionRow(action, label, iconName, extra) {
+    return '<button class="action-row" data-action="' + action + '"' + (extra || '') + '>' +
+      '<span class="action-icon">' + icon(iconName, 16) + '</span>' +
+      '<span>' + esc(label) + '</span>' +
+      icon('chevronRight', 15) +
+    '</button>';
+  }
+
+  function renderMore() {
+    return '<h1 class="screen-title">More</h1>' +
+      '<p class="screen-sub">Help us keep QuietHaven accurate and useful.</p>' +
+      '<div class="section-title"><span>Trust &amp; data</span></div>' +
+      '<div class="action-list">' +
+        actionRow('sheet', 'How we verify', 'shield', ' data-sheet="verify"') +
+        actionRow('sheet', 'Report a wrong listing', 'flag', ' data-sheet="feedback"') +
+        actionRow('sheet', 'Suggest a place', 'plus', ' data-sheet="suggest"') +
+      '</div>' +
+      '<div class="section-title"><span>QuietHaven</span></div>' +
+      '<div class="action-list">' +
+        actionRow('share-app', 'Share QuietHaven', 'share') +
+        actionRow('email', 'Send feedback', 'mail') +
+        actionRow('sheet', 'About QuietHaven', 'info', ' data-sheet="about"') +
+      '</div>' +
+      '<div class="coverage-card">' +
+        '<div class="coverage-title">' + icon('pin', 12) + 'Dallas–Fort Worth</div>' +
+        '<div class="coverage-num">15 places</div>' +
+        '<div class="coverage-cities">Garland 5 · Plano 4 · Richardson 2 · Dallas 2 · Rowlett 1 · McKinney 1</div>' +
+      '</div>' +
+      '<p class="version">Version 1.0 · Concept mockup</p>';
+  }
+
+  /* ============================================================
+     Detail
+     ============================================================ */
+  function factRow(iconName, label, value, unknown) {
+    return '<div class="fact"><span class="fact-label">' + icon(iconName, 14) + esc(label) + '</span>' +
+      '<span class="fact-value' + (unknown ? ' unknown' : '') + '">' + esc(value) + '</span></div>';
+  }
+
+  function renderDetail(l) {
+    const saved = state.saved.has(l.id);
+    const report = state.reports[l.id];
+    const trust = trustState(l);
+
+    return '<div class="detail-top">' +
+        '<button class="icon-btn" data-action="back" aria-label="Back">' + icon('chevronLeft', 20) + '</button>' +
+        '<button class="icon-btn" data-action="share" data-id="' + l.id + '" aria-label="Share ' + esc(l.name) + '">' + icon('share', 16) + '</button>' +
+      '</div>' +
+
+      '<h1 class="detail-name">' + esc(l.name) + '</h1>' +
+      '<div class="detail-meta">' + esc(l.category) + ' · ' + esc(l.city) + ', TX</div>' +
+      '<div class="detail-addr">' + icon('pin', 14) + '<span>' + esc(l.address) + '</span></div>' +
+
+      (trust.level === 'ok'
+        ? '<div class="trust-row">' + icon('shield', 13) + '<span>' + esc(trust.text) + '</span>' +
+          '<button class="link-btn" data-action="sheet" data-sheet="verify">How we verify ' + icon('arrowUpRight', 10) + '</button></div>'
+        : '<div class="trust-banner trust-banner--' + trust.level + '">' +
+            '<span class="trust-banner-icon">' + icon('shield', 18) + '</span>' +
+            '<div>' +
+              '<div class="title">' + esc(trust.text) + '</div>' +
+              '<div class="body">' + esc(trust.detail) + '</div>' +
+              '<button class="link-btn" data-action="sheet" data-sheet="verify">How we verify ' + icon('arrowUpRight', 11) + '</button>' +
+            '</div>' +
+          '</div>') +
+
+      '<div class="actions">' +
+        '<button class="btn btn--primary" data-action="directions" data-id="' + l.id + '">' + icon('pin', 15) + 'Directions</button>' +
+        '<button class="btn btn--secondary" data-action="save" data-id="' + l.id + '">' + icon(saved ? 'bookmarkFilled' : 'bookmark', 15) + (saved ? 'Saved' : 'Save') + '</button>' +
+      '</div>' +
+
+      '<div class="fact-list">' +
+        factRow('clock', 'Hours today', hoursToday(l), hoursToday(l) === 'Not confirmed') +
+        factRow('volume', 'Noise', 'No recent reports', true) +
+        factRow('users', 'Crowd', 'No recent reports', true) +
+      '</div>' +
+
+      '<a class="link-row" href="' + esc(l.website) + '" target="_blank" rel="noreferrer">' + icon('arrowUpRight', 13) + 'Official website · hours & details</a>' +
+
+      '<div class="section-title"><span>Amenities</span></div>' +
+      '<div class="amenity-grid">' + AMENITIES.map(([key, label, ic]) => amenityChip(key, label, ic, l.amenities[key])).join('') + '</div>' +
+      '<p class="micro-note">Reported by the venue or community. Not independently checked.</p>' +
+
+      '<div class="section-title"><span>Right now</span><span class="count">Community reports</span></div>' +
+      '<div class="condition-card">' +
+        (report
+          ? '<div class="condition-chips">' +
+              (report.noise ? '<span class="chip chip--sage">' + icon('volume', 12) + 'Noise: ' + cap(report.noise) + '</span>' : '') +
+              (report.crowd ? '<span class="chip chip--sage">' + icon('users', 12) + 'Crowd: ' + cap(report.crowd) + '</span>' : '') +
+              (report.seating ? '<span class="chip chip--sage">' + icon('seat', 12) + 'Seating: ' + cap(report.seating) + '</span>' : '') +
+            '</div>' +
+            '<div class="condition-meta">' + icon('clock', 11) + 'Reported just now · expires in about 3 hours</div>'
+          : '<div class="condition-empty">' + icon('users', 18) + 'No recent reports. Conditions are unknown.</div>' +
+            '<p class="micro-note">Be the first to share what it\'s like right now.</p>') +
+        '<button class="btn btn--ghost btn--full" data-action="sheet" data-sheet="report" data-id="' + l.id + '">' + icon('plus', 14) + (report ? 'Update report' : 'Report conditions') + '</button>' +
+      '</div>' +
+
+      (l.notes
+        ? '<div class="section-title"><span>Notes</span></div><div class="notes-card">' + esc(l.notes) + '</div>'
+        : '') +
+
+      '<div class="section-title"><span>Something wrong?</span></div>' +
+      '<div class="action-list">' +
+        actionRow('sheet', 'Report a wrong listing', 'flag', ' data-sheet="feedback" data-id="' + l.id + '"') +
+      '</div>';
+  }
+
+  /* ============================================================
+     Sheets
+     ============================================================ */
+  function renderReportSheet(id) {
+    const d = state.draft;
+    const group = (key, title, options) => '<div class="sheet-label">' + title + '</div><div class="option-row">' +
+      options.map(o => '<button class="option' + (d[key] === o ? ' selected' : '') + '" data-action="pick" data-key="' + key + '" data-value="' + o + '">' + cap(o) + '</button>').join('') +
+    '</div>';
+
+    const hasSelection = d.noise || d.crowd || d.seating;
+
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><h2>What\'s it like right now?</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
+      '<p class="sheet-sub">Takes about five seconds. Reports expire automatically.</p>' +
+      group('noise', 'Noise', ['quiet', 'moderate', 'lively']) +
+      group('crowd', 'Crowd', ['low', 'moderate', 'high']) +
+      group('seating', 'Seating', ['plenty', 'limited', 'none']) +
+      '<button class="btn btn--primary btn--full' + (hasSelection ? '' : ' is-disabled') + '" data-action="submit-report" data-id="' + id + '">Share report</button>' +
+      '<p class="micro-note center">No account needed. Please only report what you can see.</p>';
+  }
+
+  function renderVerifySheet() {
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><h2>How we verify</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
+      '<p class="sheet-sub">QuietHaven separates what we know from what people report.</p>' +
+      '<div class="verify-list">' +
+        '<div class="verify-item"><span class="trust trust--ok">' + icon('shield', 14) + 'Verified</span><p>Checked against an official source or in person, with the date and source recorded.</p></div>' +
+        '<div class="verify-item"><span class="trust trust--warn">' + icon('shield', 14) + 'Not recently verified</span><p>No recent check. Details may have changed since the last one.</p></div>' +
+        '<div class="verify-item"><span class="chip chip--sage">' + icon('users', 12) + 'Community report</span><p>What someone saw recently. Reports expire after a few hours so old conditions never look current.</p></div>' +
+        '<div class="verify-item"><span class="chip chip--amber">SPONSORED</span><p>Paid placement, always labeled. It never changes whether a place is a good fit.</p></div>' +
+      '</div>';
+  }
+
+  function renderFeedbackSheet(id) {
+    const l = id ? getLocation(id) : null;
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><h2>Report a wrong listing</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
+      '<p class="sheet-sub">' + (l ? 'Tell us what looks off at ' + esc(l.name) + '.' : 'Tell us what looks off.') + ' We review every report.</p>' +
+      '<textarea class="textarea" rows="4" placeholder="e.g. The hours are wrong, or this place has closed."></textarea>' +
+      '<button class="btn btn--primary btn--full" data-action="submit-feedback">Send report</button>';
+  }
+
+  function renderSuggestSheet() {
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><h2>Suggest a place</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
+      '<p class="sheet-sub">Know a good study spot we\'re missing? Add it below.</p>' +
+      '<input class="text-input" placeholder="Place name">' +
+      '<input class="text-input" placeholder="Address or city">' +
+      '<textarea class="textarea" rows="3" placeholder="Why should we add it? (optional)"></textarea>' +
+      '<button class="btn btn--primary btn--full" data-action="submit-suggest">Submit suggestion</button>';
+  }
+
+  function renderAboutSheet() {
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><h2>About QuietHaven</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
+      '<p class="sheet-sub">QuietHaven helps you decide where to study, work, read, or meet across Dallas–Fort Worth.</p>' +
+      '<div class="notes-card">It is a discovery app for productive spaces: libraries, coffee shops, and campus spaces you can actually focus in. It is built for students, remote workers, and anyone who needs a reliable place to work.<br><br>We separate what has been checked from what the community reports. When we don\'t know something, we say so instead of guessing. Identity and hours were checked against official sources in December 2026; live conditions only come from recent community reports, and those expire.</div>' +
+      '<p class="version">Version 1.0 · Concept mockup</p>';
+  }
+
+  function renderSheet() {
+    if (!state.sheet) { els.sheetRoot.innerHTML = ''; return; }
+    const { type, id } = state.sheet;
+    let body = '';
+    if (type === 'report') body = renderReportSheet(id);
+    else if (type === 'verify') body = renderVerifySheet();
+    else if (type === 'feedback') body = renderFeedbackSheet(id);
+    else if (type === 'suggest') body = renderSuggestSheet();
+    else if (type === 'about') body = renderAboutSheet();
+
+    els.sheetRoot.innerHTML = '<div class="sheet-layer">' +
+      '<div class="sheet-backdrop" data-action="close-sheet"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true">' + body + '</div>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     Tabs & render
+     ============================================================ */
+  function renderTabs() {
+    const tabs = [
+      ['discover', 'Discover', 'compass'],
+      ['saved', 'Saved', 'bookmark'],
+      ['more', 'More', 'more']
+    ];
+    return tabs.map(([key, label, ic]) =>
+      '<button class="tab' + (state.tab === key ? ' active' : '') + '" data-action="tab" data-tab="' + key + '" aria-current="' + (state.tab === key ? 'page' : 'false') + '">' +
+        icon(ic, 21) + '<span>' + label + '</span>' +
+      '</button>'
+    ).join('');
+  }
+
+  function render() {
+    if (state.selectedId) {
+      const l = getLocation(state.selectedId);
+      els.app.innerHTML = '<div class="screen screen--detail">' +
+        (l ? renderDetail(l) : '<div class="empty"><div class="empty-title">Location not found</div><button class="btn btn--primary" data-action="back">Go back</button></div>') +
+      '</div>';
+      els.tabbar.style.display = 'none';
+    } else {
+      els.tabbar.style.display = 'flex';
+      const body = state.tab === 'discover' ? renderDiscover() : state.tab === 'saved' ? renderSaved() : renderMore();
+      els.app.innerHTML = '<div class="screen">' + body + '</div>';
+      els.tabbar.innerHTML = renderTabs();
+    }
+    renderSheet();
+  }
+
+  /* ============================================================
+     Events
+     ============================================================ */
+  function openLocation(id) {
+    state.selectedId = id;
+    state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 5);
+    render();
+  }
+
+  function toggleSave(id) {
+    if (state.saved.has(id)) state.saved.delete(id);
+    else state.saved.add(id);
+    persistSaved();
+  }
+
+  function openSheet(type, id) {
+    state.sheet = { type, id: id || null };
+    if (type === 'report') state.draft = { noise: null, crowd: null, seating: null };
+    renderSheet();
+  }
+
+  function submitReport(id) {
+    const d = state.draft;
+    if (!d.noise && !d.crowd && !d.seating) { toast('Pick at least one condition.'); return; }
+    state.reports[id] = { noise: d.noise, crowd: d.crowd, seating: d.seating, at: Date.now() };
+    state.sheet = null;
+    render();
+    toast('Thanks! Your report expires in about 3 hours.');
+  }
+
+  function openDirections(l) {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.address), '_blank', 'noopener');
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.dataset.action;
+    const id = el.dataset.id;
+
+    if (action === 'tab') { state.tab = el.dataset.tab; state.selectedId = null; render(); }
+    else if (action === 'open') openLocation(id);
+    else if (action === 'back') { state.selectedId = null; render(); }
+    else if (action === 'save') { toggleSave(id); render(); }
+    else if (action === 'activity') { state.activity = el.dataset.activity; render(); }
+    else if (action === 'clear-search') { state.search = ''; render(); }
+    else if (action === 'reset-filters') { state.search = ''; state.activity = 'all'; render(); }
+    else if (action === 'sheet') openSheet(el.dataset.sheet, id);
+    else if (action === 'close-sheet') { state.sheet = null; renderSheet(); }
+    else if (action === 'pick') { state.draft[el.dataset.key] = el.dataset.value; renderSheet(); }
+    else if (action === 'submit-report') submitReport(id);
+    else if (action === 'directions') openDirections(getLocation(id));
+    else if (action === 'share') shareText(getLocation(id).name + ' · ' + getLocation(id).address + ' — found on QuietHaven');
+    else if (action === 'share-app') shareText('QuietHaven — find places where you can actually focus. Study spots, libraries, and quiet coffee shops in DFW.');
+    else if (action === 'email') { window.location.href = 'mailto:quiethaven.app@gmail.com?subject=QuietHaven Feedback'; }
+    else if (action === 'submit-feedback' || action === 'submit-suggest') {
+      state.sheet = null; renderSheet();
+      toast(action === 'submit-feedback' ? 'Thanks! We\'ll review this listing.' : 'Thanks! We\'ll look into this place.');
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches && t.matches('[data-search]')) {
+      state.search = t.value;
+      const results = document.getElementById('results');
+      if (results) {
+        const list = filteredLocations();
+        results.innerHTML = renderResults(list);
+        const count = document.getElementById('result-count');
+        if (count) count.textContent = list.length + ' ' + (list.length === 1 ? 'place' : 'places');
+      }
+      const clearBtn = document.querySelector('[data-action="clear-search"]');
+      if (clearBtn) clearBtn.hidden = t.value.length === 0;
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role="button"][data-action]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+    if (e.key === 'Escape' && state.sheet) { state.sheet = null; renderSheet(); }
+  });
+
+  // Deep links for design review: #discover, #saved, #more,
+  // #location/<slug>, #report/<slug>
+  function applyHash() {
+    const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if (!hash) return;
+
+    if (hash.startsWith('location/')) {
+      const id = hash.slice('location/'.length);
+      if (getLocation(id)) { state.selectedId = id; state.recent = [id]; }
+    } else if (hash.startsWith('report/')) {
+      const id = hash.slice('report/'.length);
+      if (getLocation(id)) {
+        state.selectedId = id;
+        state.recent = [id];
+        state.sheet = { type: 'report', id };
+        state.draft = { noise: 'quiet', crowd: 'moderate', seating: null };
+      }
+    } else if (['discover', 'saved', 'more'].includes(hash)) {
+      state.tab = hash;
+    }
+  }
+
+  applyHash();
+  render();
+</script>
+</body>
+</html>

@@ -1,39 +1,35 @@
-export const Palette = {
-  // 1. The Core Brand Colors (from your CSS)
-  deepCalm: '#1f2933',      // --primary (Deep gray)
-  softBlue: '#2563eb',       // --accent (Action items)
-  white: '#ffffff',          // --background
-  gray: '#6b7280',           // --muted (Text)
-  
-  // 2. The Leaf Colors (Extracted from your leaf.png)
-  leafGreen: '#4CAF50',      // Vibrant green for success/branding
-  leafLight: 'rgba(76, 175, 80, 0.12)', // Soft background for icons
-  
-  // 3. Mobile Specific Neutral Colors
-  lightBg: '#f8fafc',        // For screen backgrounds (so cards pop)
-  border: '#e2e8f0',         // Subtle lines between items
-  overlay: 'rgba(0,0,0,0.4)' // For modals
-};
-
+// QuietHaven design tokens.
+// Light values come from the design sheet: Haven Teal, Deep Ink, Slate,
+// Mist, Surface, Sage and Amber.
 export const Colors = {
   light: {
-    text: Palette.deepCalm,
-    subtext: Palette.gray,
-    background: Palette.lightBg, // Using lightBg instead of pure white makes it look modern
-    card: Palette.white,
-    primary: Palette.softBlue,
-    brand: Palette.leafGreen,
-    brandSoft: Palette.leafLight,
-    border: Palette.border,
+    text: '#202A2E',
+    subtext: '#5E686E',
+    background: '#EFEFEC',
+    card: '#FFFFFF',
+    primary: '#2F6F5E',
+    brand: '#2F6F5E',
+    brandSoft: '#DCE8E2',
+    border: '#E3E4DF',
+    sage: '#DCE8E2',
+    amber: '#B4741A',
+    amberSoft: '#FBF3E0',
+    onBrand: '#FFFFFF',
+    chipText: '#24584A',
   },
   dark: {
-    text: Palette.white,
-    subtext: '#94A3B8',
-    background: '#0F172A',
-    card: '#1E293B',
-    primary: Palette.softBlue,
-    brand: Palette.leafGreen,
-    brandSoft: Palette.leafLight,
-    border: '#334155',
-  }
+    text: '#F3F4F1',
+    subtext: '#A7B0B2',
+    background: '#121817',
+    card: '#1C2523',
+    primary: '#8FD3BE',
+    brand: '#8FD3BE',
+    brandSoft: 'rgba(143, 211, 190, 0.16)',
+    border: '#2C3936',
+    sage: 'rgba(143, 211, 190, 0.16)',
+    amber: '#E8B264',
+    amberSoft: 'rgba(232, 178, 100, 0.14)',
+    onBrand: '#0F1A17',
+    chipText: '#BFE8DA',
+  },
 };

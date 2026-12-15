@@ -1,23 +1,32 @@
-import Feather from '@expo/vector-icons/Feather';
-import Octicons from '@expo/vector-icons/Octicons';
+import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
-  Linking,
   Modal,
   ScrollView,
   Share,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme } from '../hooks/useTheme';
+import { FilterChip } from '../../components/FilterChip';
+import { useTheme } from '../../hooks/useTheme';
+import { useThemePreference } from '../../hooks/ThemeProvider';
+import { openSupportEmail } from '../../lib/email';
+
+const themeOptions = [
+  ['system', 'System'],
+  ['light', 'Light'],
+  ['dark', 'Dark'],
+] as const;
 
 export default function MoreScreen() {
   const [aboutVisible, setAboutVisible] = useState(false);
-
   const theme = useTheme();
+  const { preference, setPreference } = useThemePreference();
+  const insets = useSafeAreaInsets();
 
   const shareApp = async () => {
     try {
@@ -30,318 +39,393 @@ export default function MoreScreen() {
     }
   };
 
+  const reportListing = () => {
+    openSupportEmail(
+      'QuietHaven listing report',
+      'Which listing is wrong?\n\nWhat looks wrong?\n'
+    );
+  };
+
+  const suggestPlace = () => {
+    openSupportEmail(
+      'QuietHaven place suggestion',
+      'Place name:\n\nAddress or city:\n\nWhy should we add it?\n'
+    );
+  };
+
   const sendFeedback = () => {
-    Linking.openURL('mailto:quiethaven.app@gmail.com?subject=QuietHaven Feedback');
-  }
+    openSupportEmail('QuietHaven feedback');
+  };
 
-return (
-  <ScrollView
-    style={[styles.screen, { backgroundColor: theme.background }]}
-    showsVerticalScrollIndicator={false}
-  >
-    {/* HEADER */}
-    <View style={[styles.header, { backgroundColor: '#1B5E20' }]}>
-      <Text style={styles.headerTitle}>More</Text>
-
-      <Text style={styles.headerSubtitle}>
-        Settings and information about QuietHaven
-      </Text>
-    </View>
-
-    {/* CARD */}
-    <View style={[styles.card, { backgroundColor: theme.card }]}>
-
-      {/* SHARE */}
-      <TouchableOpacity
-        style={styles.settingsRow}
-        onPress={shareApp}
-      >
-        <View style={styles.iconLabelGroup}>
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: theme.background },
-            ]}
-          >
-            <Feather
-              name="share-2"
-              size={20}
-              color={theme.text}
-            />
-          </View>
-
-          <Text
-            style={[
-              styles.settingsText,
-              { color: theme.text },
-            ]}
-          >
-            Share QuietHaven
-          </Text>
-        </View>
-
-        <Feather
-          name="chevron-right"
-          size={20}
-          color={theme.subtext}
-        />
-      </TouchableOpacity>
-
-      <View
-        style={[
-          styles.separator,
-          { backgroundColor: theme.border },
-        ]}
-      />
-
-      {/* ABOUT */}
-      <TouchableOpacity
-        style={styles.settingsRow}
-        onPress={() => setAboutVisible(true)}
-      >
-        <View style={styles.iconLabelGroup}>
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: theme.background },
-            ]}
-          >
-            <Octicons
-              name="info"
-              size={20}
-              color={theme.text}
-            />
-          </View>
-
-          <Text
-            style={[
-              styles.settingsText,
-              { color: theme.text },
-            ]}
-          >
-            About QuietHaven
-          </Text>
-        </View>
-
-        <Feather
-          name="chevron-right"
-          size={20}
-          color={theme.subtext}
-        />
-      </TouchableOpacity>
-
-      <View
-        style={[
-          styles.separator,
-          { backgroundColor: theme.border },
-        ]}
-      />
-
-      {/* FEEDBACK */}
-      <TouchableOpacity
-        style={styles.settingsRow}
-        onPress={sendFeedback}
-      >
-        <View style={styles.iconLabelGroup}>
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: theme.background },
-            ]}
-          >
-            <Feather
-              name="mail"
-              size={20}
-              color={theme.text}
-            />
-          </View>
-
-          <Text
-            style={[
-              styles.settingsText,
-              { color: theme.text },
-            ]}
-          >
-            Send Feedback
-          </Text>
-        </View>
-
-        <Feather
-          name="chevron-right"
-          size={20}
-          color={theme.subtext}
-        />
-      </TouchableOpacity>
-
-    </View>
-
-    <Modal
-      visible={aboutVisible}
-      animationType="slide"
-      transparent={true}
+  return (
+    <ScrollView
+      style={[
+        styles.screen,
+        { backgroundColor: theme.background },
+      ]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + 16 },
+      ]}
+      showsVerticalScrollIndicator={false}
     >
-      <View style={styles.modalOverlay}>
+      <View style={styles.header}>
+        <Text style={[styles.headerTitle, { color: theme.text }]}>
+          Settings
+        </Text>
+        <Text style={[styles.headerSubtitle, { color: theme.subtext }]}>
+          Manage how QuietHaven looks and help us improve it.
+        </Text>
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        Appearance
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          styles.appearanceCard,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <View style={styles.appearanceRow}>
+          {themeOptions.map(([value, label]) => (
+            <FilterChip
+              key={value}
+              label={label}
+              active={preference === value}
+              onPress={() => setPreference(value)}
+            />
+          ))}
+        </View>
+        <Text
+          style={[styles.appearanceHint, { color: theme.subtext }]}
+        >
+          System follows your device&apos;s dark mode setting.
+        </Text>
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        Help us improve
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <ActionRow
+          icon="flag-outline"
+          label="Report a listing"
+          onPress={reportListing}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="add-circle-outline"
+          label="Suggest a place"
+          onPress={suggestPlace}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="mail-outline"
+          label="Send feedback"
+          onPress={sendFeedback}
+          theme={theme}
+        />
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        QuietHaven
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <ActionRow
+          icon="share-outline"
+          label="Share QuietHaven"
+          onPress={shareApp}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="information-circle-outline"
+          label="About QuietHaven"
+          onPress={() => setAboutVisible(true)}
+          theme={theme}
+        />
+      </View>
+
+      <Modal
+        visible={aboutVisible}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setAboutVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View
+            style={[
+              styles.modalContent,
+              {
+                backgroundColor: theme.card,
+                borderColor: theme.border,
+              },
+            ]}
+          >
+            <ScrollView
+              contentContainerStyle={styles.modalScrollContent}
+              showsVerticalScrollIndicator={false}
+            >
+              <View style={styles.modalHeader}>
+                <Text style={[styles.modalTitle, { color: theme.text }]}>
+                  About QuietHaven
+                </Text>
+                <TouchableOpacity
+                  accessibilityLabel="Close About QuietHaven"
+                  onPress={() => setAboutVisible(false)}
+                  style={styles.closeIconButton}
+                >
+                  <Ionicons
+                    name="close"
+                    size={24}
+                    color={theme.subtext}
+                  />
+                </TouchableOpacity>
+              </View>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                QuietHaven helps you decide where to study, work, read, or
+                meet across Dallas–Fort Worth. It is built for students,
+                remote workers, and anyone who needs a reliable place to
+                focus.
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                We separate what has been checked from what the community
+                reports, and we say when we don&apos;t know instead of
+                guessing.
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                What&apos;s inside:{'\n'}
+                • Libraries, coffee shops, and campus spaces{'\n'}
+                • Weekly hours and reported amenities{'\n'}
+                • How recently each listing was checked{'\n'}
+                • Directions and official website links
+              </Text>
+
+              <Text style={[styles.modalText, { color: theme.subtext }]}>
+                Saved places and community condition reports are coming next.
+              </Text>
+
+              <Text style={[styles.versionText, { color: theme.subtext }]}>
+                Version 1.0
+              </Text>
+
+              <TouchableOpacity
+                style={[
+                  styles.closeButton,
+                  { backgroundColor: theme.brand },
+                ]}
+                onPress={() => setAboutVisible(false)}
+              >
+                <Text style={[styles.closeButtonText, { color: theme.card }]}>
+                  Close
+                </Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+    </ScrollView>
+  );
+}
+
+type Theme = ReturnType<typeof useTheme>;
+
+type ActionRowProps = {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  onPress: () => void;
+  theme: Theme;
+};
+
+function ActionRow({
+  icon,
+  label,
+  onPress,
+  theme,
+}: ActionRowProps) {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      style={styles.actionRow}
+      accessibilityRole="button"
+    >
+      <View style={styles.iconLabelGroup}>
         <View
           style={[
-            styles.modalContent,
-            { backgroundColor: theme.card },
+            styles.iconContainer,
+            { backgroundColor: theme.brandSoft },
           ]}
         >
-          <Text
-            style={[
-              styles.modalTitle,
-              { color: theme.text },
-            ]}
-          >
-            About QuietHaven
-          </Text>
-
-          <Text
-            style={[
-              styles.modalText,
-              { color: theme.text },
-            ]}
-          >
-            QuietHaven helps students discover study-friendly
-            locations including libraries, coffee shops,
-            and academic spaces.
-          </Text>
-
-          <Text
-            style={[
-              styles.modalText,
-              { color: theme.text },
-            ]}
-          >
-            Features:{'\n'}
-            • Verified study locations{'\n'}
-            • Amenities information{'\n'}
-            • Direct links to maps{'\n'}
-            • Official website access
-          </Text>
-
-          <Text
-            style={[
-              styles.modalText,
-              { color: theme.subtext },
-            ]}
-          >
-            Version 1.0
-          </Text>
-
-          <TouchableOpacity
-            style={styles.closeButton}
-            onPress={() => setAboutVisible(false)}
-          >
-            <Text style={styles.closeButtonText}>
-              Close
-            </Text>
-          </TouchableOpacity>
+          <Ionicons
+            name={icon}
+            size={20}
+            color={theme.brand}
+          />
         </View>
+        <Text style={[styles.actionText, { color: theme.text }]}>
+          {label}
+        </Text>
       </View>
-    </Modal>
+      <Ionicons
+        name="chevron-forward"
+        size={20}
+        color={theme.subtext}
+      />
+    </TouchableOpacity>
+  );
+}
 
-  </ScrollView>
-);
+type DividerProps = {
+  color: string;
+};
+
+function Divider({ color }: DividerProps) {
+  return <View style={[styles.divider, { backgroundColor: color }]} />;
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },
-
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 60,
-    paddingBottom: 25,
+  content: {
+    padding: 20,
+    paddingBottom: 32,
   },
-
+  header: {
+    marginBottom: 4,
+  },
   headerTitle: {
     fontSize: 28,
     fontWeight: '800',
-    color: '#fff',
   },
-
   headerSubtitle: {
     fontSize: 14,
-    color: '#D1FAE5',
-    marginTop: 6,
+    lineHeight: 20,
+    marginTop: 8,
   },
-
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    marginTop: 24,
+    marginBottom: 12,
+  },
   card: {
-    marginHorizontal: 20,
-    marginTop: 20,
-    padding: 20,
+    borderWidth: 1,
     borderRadius: 16,
-
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
+    paddingHorizontal: 18,
   },
-
-  settingsRow: {
+  appearanceCard: {
+    paddingVertical: 16,
+  },
+  appearanceRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  appearanceHint: {
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: 10,
+  },
+  actionRow: {
+    minHeight: 68,
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    alignItems: 'center',
   },
-
   iconLabelGroup: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
   },
-
   iconContainer: {
     borderRadius: 999,
     padding: 10,
   },
-
-  settingsText: {
-    marginLeft: 12,
+  actionText: {
     fontSize: 16,
     fontWeight: '600',
+    marginLeft: 12,
   },
-
-  separator: {
+  divider: {
     height: 1,
-    marginVertical: 18,
   },
   modalOverlay: {
-  flex: 1,
-  justifyContent: 'center',
-  alignItems: 'center',
-  backgroundColor: 'rgba(0,0,0,0.4)',
-},
-
-modalContent: {
-  width: '85%',
-  borderRadius: 20,
-  padding: 24,
-},
-
-modalTitle: {
-  fontSize: 22,
-  fontWeight: '800',
-  marginBottom: 16,
-},
-
-modalText: {
-  fontSize: 15,
-  lineHeight: 22,
-  marginBottom: 12,
-},
-
-closeButton: {
-  backgroundColor: '#1B5E20',
-  padding: 14,
-  borderRadius: 12,
-  alignItems: 'center',
-  marginTop: 10,
-},
-
-closeButtonText: {
-  color: '#fff',
-  fontWeight: '700',
-},
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+  },
+  modalContent: {
+    width: '100%',
+    maxHeight: '85%',
+    borderWidth: 1,
+    borderRadius: 20,
+    overflow: 'hidden',
+  },
+  modalScrollContent: {
+    padding: 24,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+  },
+  modalTitle: {
+    flex: 1,
+    fontSize: 22,
+    fontWeight: '800',
+  },
+  closeIconButton: {
+    padding: 4,
+    marginLeft: 12,
+  },
+  modalText: {
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 12,
+  },
+  versionText: {
+    fontSize: 14,
+    marginBottom: 8,
+  },
+  closeButton: {
+    padding: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  closeButtonText: {
+    fontWeight: '700',
+  },
 });

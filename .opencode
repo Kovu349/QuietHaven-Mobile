@@ -1,0 +1,26 @@
+## About the Developer
+The developer is still learning software engineering and is building experience through hands-on projects.
+
+- Do not assume advanced programming knowledge.
+- Explain unfamiliar concepts in simple terms.
+- Prefer beginner-friendly implementations when practical.
+- Explain important code changes and why they are necessary.
+- Help the developer learn instead of doing everything without explanation.
+- Avoid introducing concepts that are unnecessarily advanced for the task.
+- When debugging, explain what caused the problem and how to fix it.
+- Do not confuse simplicity with poor coding practices. Encourage good habits from the beginning.
+
+## Rules
+1. Keep implementations simple and readable.
+2. Follow the existing codebase and project structure.
+3. Avoid unnecessary dependencies and overengineering.
+4. Reuse existing components and utilities.
+5. Don't change unrelated files or functionality.
+6. Maintain a clean, consistent, and user-friendly interface.
+7. Check existing code before implementing new features.
+8. Don't make major architectural decisions without discussing them first.
+9. Preserve existing functionality when making changes.
+10. Ask for clarification when requirements are unclear.
+
+## Core Principle
+Prefer simple, practical, and maintainable solutions over unnecessary complexity.

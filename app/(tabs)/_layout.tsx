@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
-import { useTheme } from '../hooks/useTheme';
+import { useTheme } from '../../hooks/useTheme';
 
 export default function TabLayout() {
   const theme = useTheme();
@@ -14,9 +14,10 @@ export default function TabLayout() {
         tabBarActiveTintColor: theme.brand,
         tabBarInactiveTintColor: theme.subtext,
 
+        // Let React Navigation apply the device safe-area insets. Setting a
+        // fixed height/padding here is what broke the tab bar on notched
+        // devices.
         tabBarStyle: {
-          height: 60,
-          paddingBottom: 5,
           backgroundColor: theme.card,
           borderTopWidth: 1,
           borderTopColor: theme.border,
@@ -25,48 +26,32 @@ export default function TabLayout() {
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '600',
-          marginBottom: 5,
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Discover',
           tabBarIcon: ({ color }) => (
             <Ionicons
-              name="home-outline"
+              name="compass-outline"
               size={24}
-              color={color}
+              color={color == null || typeof color === 'number' ? theme.subtext : color}
             />
           ),
         }}
       />
-
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => (
-            <Ionicons
-              name="search-outline"
-              size={24}
-              color={color}
-            />
-          ),
-        }}
-      />
-
 
       <Tabs.Screen
         name="more"
         options={{
-          title: 'More',
+          title: 'Settings',
           tabBarIcon: ({ color }) => (
             <Ionicons
-              name="ellipsis-horizontal-outline"
+              name="settings-outline"
               size={24}
-              color={color}
+              color={color == null || typeof color === 'number' ? theme.subtext : color}
             />
           ),
         }}

@@ -1,0 +1,87 @@
+# QuietHaven location verification — 2026-12-14
+
+Scope: the 15 records in [`data/locations.ts`](../../data/locations.ts).
+
+**What "verified" means here:** the location's identity (name + address) and its
+weekly hours were checked against an operator or venue website on the date
+above. It does **not** mean amenities or live conditions were verified. Those
+remain unknown unless stated otherwise.
+
+## Summary
+
+| | |
+|---|---|
+| Listings checked | 15 |
+| Identity corrections | 4 (Richardson, Plano, Rosalind, SMU) |
+| Addresses confirmed | 11 |
+| Weekly hour schedules recorded | 15 |
+| Semester-dependent hour schedules | 4 (Dallas College, UT Dallas, Collin College, SMU) |
+| Official hours source unavailable | 1 (Scooter's) |
+| Conflicting hours across official pages | 1 (Rosalind) |
+| Live conditions verified | **0** |
+
+Live conditions (noise, crowd, seating right now) cannot be verified from a
+website. They only exist as community reports, must expire quickly, and must
+never be presented as verified facts. All 15 records keep
+`noiseLevel: null` and no live-condition data.
+
+## Results
+
+| # | Listing | Address | Hours | State | Official source |
+|---|---|---|---|---|---|
+| 1 | Garland Central Library | 625 Austin St, Garland, TX 75040 | Mon–Thu 9–8; Fri–Sat 10–6; Sun 2–6 | Verified | [Garland Library](https://library.garlandtx.gov/3526/Locations-Hours) |
+| 2 | North Garland Library | 3845 N Garland Ave, Garland, TX 75040 | Mon closed; Tue/Thu 12–8; Wed/Fri/Sat 10–6; Sun closed | Verified | [Garland Library](https://library.garlandtx.gov/3526/Locations-Hours) |
+| 3 | South Garland Library | 4845 Broadway Blvd, Garland, TX 75043 | Mon closed; Tue/Thu 12–8; Wed/Fri/Sat 10–6; Sun closed | Verified | [Garland Library](https://library.garlandtx.gov/3526/Locations-Hours) |
+| 4 | Richardson Public Library | **421 W. Arapaho Rd, Richardson, TX 75080** | Mon–Thu 9–9; Fri–Sat 10–6; Sun 2–6 | Corrected; address in flux | [Richardson hours](https://www.cor.net/departments/public-library/about-richardson-public-library/hours-contact-information) |
+| 5 | Plano Public Library | **2501 Coit Rd, Plano, TX 75075** | Mon–Thu 9–9; Fri 9–6; Sat 10–6; Sun 1–5 | Corrected; branch identity unresolved | [Plano Library](https://www.plano.gov/visit-the-library) |
+| 6 | Rowlett Public Library | 3900 Main St, Suite 200, Rowlett, TX 75088 | Mon–Thu 9:30–8:30; Fri–Sat 9:30–5:30; Sun closed | Verified | [Rowlett Library](https://rowletttx.gov/93/Library) |
+| 7 | 1418 Coffee | 1418 K Ave, Plano, TX 75074 | Mon–Fri 6–9; Sat 8–9; Sun 8–5 | Verified | [1418 Coffee](https://www.1418coffee.com/locations) |
+| 8 | Rosalind Coffee | **107 N 6th St, Garland, TX 75040** | Conflicting: contact page Mon–Thu 7–3, Fri 7–5, Sat 8–5, Sun 8–3 | Corrected; hours conflict | [Rosalind](https://www.rosalindcoffeetx.com/pages/contact) |
+| 9 | Black Rock Coffee Bar | 5200 N Garland Ave, Garland, TX 75040 | Mon–Fri 5–8; Sat–Sun 6–8 | Verified | [Black Rock](https://www.br.coffee/locations/garland-ave-george-bush-toll-rd) |
+| 10 | Scooter's Coffee | 2904 Lavon Dr, Garland, TX 75040 | Daily 5:30–8 (third-party listings agree) | Address verified; hours low confidence | [Scooter's](https://scooterscoffee.com/) |
+| 11 | Mudleaf Coffee | 3100 Independence Pkwy, Suite 300, Plano, TX 75075 | Mon–Sat 7–8; Sun closed | Verified | [Mudleaf](https://mudleafcoffee.com/) |
+| 12 | Dallas College Richland Library | 12800 Abrams Rd, Dallas, TX 75243 | Regular term Mon–Thu 8–8; Fri 8–5; Sat 9–2; Sun closed | Verified; semester-dependent | [Dallas College](https://www.dallascollege.edu/libraries) |
+| 13 | UT Dallas Library | 800 W. Campbell Rd, Richardson, TX 75080 | Visitors Mon–Thu 7:30–10pm; Fri 7:30–8; Sat 9–6; Sun 11–8 | Verified; semester-dependent | [UT Dallas visitors](https://library.utdallas.edu/about-the-library/contacts-hours-location/visitor-information) |
+| 14 | Collin College Plano Library | 2800 E Spring Creek Pkwy, Plano, TX 75074 | Fall: Mon–Thu 7:45–8; Fri 7:45–5; Sat 8–4; Sun closed | Verified; semester-dependent | [Collin hours](https://www.collin.edu/library/hours) |
+| 15 | SMU Fondren Library | **6414 Robert S. Hyer Ln, Dallas, TX 75205** | Public: Mon–Fri 7:30–9; Sat 10–6; Sun 10–9 | Corrected; semester-dependent | [SMU Fondren](https://www.smu.edu/libraries/locations/fondren/hours) |
+
+## Details worth acting on
+
+- **Richardson moved.** The record said `900 Civic Center Dr`, the pre-renovation
+  address. The library reopened at `421 W. Arapaho Rd` on 2026-11-21. The city's
+  hours page still shows the temporary `2360 Campbell Creek Blvd` location in
+  places, so the official pages currently disagree with each other. Confirm by
+  phone (972-744-4350) before publishing the address as final.
+- **Plano was not a real branch.** `1515 H Ave` does not match any of Plano's
+  five libraries. The system is headquartered with Haggard at `2501 Coit Rd`.
+  This should eventually be split into five branch records, and Haggard is
+  scheduled to close for construction beginning January 1.
+- **Rosalind is in Garland, not McKinney.** The record had
+  `107 N Kentucky St, McKinney`. The shop is at `107 N 6th St, Garland, TX
+  75040`. Its homepage and contact page also disagree on closing times, so the
+  hours are marked low confidence (972-494-9449).
+- **SMU Fondren is 6414, not 6404.** `6404 Robert S Hyer Ln` is the neighboring
+  DeGolyer Library. Fondren is `6414 Robert S. Hyer Lane`.
+
+## Caveats
+
+- **Academic hours change by semester, finals, and breaks.** The recorded
+  schedules are regular-term hours; each record carries a `hoursNote`.
+- **Scooter's** is a drive-thru format. Its official store page returned 404
+  during the check, so hours come from consistent third-party listings and are
+  marked low confidence.
+- **Amenities were not re-verified.** Values such as seating and restrooms are
+  legacy data. Several are doubtful for drive-thru locations. They should be
+  checked in person or with the venue before being presented as confirmed.
+- **Visitor policies** were only verified where the official source states them
+  (UT Dallas requires a physical government photo ID; SMU public access is
+  limited to listed hours).
+
+## Recommended next steps
+
+1. Geocode all 15 addresses and manually check the coordinates.
+2. Split the Plano record into its five branches (or point to a specific one).
+3. Confirm Richardson's final address and Rosalind's hours by phone.
+4. Re-check academic library hours at the start of each term.
+5. Build community reporting before claiming any live noise, crowd, or seating
+   data. Reports need expiry, confidence, and abuse limits.

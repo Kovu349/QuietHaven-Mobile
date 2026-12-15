@@ -1,14 +1,20 @@
 import { Stack } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ThemeProvider } from '../hooks/ThemeProvider';
+
 export default function RootLayout() {
   return (
-      <SafeAreaProvider>
+    <SafeAreaProvider>
+      <ThemeProvider>
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="location/[id]" />
+          <Stack.Screen
+            name="location/[id]"
+            options={{ headerShown: true }}
+          />
         </Stack>
-      </SafeAreaProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
   );
 }

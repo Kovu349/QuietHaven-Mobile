@@ -1,13 +1,12 @@
 {
   "expo": {
-    "name": "QuietHaven-Mobile",
+    "name": "QuietHaven",
     "slug": "QuietHaven-Mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/leaf.png",
     "scheme": "quiethavenmobile",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
 
     "ios": {
       "supportsTablet": true
@@ -18,14 +17,13 @@
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/leaf.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.kovu349.quiethaven"
     },
 
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/leaf.png"
     },
 
     "plugins": [

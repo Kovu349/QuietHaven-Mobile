@@ -1,0 +1,59 @@
+export type AmenityValue = boolean | null;
+
+export type NoiseLevel =
+  | 'quiet'
+  | 'moderate'
+  | 'lively'
+  | null;
+
+export type VerifiedBy =
+  | 'quiethaven'
+  | 'owner'
+  | null;
+
+// What a verification pass actually covered. A listing can be verified for
+// its identity and hours while its amenities and live conditions remain
+// unconfirmed.
+export type VerifiedField =
+  | 'identity'
+  | 'hours'
+  | 'amenities'
+  | 'conditions';
+
+export type WeeklyHours = {
+  monday: string | null;
+  tuesday: string | null;
+  wednesday: string | null;
+  thursday: string | null;
+  friday: string | null;
+  saturday: string | null;
+  sunday: string | null;
+} | null;
+
+export type Location = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  website: string;
+  hours: WeeklyHours;
+  amenities: {
+    wifi: AmenityValue;
+    outlets: AmenityValue;
+    restrooms: AmenityValue;
+    seating: AmenityValue;
+    studyRooms: AmenityValue;
+    parking: AmenityValue;
+    computers: AmenityValue;
+  };
+  noiseLevel: NoiseLevel;
+  notes?: string;
+  hoursNote?: string;
+  lastVerified: string | null;
+  verifiedBy: VerifiedBy;
+  verifiedFields?: VerifiedField[];
+  sourceUrl?: string | null;
+};
