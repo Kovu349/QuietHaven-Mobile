@@ -27,7 +27,7 @@ export default function TabLayout() {
           borderTopWidth: 1,
           borderTopColor: theme.border,
           height: 58 + insets.bottom,
-          paddingBottom: Math.max(insets.bottom - 24, 0),
+          paddingBottom: 0,
         },
 
         // Push the icon and label to the bottom of the bar, with no gap
