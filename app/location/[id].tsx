@@ -15,13 +15,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AmenityChip } from '../../components/AmenityChip';
 import { Icon, type IconName } from '../../components/Icon';
+import { ListingReportSheet } from '../../components/ListingReportSheet';
 import { Sheet } from '../../components/Sheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
-import { openSupportEmail } from '../../lib/email';
 import {
   cityFromAddress,
   formatCheckedDate,
@@ -490,7 +490,7 @@ export default function LocationDetailsScreen() {
         locationSlug={location.slug}
         onSubmitted={() => setConditionsRefresh((value) => value + 1)}
       />
-      <ListingSheet
+      <ListingReportSheet
         visible={listingVisible}
         onClose={() => setListingVisible(false)}
         locationName={location.name}
@@ -599,13 +599,6 @@ function OptionGroup({
     </View>
   );
 }
-
-type ReportSheetProps = {
-  visible: boolean;
-  onClose: () => void;
-  locationName: string;
-  address: string;
-};
 
 type ConditionsSheetProps = {
   visible: boolean;
@@ -799,86 +792,6 @@ function ConditionsSheet({
         Reports are public and expire after 3 hours. Please only report
         what you can see.
       </Text>
-    </Sheet>
-  );
-}
-
-function ListingSheet({
-  visible,
-  onClose,
-  locationName,
-  address,
-}: ReportSheetProps) {
-  const theme = useTheme();
-  const [text, setText] = useState('');
-
-  const canSend = text.trim().length > 0;
-
-  const close = () => {
-    setText('');
-    onClose();
-  };
-
-  const send = () => {
-    if (!canSend) return;
-
-    openSupportEmail(
-      `QuietHaven listing report: ${locationName}`,
-      `Listing: ${locationName}\nAddress: ${address}\n\n${text.trim()}`
-    );
-    close();
-  };
-
-  return (
-    <Sheet visible={visible} onClose={close}>
-      <View style={styles.sheetHeader}>
-        <Text style={[styles.sheetTitle, { color: theme.text }]}>
-          Report a wrong listing
-        </Text>
-        <TouchableOpacity
-          accessibilityLabel="Close listing report"
-          onPress={close}
-          style={styles.sheetClose}
-        >
-          <Icon name="x" size={18} color={theme.subtext} />
-        </TouchableOpacity>
-      </View>
-      <Text style={[styles.sheetSub, { color: theme.subtext }]}>
-        Tell us what looks off at {locationName}. We review every report.
-      </Text>
-      <TextInput
-        value={text}
-        onChangeText={setText}
-        placeholder="e.g. The hours are wrong, or this place has closed."
-        placeholderTextColor={theme.subtext}
-        multiline
-        style={[
-          styles.sheetTextarea,
-          {
-            color: theme.text,
-            borderColor: theme.border,
-            backgroundColor: theme.background,
-          },
-        ]}
-      />
-      <TouchableOpacity
-        accessibilityRole="button"
-        accessibilityState={{ disabled: !canSend }}
-        onPress={send}
-        style={[
-          styles.sheetPrimary,
-          { backgroundColor: canSend ? theme.brand : theme.brandSoft },
-        ]}
-      >
-        <Text
-          style={[
-            styles.sheetPrimaryText,
-            { color: canSend ? theme.onBrand : theme.chipText },
-          ]}
-        >
-          Send report
-        </Text>
-      </TouchableOpacity>
     </Sheet>
   );
 }
@@ -1261,14 +1174,6 @@ const styles = StyleSheet.create({
     padding: 12,
     marginTop: 12,
     minHeight: 64,
-    fontFamily: Fonts.body,
-    fontSize: 13.8,
-  },
-  sheetTextarea: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
-    minHeight: 120,
     fontFamily: Fonts.body,
     fontSize: 13.8,
   },

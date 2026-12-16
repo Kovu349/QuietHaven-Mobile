@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
 import { Icon, type IconName } from '../../components/Icon';
+import { ListingReportSheet } from '../../components/ListingReportSheet';
 import { Sheet } from '../../components/Sheet';
 import { Fonts } from '../../constants/Typography';
 import { useTheme } from '../../hooks/useTheme';
@@ -29,6 +30,7 @@ export default function MoreScreen() {
   const [aboutVisible, setAboutVisible] = useState(false);
   const [verifyVisible, setVerifyVisible] = useState(false);
   const [suggestVisible, setSuggestVisible] = useState(false);
+  const [listingVisible, setListingVisible] = useState(false);
   const [suggestName, setSuggestName] = useState('');
   const [suggestAddress, setSuggestAddress] = useState('');
   const [suggestWhy, setSuggestWhy] = useState('');
@@ -55,10 +57,7 @@ export default function MoreScreen() {
   };
 
   const reportListing = () => {
-    openSupportEmail(
-      'QuietHaven listing report',
-      'Which listing is wrong?\n\nWhat looks wrong?\n'
-    );
+    setListingVisible(true);
   };
 
   const closeSuggest = () => {
@@ -308,10 +307,6 @@ export default function MoreScreen() {
             • Directions and official website links
           </Text>
 
-          <Text style={[styles.modalText, { color: theme.subtext }]}>
-            Saved places and community condition reports are coming next.
-          </Text>
-
           <Text style={[styles.versionText, { color: theme.subtext }]}>
             Version 1.0
           </Text>
@@ -418,6 +413,11 @@ export default function MoreScreen() {
           </Text>
         </TouchableOpacity>
       </Sheet>
+
+      <ListingReportSheet
+        visible={listingVisible}
+        onClose={() => setListingVisible(false)}
+      />
     </ScrollView>
   );
 }
