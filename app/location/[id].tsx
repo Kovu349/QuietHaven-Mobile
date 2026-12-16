@@ -28,7 +28,9 @@ import {
   formatRelativeTime,
 } from '../../lib/format';
 import {
+  deleteMyReport,
   fetchLocationConditions,
+  fetchMyLatestReportId,
   submitConditionReport,
   type LocationConditions,
 } from '../../lib/reports';
@@ -62,6 +64,8 @@ export default function LocationDetailsScreen() {
   const [conditions, setConditions] =
     useState<LocationConditions | null>(null);
   const [conditionsRefresh, setConditionsRefresh] = useState(0);
+  const [myReportId, setMyReportId] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const location = locations.find((item) => item.id === id);
 
@@ -76,6 +80,14 @@ export default function LocationDetailsScreen() {
       })
       .catch(() => {
         if (active) setConditions(null);
+      });
+
+    fetchMyLatestReportId(location.slug)
+      .then((reportId) => {
+        if (active) setMyReportId(reportId);
+      })
+      .catch(() => {
+        if (active) setMyReportId(null);
       });
 
     return () => {
@@ -109,6 +121,26 @@ export default function LocationDetailsScreen() {
       });
     } catch {
       // The user cancelled the share sheet.
+    }
+  };
+
+  const deleteReport = async () => {
+    if (!myReportId) return;
+
+    // Two taps: the first asks for confirmation, the second deletes.
+    if (!confirmDelete) {
+      setConfirmDelete(true);
+      return;
+    }
+
+    try {
+      await deleteMyReport(myReportId);
+      setMyReportId(null);
+      setConditionsRefresh((value) => value + 1);
+    } catch {
+      // Already gone, or the migration has not been applied yet.
+    } finally {
+      setConfirmDelete(false);
     }
   };
 
@@ -378,6 +410,30 @@ export default function LocationDetailsScreen() {
                     label={`Seating: ${cap(conditions.seating)}`}
                   />
                 )}
+                {conditions.wifi_working !== null && (
+                  <ConditionChip
+                    icon="wifi"
+                    label={`Wi-Fi: ${conditions.wifi_working ? 'Working' : 'Not working'}`}
+                  />
+                )}
+                {conditions.outlets_working !== null && (
+                  <ConditionChip
+                    icon="plug"
+                    label={`Outlets: ${conditions.outlets_working ? 'Working' : 'Not working'}`}
+                  />
+                )}
+                {conditions.parking_available != null && (
+                  <ConditionChip
+                    icon="car"
+                    label={`Parking: ${conditions.parking_available ? 'Available' : 'Not available'}`}
+                  />
+                )}
+                {conditions.computers_available != null && (
+                  <ConditionChip
+                    icon="laptop"
+                    label={`Computers: ${conditions.computers_available ? 'Available' : 'Not available'}`}
+                  />
+                )}
               </View>
               <View style={styles.conditionMeta}>
                 <Icon name="clock" size={11} color={theme.subtext} />
@@ -426,6 +482,21 @@ export default function LocationDetailsScreen() {
               {conditions ? 'Update report' : 'Report conditions'}
             </Text>
           </TouchableOpacity>
+          {myReportId && (
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={deleteReport}
+              style={styles.deleteReport}
+            >
+              <Text
+                style={[styles.deleteReportText, { color: theme.subtext }]}
+              >
+                {confirmDelete
+                  ? 'Tap again to delete your report'
+                  : 'Delete my report'}
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </View>
 
@@ -488,7 +559,10 @@ export default function LocationDetailsScreen() {
         visible={conditionsVisible}
         onClose={() => setConditionsVisible(false)}
         locationSlug={location.slug}
-        onSubmitted={() => setConditionsRefresh((value) => value + 1)}
+        onSubmitted={(reportId) => {
+          setMyReportId(reportId);
+          setConditionsRefresh((value) => value + 1);
+        }}
       />
       <ListingReportSheet
         visible={listingVisible}
@@ -604,7 +678,7 @@ type ConditionsSheetProps = {
   visible: boolean;
   onClose: () => void;
   locationSlug: string;
-  onSubmitted: () => void;
+  onSubmitted: (reportId: string) => void;
 };
 
 function ConditionsSheet({
@@ -620,6 +694,8 @@ function ConditionsSheet({
   const [showDetails, setShowDetails] = useState(false);
   const [wifi, setWifi] = useState<string | null>(null);
   const [outlets, setOutlets] = useState<string | null>(null);
+  const [parking, setParking] = useState<string | null>(null);
+  const [computers, setComputers] = useState<string | null>(null);
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -631,11 +707,15 @@ function ConditionsSheet({
     setShowDetails(false);
     setWifi(null);
     setOutlets(null);
+    setParking(null);
+    setComputers(null);
     setNote('');
     onClose();
   };
 
-  const canShare = Boolean(noise || crowd || seating);
+  const canShare = Boolean(
+    noise || crowd || seating || wifi || outlets || parking || computers
+  );
 
   const share = async () => {
     if (!canShare || submitting) return;
@@ -644,7 +724,7 @@ function ConditionsSheet({
     setSubmitError(null);
 
     try {
-      await submitConditionReport({
+      const reportId = await submitConditionReport({
         locationSlug,
         noise,
         crowd,
@@ -657,11 +737,23 @@ function ConditionsSheet({
             : outlets === 'Not working'
               ? false
               : null,
+        parkingAvailable:
+          parking === 'Available'
+            ? true
+            : parking === 'Not available'
+              ? false
+              : null,
+        computersAvailable:
+          computers === 'Available'
+            ? true
+            : computers === 'Not available'
+              ? false
+              : null,
         note,
       });
 
       close();
-      onSubmitted();
+      onSubmitted(reportId);
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -739,6 +831,18 @@ function ConditionsSheet({
             options={['Working', 'Not working']}
             value={outlets}
             onChange={setOutlets}
+          />
+          <OptionGroup
+            label="PARKING"
+            options={['Available', 'Not available']}
+            value={parking}
+            onChange={setParking}
+          />
+          <OptionGroup
+            label="COMPUTERS"
+            options={['Available', 'Not available']}
+            value={computers}
+            onChange={setComputers}
           />
           <TextInput
             value={note}
@@ -1068,6 +1172,14 @@ const styles = StyleSheet.create({
   ghostButtonText: {
     fontFamily: Fonts.semibold,
     fontSize: 14.3,
+  },
+  deleteReport: {
+    alignSelf: 'center',
+    marginTop: 9,
+  },
+  deleteReportText: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
   },
   amenities: {
     flexDirection: 'row',

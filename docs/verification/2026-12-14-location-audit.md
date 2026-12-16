@@ -113,6 +113,16 @@ Parking is now marked confirmed for all four academic libraries. Public
 libraries and coffee shops still show "?" for parking: that means unknown, not
 "no parking".
 
+## 2026-12-16: Plano split into its five branches
+
+The single "Plano Public Library" record (Haggard) became five branch records,
+verified on the city site: Davis (7501-B Independence Pkwy), Haggard
+(2501 Coit Rd), Harrington (1501 18th St), Parr (6200 Windhaven Pkwy) and
+Schimelpfenig (5024 Custer Rd). All five share the same hours: Mon–Thu 9–9,
+Fri 9–6, Sat 10–6, Sun 1–5. Wi-Fi, restrooms, free study rooms and computers
+are listed by every branch page; parking is only explicitly documented for
+Haggard, so the other four keep "?".
+
 ### Parking pass on the remaining venues
 
 - **Richardson Public Library** – parking confirmed by the city's reopening

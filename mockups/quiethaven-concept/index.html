@@ -1259,6 +1259,8 @@
       (state.detailsOpen
         ? group('wifi', 'Wi-Fi', ['working', 'not working']) +
           group('outlets', 'Outlets', ['working', 'not working']) +
+          group('parking', 'Parking', ['available', 'not available']) +
+          group('computers', 'Computers', ['available', 'not available']) +
           '<textarea class="textarea" rows="2" data-report-note placeholder="Anything else? (optional)">' + esc(d.note) + '</textarea>'
         : '') +
       '<button class="btn btn--primary btn--full' + (hasSelection ? '' : ' is-disabled') + '" data-action="submit-report" data-id="' + id + '">Share report</button>' +
