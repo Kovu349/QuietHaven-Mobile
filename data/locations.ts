@@ -349,6 +349,41 @@ export const locations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://rowletttx.gov/93/Library',
   },
+  {
+    id: '20',
+    slug: 'dallas-central-library',
+    name: 'J. Erik Jonsson Central Library',
+    category: 'Library',
+    address: '1515 Young St, Dallas, TX 75201',
+    latitude: null,
+    longitude: null,
+    website: 'https://www.dallaslibrary.org/',
+    hours: {
+      monday: '9:00 AM–8:00 PM',
+      tuesday: '9:00 AM–5:00 PM',
+      wednesday: '9:00 AM–8:00 PM',
+      thursday: '9:00 AM–5:00 PM',
+      friday: '9:00 AM–4:00 PM',
+      saturday: '9:00 AM–4:00 PM',
+      sunday: 'Closed',
+    },
+    amenities: {
+      wifi: null,
+      outlets: null,
+      restrooms: null,
+      seating: null,
+      studyRooms: null,
+      parking: null,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'Central branch of the Dallas Public Library, downtown on Young Street.',
+    lastVerified: '2026-12-16',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl: 'https://www.dallaslibrary.org/about/hours',
+  },
 
   // Coffee Shops
   {
