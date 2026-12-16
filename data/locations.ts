@@ -174,7 +174,7 @@ export const locations: Location[] = [
       seating: true,
       studyRooms: null,
       parking: true,
-      computers: null,
+      computers: true,
     },
     noiseLevel: null,
     notes:
@@ -209,7 +209,7 @@ export const locations: Location[] = [
       seating: true,
       studyRooms: null,
       parking: null,
-      computers: null,
+      computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-14',

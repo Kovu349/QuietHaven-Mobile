@@ -118,9 +118,12 @@ libraries and coffee shops still show "?" for parking: that means unknown, not
 - **Richardson Public Library** – parking confirmed by the city's reopening
   notice, which also mentions an overflow lot and shuttle.
 - **Plano Haggard Library** – the city page refers to the library's parking
-  lot (closed with the library from Jan 1 for roof/window work). Official hours
-  re-confirmed and match the app: Mon–Thu 9–9, Fri 9–6, Sat 10–6, Sun 1–5.
-- **Rowlett, 1418 Coffee, Rosalind, Black Rock, Scooter's, Mudleaf** – their
-  official pages do not mention parking at all (checked by searching each page
-  for "parking"). They stay unknown rather than being guessed.
+  lot (closed with the library from Jan 1 for roof/window work) and lists
+  computers among the branch features. Official hours re-confirmed and match
+  the app: Mon–Thu 9–9, Fri 9–6, Sat 10–6, Sun 1–5.
+- **Rowlett Public Library** – its official FAQ covers public computers, so
+  computers is confirmed. Parking is not mentioned anywhere on the city page.
+- **1418 Coffee, Rosalind, Black Rock, Scooter's, Mudleaf** – their official
+  pages do not mention parking or computers (checked by searching each page).
+  They stay unknown rather than being guessed.
 
