@@ -85,3 +85,31 @@ never be presented as verified facts. All 15 records keep
 4. Re-check academic library hours at the start of each term.
 5. Build community reporting before claiming any live noise, crowd, or seating
    data. Reports need expiry, confidence, and abuse limits.
+
+## 2026-12-15: academic library parking and links
+
+Checked the four academic libraries' parking and website links.
+
+- **UT Dallas** – visitor hours re-confirmed exactly against the visitor page
+  (Mon–Thu 7:30–10pm, Fri 7:30–8, Sat 9–6, Sun 11–8). Parking confirmed: the
+  official [parking map](https://services.utdallas.edu/download/Parking_Map.pdf)
+  marks visitor parking and visitor permit sales.
+- **SMU Fondren** – address re-confirmed as 6414 Robert S. Hyer Ln. The
+  [visitor parking map](https://www.smu.edu/-/media/site/businessfinance/campus-services/parkingandcardservices/visitor-parking-map-2026-27.pdf)
+  lists Fondren Library Center as a visitor parking venue. The website link now
+  points at the Fondren page instead of the system-wide libraries page.
+- **Collin College Plano** – address confirmed. The
+  [library directions](https://www.collin.edu/library/directions.html) reference
+  Parking Lot 9 next to the library. Intersession note corrected: Dec 14–23 is
+  Mon–Fri 7:45–5, weekends closed
+  ([hours](https://www.collin.edu/library/hours/index.html#plano)). The website
+  link now points at the Plano section.
+- **Dallas College Richland** – the official Women's Wellness page states
+  [visitor parking is available in Parking Lot W](https://www.dallascollege.edu/resources/health-centers/womens-clinic).
+  The libraries page lists Richland at Lavaca Hall L100 with Mon–Thu 8–8,
+  Fri 8–5, Sat 9–2.
+
+Parking is now marked confirmed for all four academic libraries. Public
+libraries and coffee shops still show "?" for parking: that means unknown, not
+"no parking".
+
