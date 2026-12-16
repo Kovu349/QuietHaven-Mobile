@@ -445,6 +445,10 @@
   .condition-meta { display: flex; align-items: center; gap: 5px; font-size: 11.6px; color: var(--slate); margin-top: 9px; }
   .condition-empty { display: flex; align-items: center; gap: 8px; font-size: 13.8px; font-weight: 500; color: var(--slate); }
   .condition-card .micro-note { margin-top: 4px; }
+  .branch-list { display: flex; flex-direction: column; gap: 8px; }
+  .branch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); }
+  .branch-name { font-size: 14.3px; font-weight: 600; color: var(--ink); }
+  .branch-meta { font-size: 11.6px; line-height: 16px; color: var(--slate); margin-top: 2px; }
 
   .notes-card {
     background: var(--surface);
@@ -1226,6 +1230,20 @@
         '<button class="btn btn--ghost btn--full" data-action="sheet" data-sheet="report" data-id="' + l.id + '">' + icon('plus', 14) + (report ? 'Update report' : 'Report conditions') + '</button>' +
       '</div>' +
 
+      (l.category === 'Academic Library'
+        ? '<div class="section-title"><span>More libraries at this college</span></div>' +
+          '<div class="branch-list">' +
+            [
+              ['Brookhaven Campus Library', '3939 Valley View Ln, Farmers Branch', 'Today 8:00 AM–8:00 PM · Study rooms · Parking'],
+              ['Cedar Valley Campus Library', '3030 N. Dallas Ave., Lancaster', 'Today 8:00 AM–8:00 PM · Study rooms · Parking'],
+            ].map(([name, addr, meta]) =>
+              '<div class="branch-row"><div><div class="branch-name">' + name + '</div>' +
+              '<div class="branch-meta">' + addr + '</div>' +
+              '<div class="branch-meta">' + meta + '</div></div>' + icon('chevronRight', 16) + '</div>'
+            ).join('') +
+          '</div>'
+        : '') +
+
       (l.notes
         ? '<div class="section-title"><span>Notes</span></div><div class="notes-card">' + esc(l.notes) + '</div>'
         : '') +
@@ -1293,7 +1311,11 @@
       '<div class="sheet-head"><h2>Suggest a place</h2><button class="icon-btn icon-btn--plain" data-action="close-sheet" aria-label="Close">' + icon('x', 18) + '</button></div>' +
       '<p class="sheet-sub">Know a good study spot we\'re missing? Add it below.</p>' +
       '<input class="text-input" placeholder="Place name">' +
+      '<div class="sheet-label">TYPE</div><div class="option-row">' +
+        ['Library', 'Coffee Shop', 'Academic Library'].map(t => '<button class="option' + (t === 'Library' ? ' selected' : '') + '">' + t + '</button>').join('') +
+      '</div>' +
       '<input class="text-input" placeholder="Address or city">' +
+      '<input class="text-input" placeholder="Website (optional)">' +
       '<textarea class="textarea" rows="3" placeholder="Why should we add it? (optional)"></textarea>' +
       '<button class="btn btn--primary btn--full" data-action="submit-suggest">Submit suggestion</button>';
   }

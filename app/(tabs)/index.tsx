@@ -80,10 +80,14 @@ export default function DiscoverScreen() {
     activities.find((item) => item.key === activeActivity) ??
     activities[0];
 
-  const filteredLocations = locations.filter((location) => {
-    const searchText = search.trim().toLowerCase();
+  const searchText = search.trim().toLowerCase();
 
+  const filteredLocations = locations.filter((location) => {
     if (!activity.matches(location)) return false;
+
+    // Branch libraries are listed inside their college's main library,
+    // but a search should still find them by name or address.
+    if (location.parentSlug && searchText.length === 0) return false;
     if (searchText.length === 0) return true;
 
     return (

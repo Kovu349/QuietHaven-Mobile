@@ -26,6 +26,8 @@ const themeOptions = [
   ['dark', 'Dark'],
 ] as const;
 
+const placeTypes = ['Library', 'Coffee Shop', 'Academic Library'] as const;
+
 export default function MoreScreen() {
   const [aboutVisible, setAboutVisible] = useState(false);
   const [verifyVisible, setVerifyVisible] = useState(false);
@@ -33,6 +35,9 @@ export default function MoreScreen() {
   const [listingVisible, setListingVisible] = useState(false);
   const [suggestName, setSuggestName] = useState('');
   const [suggestAddress, setSuggestAddress] = useState('');
+  const [suggestCategory, setSuggestCategory] =
+    useState<(typeof placeTypes)[number]>('Library');
+  const [suggestWebsite, setSuggestWebsite] = useState('');
   const [suggestWhy, setSuggestWhy] = useState('');
   const theme = useTheme();
   const { preference, setPreference } = useThemePreference();
@@ -64,15 +69,21 @@ export default function MoreScreen() {
     setSuggestVisible(false);
     setSuggestName('');
     setSuggestAddress('');
+    setSuggestCategory('Library');
+    setSuggestWebsite('');
     setSuggestWhy('');
   };
 
   const submitSuggestion = () => {
     const lines = [
       `Place: ${suggestName.trim()}`,
+      `Type: ${suggestCategory}`,
       `Address or city: ${suggestAddress.trim()}`,
     ];
 
+    if (suggestWebsite.trim()) {
+      lines.push(`Website: ${suggestWebsite.trim()}`);
+    }
     if (suggestWhy.trim()) lines.push('', `Why: ${suggestWhy.trim()}`);
 
     openSupportEmail('QuietHaven place suggestion', lines.join('\n'));
@@ -356,11 +367,40 @@ export default function MoreScreen() {
             },
           ]}
         />
+        <Text style={[styles.fieldLabel, { color: theme.subtext }]}>
+          TYPE
+        </Text>
+        <View style={styles.chipRow}>
+          {placeTypes.map((type) => (
+            <FilterChip
+              key={type}
+              label={type}
+              active={suggestCategory === type}
+              onPress={() => setSuggestCategory(type)}
+            />
+          ))}
+        </View>
         <TextInput
           value={suggestAddress}
           onChangeText={setSuggestAddress}
           placeholder="Address or city"
           placeholderTextColor={theme.subtext}
+          style={[
+            styles.sheetInput,
+            {
+              color: theme.text,
+              borderColor: theme.border,
+              backgroundColor: theme.background,
+            },
+          ]}
+        />
+        <TextInput
+          value={suggestWebsite}
+          onChangeText={setSuggestWebsite}
+          placeholder="Website (optional)"
+          placeholderTextColor={theme.subtext}
+          autoCapitalize="none"
+          keyboardType="url"
           style={[
             styles.sheetInput,
             {
@@ -569,6 +609,17 @@ const styles = StyleSheet.create({
     marginBottom: 9,
     fontFamily: Fonts.body,
     fontSize: 13.8,
+  },
+  fieldLabel: {
+    fontFamily: Fonts.semibold,
+    fontSize: 11.6,
+    letterSpacing: 0.4,
+    marginBottom: 6,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginBottom: 9,
   },
   modalHeader: {
     flexDirection: 'row',

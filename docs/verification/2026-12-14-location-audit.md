@@ -113,6 +113,22 @@ Parking is now marked confirmed for all four academic libraries. Public
 libraries and coffee shops still show "?" for parking: that means unknown, not
 "no parking".
 
+### Dallas College expanded to all seven campus libraries
+
+The [Dallas College libraries page](https://www.dallascollege.edu/resources/learning-commons/library/)
+lists seven campuses with the same regular-term hours: Mon–Thu 8–8, Fri 8–5,
+Sat 9–2, Sun closed. Richland stays the group's main card; Brookhaven
+(3939 Valley View Ln), Cedar Valley (3030 N. Dallas Ave), Eastfield
+(3737 Motley Dr), El Centro (801 Main St), Mountain View (4849 W. Illinois Ave)
+and North Lake (5001 N. MacArthur Blvd) are listed inside it. Study rooms are
+available at every campus (first-come, first-served) and visitor parking is
+documented for each campus by the
+[Women's Wellness clinic page](https://www.dallascollege.edu/resources/health-centers/womens-clinic).
+
+Also added the J. Erik Jonsson Central Library (1515 Young St): Mon 9–8,
+Tue 9–5, Wed 9–8, Thu 9–5, Fri 9–4, Sat 9–4, Sun closed, from the
+[Dallas Public Library hours table](https://www.dallaslibrary.org/about/hours).
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,

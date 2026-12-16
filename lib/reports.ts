@@ -86,10 +86,18 @@ export async function fetchMyLatestReportId(
   const supabase = getSupabase();
   if (!supabase) return null;
 
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
+
+  const userId = sessionData.session?.user.id;
+  if (!userId) return null;
+
   const { data, error } = await supabase
     .from('reports')
     .select('id')
     .eq('location_slug', slug)
+    .eq('user_id', userId)
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle<{ id: string }>();

@@ -20,6 +20,7 @@ import { Sheet } from '../../components/Sheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
+import type { WeeklyHours } from '../../data/types';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
 import {
@@ -43,6 +44,21 @@ export function generateStaticParams() {
 
 const cap = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1);
+
+const dayKeys = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+] as const;
+
+function todayHours(hours: WeeklyHours) {
+  if (!hours) return null;
+  return hours[dayKeys[new Date().getDay()]];
+}
 
 const days = [
   ['monday', 'Monday'],
@@ -113,6 +129,9 @@ export default function LocationDetailsScreen() {
   const hours = location.hours;
   const city = cityFromAddress(location.address);
   const saved = isSaved(location.id);
+  const childLibraries = locations.filter(
+    (item) => item.parentSlug === location.slug
+  );
 
   const shareLocation = async () => {
     try {
@@ -504,6 +523,64 @@ export default function LocationDetailsScreen() {
           )}
         </View>
       </View>
+
+      {childLibraries.length > 0 && (
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>
+            More libraries at this college
+          </Text>
+          <View style={styles.branchList}>
+            {childLibraries.map((child) => {
+              const today = todayHours(child.hours);
+              const amenityLabels = Amenities.filter(
+                (amenity) => child.amenities[amenity.key]
+              )
+                .map((amenity) => amenity.label)
+                .join(' · ');
+
+              return (
+                <TouchableOpacity
+                  key={child.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open ${child.name}`}
+                  onPress={() => router.push(`/location/${child.id}`)}
+                  style={[
+                    styles.branchRow,
+                    {
+                      backgroundColor: theme.card,
+                      borderColor: theme.border,
+                    },
+                  ]}
+                >
+                  <View style={styles.branchInfo}>
+                    <Text
+                      style={[styles.branchName, { color: theme.text }]}
+                    >
+                      {child.name}
+                    </Text>
+                    <Text
+                      style={[styles.branchMeta, { color: theme.subtext }]}
+                    >
+                      {child.address}
+                    </Text>
+                    <Text
+                      style={[styles.branchMeta, { color: theme.subtext }]}
+                    >
+                      {today ? `Today ${today}` : 'Hours unknown'}
+                      {amenityLabels ? ` · ${amenityLabels}` : ''}
+                    </Text>
+                  </View>
+                  <Icon
+                    name="chevronRight"
+                    size={16}
+                    color={theme.subtext}
+                  />
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+      )}
 
       {location.notes && (
         <View style={styles.section}>
@@ -1192,6 +1269,30 @@ const styles = StyleSheet.create({
   deleteReportError: {
     textAlign: 'center',
     marginTop: 4,
+  },
+  branchList: {
+    gap: 8,
+  },
+  branchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 13,
+    borderWidth: 1,
+    borderRadius: 12,
+  },
+  branchInfo: {
+    flex: 1,
+  },
+  branchName: {
+    fontFamily: Fonts.semibold,
+    fontSize: 14.3,
+  },
+  branchMeta: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16,
+    marginTop: 2,
   },
   amenities: {
     flexDirection: 'row',

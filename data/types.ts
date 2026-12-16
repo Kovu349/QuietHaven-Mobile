@@ -56,4 +56,7 @@ export type Location = {
   verifiedBy: VerifiedBy;
   verifiedFields?: VerifiedField[];
   sourceUrl?: string | null;
+  // Set when this location is another library of the same college. The
+  // parent stays on Discover and lists the children inside its screen.
+  parentSlug?: string;
 };

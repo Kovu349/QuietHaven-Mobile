@@ -29,6 +29,9 @@ create policy "Users can delete their own reports"
   to authenticated
   using (user_id = auth.uid());
 
+-- The policy allows it, but the role also needs the table privilege.
+grant delete on public.reports to authenticated;
+
 grant insert (
   location_slug,
   noise,
