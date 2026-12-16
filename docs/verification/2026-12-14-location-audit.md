@@ -120,8 +120,9 @@ verified on the city site: Davis (7501-B Independence Pkwy), Haggard
 (2501 Coit Rd), Harrington (1501 18th St), Parr (6200 Windhaven Pkwy) and
 Schimelpfenig (5024 Custer Rd). All five share the same hours: Mon–Thu 9–9,
 Fri 9–6, Sat 10–6, Sun 1–5. Wi-Fi, restrooms, free study rooms and computers
-are listed by every branch page; parking is only explicitly documented for
-Haggard, so the other four keep "?".
+are listed by every branch page; parking is documented for Haggard (city page)
+and Davis (the city's library strategic plan mentions its parking lot), so the
+other three keep "?".
 
 ### Parking pass on the remaining venues
 

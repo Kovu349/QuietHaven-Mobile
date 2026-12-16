@@ -208,7 +208,7 @@ export const locations: Location[] = [
       restrooms: true,
       seating: true,
       studyRooms: true,
-      parking: null,
+      parking: true,
       computers: true,
     },
     noiseLevel: null,

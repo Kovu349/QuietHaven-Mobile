@@ -65,7 +65,7 @@ export default function LocationDetailsScreen() {
     useState<LocationConditions | null>(null);
   const [conditionsRefresh, setConditionsRefresh] = useState(0);
   const [myReportId, setMyReportId] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const location = locations.find((item) => item.id === id);
 
@@ -127,20 +127,14 @@ export default function LocationDetailsScreen() {
   const deleteReport = async () => {
     if (!myReportId) return;
 
-    // Two taps: the first asks for confirmation, the second deletes.
-    if (!confirmDelete) {
-      setConfirmDelete(true);
-      return;
-    }
+    setDeleteError(null);
 
     try {
       await deleteMyReport(myReportId);
       setMyReportId(null);
       setConditionsRefresh((value) => value + 1);
     } catch {
-      // Already gone, or the migration has not been applied yet.
-    } finally {
-      setConfirmDelete(false);
+      setDeleteError('Could not delete the report. Try again.');
     }
   };
 
@@ -485,17 +479,28 @@ export default function LocationDetailsScreen() {
           {myReportId && (
             <TouchableOpacity
               accessibilityRole="button"
+              accessibilityLabel="Delete my report"
               onPress={deleteReport}
               style={styles.deleteReport}
             >
+              <Icon name="trash" size={13} color={theme.danger} />
               <Text
-                style={[styles.deleteReportText, { color: theme.subtext }]}
+                style={[styles.deleteReportText, { color: theme.danger }]}
               >
-                {confirmDelete
-                  ? 'Tap again to delete your report'
-                  : 'Delete my report'}
+                Delete my report
               </Text>
             </TouchableOpacity>
+          )}
+          {deleteError && (
+            <Text
+              style={[
+                styles.deleteReportText,
+                styles.deleteReportError,
+                { color: theme.amber },
+              ]}
+            >
+              {deleteError}
+            </Text>
           )}
         </View>
       </View>
@@ -1174,12 +1179,19 @@ const styles = StyleSheet.create({
     fontSize: 14.3,
   },
   deleteReport: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     alignSelf: 'center',
     marginTop: 9,
   },
   deleteReportText: {
     fontFamily: Fonts.body,
     fontSize: 11.6,
+  },
+  deleteReportError: {
+    textAlign: 'center',
+    marginTop: 4,
   },
   amenities: {
     flexDirection: 'row',
