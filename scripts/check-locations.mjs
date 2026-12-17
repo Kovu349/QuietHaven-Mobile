@@ -34,7 +34,7 @@ for (const slug of coordinateSlugs) {
   }
 }
 
-const hoursPattern = /^(Closed|\d{1,2}:\d{2} [AP]M–\d{1,2}:\d{2} [AP]M)$/;
+const hoursPattern = /^(Closed|24 hours|\d{1,2}:\d{2} [AP]M–\d{1,2}:\d{2} [AP]M)$/;
 
 for (const location of locations) {
   if (location.parentSlug && !slugs.has(location.parentSlug)) {

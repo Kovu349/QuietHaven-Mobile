@@ -1542,6 +1542,68 @@ const baseLocations: Location[] = [
     sourceUrl:
       'https://whiterockcoffee.com/pages/wrc-coffee-shop-locations-2',
   },
+  {
+    id: '58',
+    slug: 'cafe-brazil-richardson',
+    name: 'Cafe Brazil - Richardson',
+    category: 'Coffee Shop',
+    address: '2071 N. Central Expy, Richardson, TX 75080',
+    latitude: null,
+    longitude: null,
+    website:
+      'https://cafebrazil.com/locations/richardson-all-day-breakfast-restaurant/',
+    hours: {
+      monday: '24 hours',
+      tuesday: '24 hours',
+      wednesday: '24 hours',
+      thursday: '24 hours',
+      friday: '24 hours',
+      saturday: '24 hours',
+      sunday: '24 hours',
+    },
+    amenities: {
+      wifi: null, outlets: null, restrooms: null, seating: null,
+      studyRooms: null, parking: null, computers: null,
+    },
+    noiseLevel: null,
+    notes: 'Open 24 hours, near UTD at Campbell and Central.',
+    lastVerified: '2026-12-17',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl:
+      'https://cafebrazil.com/locations/richardson-all-day-breakfast-restaurant/',
+  },
+  {
+    id: '59',
+    slug: 'cafe-brazil-university-park',
+    name: 'Cafe Brazil - University Park',
+    category: 'Coffee Shop',
+    address: '6420 N. Central Expy, Dallas, TX 75206',
+    latitude: null,
+    longitude: null,
+    website:
+      'https://cafebrazil.com/locations/university-park-all-day-breakfast-restaurant/',
+    hours: {
+      monday: '24 hours',
+      tuesday: '24 hours',
+      wednesday: '24 hours',
+      thursday: '24 hours',
+      friday: '24 hours',
+      saturday: '24 hours',
+      sunday: '24 hours',
+    },
+    amenities: {
+      wifi: null, outlets: null, restrooms: null, seating: null,
+      studyRooms: null, parking: null, computers: null,
+    },
+    noiseLevel: null,
+    notes: 'Open 24 hours, across from SMU.',
+    lastVerified: '2026-12-17',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl:
+      'https://cafebrazil.com/locations/university-park-all-day-breakfast-restaurant/',
+  },
 
   // Academic Libraries
   {

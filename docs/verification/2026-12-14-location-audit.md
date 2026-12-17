@@ -171,6 +171,13 @@ page, bringing the chain's DFW entries to six.
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
 
+### Cafe Brazil
+
+Two of the chain's six locations were added from their official pages:
+Richardson (2071 N. Central Expy, open 24 hours, near UTD) and University Park
+(6420 N. Central Expy, open 24 hours, across from SMU). The chain's other
+locations were not added in this pass.
+
 ### White Rock Coffee
 
 Three more Dallas shops from the same official page: Lake Highlands

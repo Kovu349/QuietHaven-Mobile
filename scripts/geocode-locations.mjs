@@ -24,6 +24,11 @@ async function geocode(address) {
 
 const results = {};
 
+// Addresses the geocoders can't find, filled in by hand and checked on a map.
+const manual = {
+  'lalaland-addison': { latitude: 32.95256, longitude: -96.81731 },
+};
+
 // Some geocoders choke on suite numbers, so retry without them.
 const withoutSuite = (address) =>
   address.replace(/,\s*(Suite|Ste|#)\s*[\w-]+/i, '');
@@ -73,7 +78,7 @@ async function nominatim(address) {
 for (const location of locations) {
   if (results[location.slug]) continue;
 
-  const match = await nominatim(location.address);
+  const match = manual[location.slug] ?? (await nominatim(location.address));
   if (match) {
     results[location.slug] = match;
   } else {
