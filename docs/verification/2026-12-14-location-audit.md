@@ -163,7 +163,8 @@ Three of the chain's DFW cafes were added from its
 Oak Lawn (3330 Oak Lawn Ave, daily 6:30–7), Richardson (242 W Campbell Rd,
 daily 6:30–8) and Plano (2301 Preston Rd, daily 6:30–7). Only three of the
 chain's nine DFW stores were added so the directory does not become one
-company's list.
+company's list. Frisco, Addison and Lovers Lane followed later from the same
+page, bringing the chain's DFW entries to six.
 
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
@@ -198,6 +199,12 @@ Timberglen (18505 Midway Rd) and Vickery Park (8333 Park Ln), each with the
 hours listed on its own branch page. Collin College's other campuses were
 checked but not added: its LibCal shows only the holiday-closure week right
 now, so regular hours could not be verified.
+
+Seven more followed in the same pass: Forest Green (9619 Greenville Ave),
+Hampton-Illinois (2951 S. Hampton Rd; closed Mondays), Kleberg-Rylie
+(1301 Edd Rd), Lochwood (11221 Lochwood Blvd), Mountain Creek
+(6102 Mountain Creek Pkwy), Polk-Wisdom (7151 Library Ln) and Prairie Creek
+(9609 Lake June Rd).
 
 ## 2026-12-16: Plano split into its five branches
 

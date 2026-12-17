@@ -24,10 +24,22 @@ async function geocode(address) {
 
 const results = {};
 
+// Some geocoders choke on suite numbers, so retry without them.
+const withoutSuite = (address) =>
+  address.replace(/,\s*(Suite|Ste|#)\s*[\w-]+/i, '');
+
 // Small batches so the public service is not hammered.
 for (let i = 0; i < locations.length; i += 4) {
   const batch = locations.slice(i, i + 4);
-  const found = await Promise.allSettled(batch.map((l) => geocode(l.address)));
+  const found = await Promise.allSettled(
+    batch.map(async (location) => {
+      const first = await geocode(location.address);
+      if (first) return first;
+
+      const simpler = withoutSuite(location.address);
+      return simpler === location.address ? null : geocode(simpler);
+    })
+  );
 
   found.forEach((result, index) => {
     const location = batch[index];
