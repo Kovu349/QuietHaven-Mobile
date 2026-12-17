@@ -156,6 +156,18 @@ Tue 9–5, Wed 9–8, Thu 9–5, Fri 9–4, Sat 9–4, Sun closed, from the
 - **SMU Hamon and Underwood**: hours change weekly on LibCal and the public
   hours row is ambiguous, so they are deferred until a stable source is picked.
 
+### La La Land Kind Cafe
+
+Three of the chain's DFW cafes were added from its
+[official locations page](https://www.lalalandkindcafe.com/pages/locations):
+Oak Lawn (3330 Oak Lawn Ave, daily 6:30–7), Richardson (242 W Campbell Rd,
+daily 6:30–8) and Plano (2301 Preston Rd, daily 6:30–7). Only three of the
+chain's nine DFW stores were added so the directory does not become one
+company's list.
+
+Also checked but not added: UNT Willis Library (LibCal currently shows only
+intersession hours), TCU and TWU (no readable hours table).
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
