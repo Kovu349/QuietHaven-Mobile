@@ -40,11 +40,10 @@ export function cityFromAddress(address: string) {
   return parts[parts.length - 2].replace(/\s+TX$/, '');
 }
 
+export type Coordinates = { latitude: number; longitude: number };
+
 /** Great-circle distance between two points, in miles. */
-export function distanceInMiles(
-  from: { latitude: number; longitude: number },
-  to: { latitude: number; longitude: number }
-) {
+export function distanceInMiles(from: Coordinates, to: Coordinates) {
   const toRadians = (value: number) => (value * Math.PI) / 180;
   const dLat = toRadians(to.latitude - from.latitude);
   const dLon = toRadians(to.longitude - from.longitude);

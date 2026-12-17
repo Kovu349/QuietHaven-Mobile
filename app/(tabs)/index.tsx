@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import * as ExpoLocation from 'expo-location';
 import React, { useState } from 'react';
 import {
+  Linking,
   ScrollView,
   StyleSheet,
   Text,
@@ -19,6 +20,7 @@ import { locations } from '../../data/locations';
 import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
 import { distanceInMiles, formatDistance } from '../../lib/format';
+import type { Coordinates } from '../../lib/format';
 
 type Activity = {
   key: string;
@@ -78,25 +80,37 @@ export default function DiscoverScreen() {
   const [search, setSearch] = useState('');
   const [activeActivity, setActiveActivity] = useState('all');
   const [nearMe, setNearMe] = useState(false);
-  const [userPosition, setUserPosition] = useState<{
-    latitude: number;
-    longitude: number;
-  } | null>(null);
+  const [userPosition, setUserPosition] =
+    useState<Coordinates | null>(null);
   const [nearMeError, setNearMeError] = useState<string | null>(null);
+  const [nearMeBlocked, setNearMeBlocked] = useState(false);
+  const [locating, setLocating] = useState(false);
 
   const toggleNearMe = async () => {
     if (nearMe) {
       setNearMe(false);
+      setNearMeError(null);
       return;
     }
 
+    // Ignore extra taps while the phone is already finding us.
+    if (locating) return;
+
     setNearMeError(null);
+    setNearMeBlocked(false);
+    setLocating(true);
 
     try {
-      const { status } =
+      const { status, canAskAgain } =
         await ExpoLocation.requestForegroundPermissionsAsync();
+
       if (status !== 'granted') {
-        setNearMeError('Turn on location access to sort by distance.');
+        setNearMeBlocked(!canAskAgain);
+        setNearMeError(
+          canAskAgain
+            ? 'Turn on location access to sort by distance.'
+            : 'Location is off for QuietHaven.'
+        );
         return;
       }
 
@@ -108,6 +122,8 @@ export default function DiscoverScreen() {
       setNearMe(true);
     } catch {
       setNearMeError('Could not get your location. Try again.');
+    } finally {
+      setLocating(false);
     }
   };
 
@@ -149,6 +165,8 @@ export default function DiscoverScreen() {
           : null,
     }))
     .sort((a, b) =>
+      // When Near me is on, closest first. Places without coordinates
+      // count as infinitely far and keep their original order at the end.
       nearMe ? (a.distance ?? Infinity) - (b.distance ?? Infinity) : 0
     );
 
@@ -213,7 +231,7 @@ export default function DiscoverScreen() {
         contentContainerStyle={styles.filters}
       >
         <FilterChip
-          label="Near me"
+          label={locating ? 'Locating…' : 'Near me'}
           icon="pin"
           active={nearMe}
           onPress={toggleNearMe}
@@ -224,7 +242,10 @@ export default function DiscoverScreen() {
             label={item.label}
             icon={item.icon}
             active={activeActivity === item.key}
-            onPress={() => setActiveActivity(item.key)}
+            onPress={() => {
+              setActiveActivity(item.key);
+              setNearMeError(null);
+            }}
           />
         ))}
       </ScrollView>
@@ -237,9 +258,21 @@ export default function DiscoverScreen() {
       </View>
 
       {nearMeError && (
-        <Text style={[styles.nearMeError, { color: theme.amber }]}>
-          {nearMeError}
-        </Text>
+        <View style={styles.nearMeErrorRow}>
+          <Text style={[styles.nearMeError, { color: theme.amber }]}>
+            {nearMeError}
+          </Text>
+          {nearMeBlocked && (
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => Linking.openSettings()}
+            >
+              <Text style={[styles.nearMeError, { color: theme.brand }]}>
+                Open Settings
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
       )}
 
       <View style={styles.sectionHeader}>
@@ -384,6 +417,12 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.body,
     fontSize: 11.6,
     lineHeight: 16.5,
+  },
+  nearMeErrorRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 8,
     marginTop: 2,
   },
   sectionHeader: {
