@@ -168,6 +168,13 @@ company's list.
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
 
+### White Rock Coffee
+
+Three more Dallas shops from the same official page: Lake Highlands
+(10105 E NW Hwy, daily 6–8), Preston Hollow (5930 D Royal Ln, daily 6–7) and
+University Park (6715 Hillcrest Ave, daily 6–6). The drive-thru-only Express
+location and the weekday-only Preston Center shop were left out on purpose.
+
 ### Denton and Irving
 
 - **Denton** ([official hours page](https://library.cityofdenton.com/screens/dpl_hours.html)):
