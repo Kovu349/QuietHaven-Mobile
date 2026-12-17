@@ -168,6 +168,17 @@ company's list.
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
 
+### Denton and Irving
+
+- **Denton** ([official hours page](https://library.cityofdenton.com/screens/dpl_hours.html)):
+  North Branch (3020 N. Locust St) Mon–Wed 9–9, Thu–Sat 9–6, Sun 1–5;
+  Emily Fowler (502 Oakland St) Mon 9–6, Tue 9–9, Wed 9–6, Thu 9–9,
+  Fri–Sat 9–6, Sun 1–5; South Branch (3228 Teasley Ln) Mon–Tue 9–6,
+  Wed–Thu 9–9, Fri–Sat 9–6, Sun 1–5.
+- **South Irving Library**, 601 Schulze Dr: Mon–Thu 10–9, Fri–Sat 10–6,
+  Sun 1–5, from the city page, which also documents free Wi-Fi and public PCs.
+  It closes Jan 6 to mid-February 2027 for building work.
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
