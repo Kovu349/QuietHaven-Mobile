@@ -54,7 +54,7 @@ export function distanceInMiles(
       Math.cos(toRadians(to.latitude)) *
       Math.sin(dLon / 2) ** 2;
 
-  return 2 * 3958.8 * Math.asin(Math.sqrt(a));
+  return 2 * 3958.8 * Math.asin(Math.sqrt(Math.min(1, a)));
 }
 
 /** 1.234 -> "1.2 mi", with a floor for very close places. */

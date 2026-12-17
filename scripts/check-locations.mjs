@@ -3,6 +3,7 @@
 // Node can import the TypeScript file directly because it only strips types.
 
 import { locations } from '../data/locations.ts';
+import { coordinates } from '../data/coordinates.ts';
 
 const problems = [];
 const ids = new Set();
@@ -15,6 +16,22 @@ for (const location of locations) {
   }
   ids.add(location.id);
   slugs.add(location.slug);
+}
+
+// Coordinates are a separate generated file, so check it stays in step
+// with the locations: every location has one, and no entry is left over.
+const coordinateSlugs = new Set(Object.keys(coordinates));
+
+for (const location of locations) {
+  if (!coordinateSlugs.has(location.slug)) {
+    problems.push(`${location.slug}: has no coordinates entry`);
+  }
+}
+
+for (const slug of coordinateSlugs) {
+  if (!slugs.has(slug)) {
+    problems.push(`coordinates: "${slug}" does not match any location`);
+  }
 }
 
 const hoursPattern = /^(Closed|\d{1,2}:\d{2} [AP]M–\d{1,2}:\d{2} [AP]M)$/;

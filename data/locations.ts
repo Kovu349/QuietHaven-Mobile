@@ -1,4 +1,4 @@
-import { coordinates } from './coordinates';
+import { coordinates } from './coordinates.ts';
 import type { Location } from './types';
 
 // Identity and weekly hours were checked against official sources on

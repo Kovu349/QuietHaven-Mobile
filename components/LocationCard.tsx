@@ -19,7 +19,7 @@ type LocationCardProps = {
   onPress: () => void;
   saved?: boolean;
   onToggleSaved?: () => void;
-  /** Shown instead of the city when the list is sorted by distance. */
+  /** Shown in the trust row instead of the city when sorted by distance. */
   distance?: string;
 };
 
@@ -43,7 +43,9 @@ export function LocationCard({
   const shownAmenities = Amenities.filter(
     ({ key }) => location.amenities[key] === true
   ).slice(0, 3);
-  const moreCount = Amenities.length - shownAmenities.length;
+  const moreCount =
+    Amenities.filter(({ key }) => location.amenities[key] === true).length -
+    shownAmenities.length;
 
   return (
     <TouchableOpacity
