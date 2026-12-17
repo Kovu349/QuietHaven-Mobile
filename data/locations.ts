@@ -1,3 +1,4 @@
+import { coordinates } from './coordinates';
 import type { Location } from './types';
 
 // Identity and weekly hours were checked against official sources on
@@ -7,7 +8,7 @@ import type { Location } from './types';
 // Amenity values are retained from the legacy dataset for continuity. They
 // were NOT re-verified. Noise levels and live conditions are unknown: they
 // must come from recent community reports, never from static data.
-export const locations: Location[] = [
+const baseLocations: Location[] = [
   // Libraries
   {
     id: '1',
@@ -1436,3 +1437,10 @@ export const locations: Location[] = [
     sourceUrl: 'https://www.smu.edu/libraries/locations/fondren/hours',
   },
 ];
+
+// Coordinates live in a separate generated file so the curated records stay
+// readable. A location without coordinates simply keeps latitude/longitude null.
+export const locations: Location[] = baseLocations.map((location) => ({
+  ...location,
+  ...(coordinates[location.slug] ?? {}),
+}));

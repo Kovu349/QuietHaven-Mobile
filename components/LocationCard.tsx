@@ -19,6 +19,8 @@ type LocationCardProps = {
   onPress: () => void;
   saved?: boolean;
   onToggleSaved?: () => void;
+  /** Shown instead of the city when the list is sorted by distance. */
+  distance?: string;
 };
 
 function categoryIcon(category: string): IconName {
@@ -32,6 +34,7 @@ export function LocationCard({
   onPress,
   saved = false,
   onToggleSaved,
+  distance,
 }: LocationCardProps) {
   const theme = useTheme();
   const city = cityFromAddress(location.address);
@@ -168,7 +171,14 @@ export function LocationCard({
             ? `Checked ${formatCheckedDate(checked)}`
             : 'Not recently verified'}
         </Text>
-        {onToggleSaved ? (
+        {distance ? (
+          <View style={styles.distanceTag}>
+            <Icon name="pin" size={11} color={theme.brand} />
+            <Text style={[styles.trustText, { color: theme.brand }]}>
+              {distance}
+            </Text>
+          </View>
+        ) : onToggleSaved ? (
           saved && (
             <View style={styles.savedTag}>
               <Icon
@@ -297,6 +307,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    marginLeft: 'auto',
+  },
+  distanceTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
     marginLeft: 'auto',
   },
 });

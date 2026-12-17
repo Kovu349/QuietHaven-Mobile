@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuietHaven · Near me mockup</title>
+<title>QuietHaven · Near me across the app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -16,41 +16,66 @@
     --surface: #FFFFFF;
     --sage: #DCE8E2;
     --line: #E3E4DF;
+    --amber: #B4741A;
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    padding: 40px 24px;
+    padding: 40px 24px 64px;
     background: var(--mist);
     color: var(--ink);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    display: flex;
-    justify-content: center;
   }
 
-  .stage {
+  .page-head { max-width: 900px; margin: 0 auto 26px; }
+  .page-head h1 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 32px;
+    letter-spacing: -.8px;
+    margin: 10px 0 6px;
+  }
+  .page-head p { color: var(--slate); font-size: 14px; line-height: 21px; margin: 0; max-width: 720px; }
+  .tag {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--teal);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: 5px 10px;
+  }
+
+  .flow {
     display: flex;
-    align-items: flex-start;
-    gap: 48px;
     flex-wrap: wrap;
+    gap: 34px 26px;
     justify-content: center;
+    margin-bottom: 34px;
   }
 
-  /* iPhone 12: 390 x 844 of content */
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .caption {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--slate);
+    letter-spacing: .3px;
+  }
+  .caption b { color: var(--teal); margin-right: 4px; }
+
+  /* iPhone 12: exactly 390 x 844 of content */
   .phone {
     width: 390px;
     height: 844px;
-    border: 10px solid #101614;
-    border-radius: 52px;
+    border-radius: 44px;
     background: var(--surface);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(32, 42, 46, .18);
+    box-shadow: 0 0 0 10px #101614, 0 24px 60px rgba(32, 42, 46, .18);
     flex: none;
   }
-
   .notch {
     position: absolute;
     top: 0;
@@ -62,7 +87,6 @@
     border-radius: 0 0 18px 18px;
     z-index: 5;
   }
-
   .screen {
     height: 100%;
     overflow: hidden;
@@ -70,8 +94,8 @@
     display: flex;
     flex-direction: column;
     background: #F7F6F2;
+    position: relative;
   }
-
   .statusbar {
     display: flex;
     justify-content: space-between;
@@ -80,18 +104,17 @@
     padding: 4px 6px 10px;
   }
 
-  h1 {
-    font-family: "Space Grotesk", Inter, sans-serif;
-    font-size: 29px;
-    letter-spacing: -.6px;
-    margin: 0;
+  h1 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 29px; letter-spacing: -.6px; margin: 0; }
+  .sub { color: var(--slate); font-size: 12.5px; margin: 4px 0 14px; }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 14.5px;
+    margin: 16px 0 9px;
   }
-
-  .sub {
-    color: var(--slate);
-    font-size: 12.5px;
-    margin: 4px 0 14px;
-  }
+  .section-title .count { font-size: 10.5px; color: var(--slate); font-weight: 500; }
 
   .search {
     display: flex;
@@ -106,13 +129,7 @@
     margin-bottom: 12px;
   }
 
-  .chips {
-    display: flex;
-    gap: 7px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-
+  .chips { display: flex; gap: 7px; overflow: hidden; margin-bottom: 10px; }
   .chip {
     white-space: nowrap;
     font-size: 11.5px;
@@ -123,98 +140,22 @@
     border-radius: 999px;
     padding: 7px 11px;
   }
+  .chip--active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .chip--pressed { border-color: var(--teal); box-shadow: 0 0 0 2px var(--sage); }
 
-  .chip--active {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: #fff;
-  }
+  .micro { font-size: 10.5px; color: var(--slate); margin: 0 0 10px; line-height: 15px; }
 
-  .near-row {
+  .list-head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-  }
-
-  .near-note {
-    font-size: 11px;
-    color: var(--slate);
-  }
-
-  .map {
-    position: relative;
-    height: 132px;
-    border-radius: 16px;
-    background: #E7EDE6;
-    overflow: hidden;
-    margin-bottom: 14px;
-    border: 1px solid var(--line);
-  }
-
-  .road {
-    position: absolute;
-    background: #fff;
-    opacity: .9;
-  }
-
-  .road--h { left: -10%; right: -10%; height: 10px; }
-  .road--v { top: -10%; bottom: -10%; width: 10px; }
-  .road--diag {
-    width: 150%;
-    height: 7px;
-    transform: rotate(-24deg);
-  }
-
-  .pin {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--teal);
-    border: 3px solid #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
-  }
-
-  .you {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(47, 111, 94, .16);
-    border: 1px solid rgba(47, 111, 94, .35);
-    display: grid;
-    place-items: center;
-  }
-
-  .you::after {
-    content: "";
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--teal);
-    border: 2px solid #fff;
-  }
-
-  .map-label {
-    position: absolute;
-    left: 10px;
-    bottom: 8px;
-    background: rgba(255, 255, 255, .9);
-    border-radius: 8px;
-    font-size: 10px;
+    align-items: baseline;
+    font-size: 13.5px;
     font-weight: 600;
-    color: var(--slate);
-    padding: 4px 7px;
+    margin: 2px 0 10px;
   }
+  .list-head span:last-child { color: var(--slate); font-size: 11px; font-weight: 500; }
 
-  .list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow: hidden;
-  }
-
+  .list { display: flex; flex-direction: column; gap: 8px; }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -224,211 +165,444 @@
     align-items: center;
     gap: 10px;
   }
-
   .card-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--sage);
-    color: var(--teal);
-    display: grid;
-    place-items: center;
-    font-size: 15px;
-    flex: none;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--sage); color: var(--teal);
+    display: grid; place-items: center; font-size: 15px; flex: none;
   }
-
   .card-body { flex: 1; min-width: 0; }
-
-  .card-name {
-    font-size: 13.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .card-meta {
-    font-size: 10.5px;
-    color: var(--slate);
-    margin-top: 2px;
-  }
-
+  .card-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { font-size: 10.5px; color: var(--slate); margin-top: 2px; }
   .distance {
-    background: var(--sage);
-    color: var(--teal);
-    border-radius: 999px;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 4px 8px;
-    white-space: nowrap;
+    background: var(--sage); color: var(--teal);
+    border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    padding: 4px 8px; white-space: nowrap;
   }
 
-  .empty-space { flex: 1; }
+  .near-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .near-note { font-size: 11px; color: var(--slate); }
 
-  .sheet-hint {
+  .map {
+    position: relative;
+    height: 126px;
+    border-radius: 16px;
+    background: #E7EDE6;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+  }
+  .road { position: absolute; background: #fff; opacity: .9; }
+  .road--h { left: -10%; right: -10%; height: 9px; }
+  .road--v { top: -10%; bottom: -10%; width: 9px; }
+  .road--diag { width: 150%; height: 6px; transform: rotate(-24deg); }
+  .pin {
+    position: absolute; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--teal); border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  }
+  .you {
+    position: absolute; width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(47, 111, 94, .16); border: 1px solid rgba(47, 111, 94, .35);
+    display: grid; place-items: center;
+  }
+  .you::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); border: 2px solid #fff; }
+  .map-label {
+    position: absolute; left: 10px; bottom: 8px;
+    background: rgba(255, 255, 255, .9); border-radius: 8px;
+    font-size: 10px; font-weight: 600; color: var(--slate); padding: 4px 7px;
+  }
+
+  .alert-wrap {
+    position: absolute; inset: 0;
+    background: rgba(20, 28, 26, .28);
+    display: grid; place-items: center; padding: 36px;
+  }
+  .alert {
+    width: 100%; max-width: 272px;
+    background: rgba(250, 250, 250, .98);
+    border-radius: 16px; overflow: hidden; text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .22);
+  }
+  .alert-title { font-size: 14px; font-weight: 600; padding: 16px 16px 4px; }
+  .alert-body { font-size: 12px; color: var(--slate); line-height: 17px; padding: 0 16px 14px; }
+  .alert-actions { display: flex; border-top: 1px solid rgba(0, 0, 0, .12); }
+  .alert-actions button {
+    flex: 1; background: none; border: 0; padding: 11px;
+    font: inherit; font-size: 13.5px; color: #2a6fd6; cursor: pointer;
+  }
+  .alert-actions button + button { border-left: 1px solid rgba(0, 0, 0, .12); font-weight: 600; }
+
+  /* Detail screen */
+  .back-row { display: flex; justify-content: space-between; margin: 4px 0 14px; }
+  .round {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 16px; color: var(--ink);
+  }
+  .detail-title { font-size: 26px; }
+  .detail-meta { color: var(--slate); font-size: 12px; margin: 4px 0 6px; }
+  .detail-addr { color: var(--slate); font-size: 12px; display: flex; gap: 5px; align-items: center; }
+  .trust {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sage); color: var(--teal);
+    border-radius: 10px; font-size: 11px; font-weight: 600;
+    padding: 7px 9px; margin: 12px 0 10px;
+  }
+  .distance-row {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px;
+    font-size: 12px; margin-bottom: 12px;
+  }
+  .distance-row b { color: var(--teal); }
+  .distance-row span { color: var(--slate); }
+
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    border-radius: 12px; padding: 12px 14px;
+    font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid transparent;
+  }
+  .btn--primary { flex: 1.4; background: var(--teal); color: #fff; }
+  .btn--secondary { flex: 1; background: var(--surface); border-color: var(--line); color: var(--teal); }
+  .btn--full { width: 100%; margin-top: 10px; background: var(--surface); border-color: var(--line); color: var(--teal); }
+  .btn--ghost { background: transparent; border-color: var(--line); color: var(--teal); }
+
+  .hours-card, .condition-card, .setting-card, .saved-card {
     background: var(--surface);
-    border-top: 1px solid var(--line);
-    margin: 0 -20px;
-    padding: 14px 20px 26px;
-    font-size: 10.5px;
-    color: var(--slate);
-    line-height: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
   }
+  .hours-card { padding: 4px 13px; }
+  .hours-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 11.5px; padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hours-row:last-child { border-bottom: 0; }
+  .hours-row span:first-child { color: var(--slate); }
+  .hours-row span:last-child { font-weight: 600; }
 
-  /* Notes panel next to the phone */
+  .condition-card { padding: 12px; }
+  .condition-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .condition-chip {
+    background: var(--sage); color: var(--teal);
+    border-radius: 8px; font-size: 10.5px; font-weight: 600;
+    padding: 5px 8px;
+  }
+  .condition-meta { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--slate); margin-top: 8px; }
+
+  .saved-card { padding: 13px; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .saved-body { flex: 1; min-width: 0; }
+  .saved-name { font-size: 13.5px; font-weight: 600; }
+  .saved-meta { font-size: 10.5px; color: var(--slate); margin-top: 2px; }
+
+  .setting-card { padding: 4px 13px; }
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; font-size: 13px; font-weight: 500;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .setting-row:last-child { border-bottom: 0; }
+  .setting-row .left { display: flex; align-items: center; gap: 9px; }
+  .setting-icon {
+    width: 28px; height: 28px; border-radius: 9px;
+    background: var(--sage); color: var(--teal);
+    display: grid; place-items: center; font-size: 13px;
+  }
+  .setting-row .chev { color: var(--slate); }
+  .appearance { padding: 13px; }
+
   .notes {
-    max-width: 420px;
-    padding-top: 8px;
+    max-width: 1180px; margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px 36px;
   }
-
   .notes h2 {
     font-family: "Space Grotesk", Inter, sans-serif;
-    font-size: 26px;
-    margin: 0 0 6px;
+    font-size: 19px; margin: 0 0 6px;
   }
-
-  .notes h3 {
-    font-size: 14px;
-    margin: 22px 0 6px;
-  }
-
-  .notes p, .notes li {
-    font-size: 13.5px;
-    line-height: 21px;
-    color: var(--slate);
-    margin: 0 0 8px;
-  }
-
-  .notes ul { margin: 0 0 8px; padding-left: 18px; }
-
-  .tag {
-    display: inline-block;
-    background: var(--sage);
-    color: var(--teal);
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 9px;
-    margin-bottom: 12px;
-  }
+  .notes p, .notes li { font-size: 12.5px; line-height: 19px; color: var(--slate); margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 17px; }
+  .notes section { padding: 8px 0; }
 </style>
 </head>
 <body>
-<main class="stage">
-
-  <section class="phone" aria-label="iPhone 12 mockup">
-    <div class="notch"></div>
-    <div class="screen">
-      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
-
-      <h1>Discover</h1>
-      <p class="sub">Find a space that fits what you're doing.</p>
-
-      <div class="search">🔍 &nbsp;Search places, cities, types</div>
-
-      <div class="chips">
-        <span class="chip chip--active">📍 Near me</span>
-        <span class="chip">All</span>
-        <span class="chip">Quiet study</span>
-        <span class="chip">Remote work</span>
-      </div>
-
-      <div class="near-row">
-        <span class="chip chip--active">Sorted by distance</span>
-        <span class="near-note">Closest first</span>
-      </div>
-
-      <div class="map" aria-label="Map with location pins">
-        <div class="road road--h" style="top: 40px;"></div>
-        <div class="road road--h" style="top: 96px;"></div>
-        <div class="road road--v" style="left: 90px;"></div>
-        <div class="road road--v" style="left: 250px;"></div>
-        <div class="road road--diag" style="top: 60px; left: -40px;"></div>
-        <div class="pin" style="top: 28px; left: 120px;"></div>
-        <div class="pin" style="top: 74px; left: 282px;"></div>
-        <div class="pin" style="top: 92px; left: 60px;"></div>
-        <div class="you" style="top: 52px; left: 200px;"></div>
-        <span class="map-label">Pins = saved coordinates · dot = you</span>
-      </div>
-
-      <div class="list">
-        <div class="card">
-          <div class="card-icon">📚</div>
-          <div class="card-body">
-            <div class="card-name">Garland Central Library</div>
-            <div class="card-meta">Library · Open until 8 PM</div>
-          </div>
-          <span class="distance">0.8 mi</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">☕</div>
-          <div class="card-body">
-            <div class="card-name">Rosalind Coffee</div>
-            <div class="card-meta">Coffee Shop · Open until 3 PM</div>
-          </div>
-          <span class="distance">1.2 mi</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">🎓</div>
-          <div class="card-body">
-            <div class="card-name">Dallas College Richland Library</div>
-            <div class="card-meta">Academic Library · Open until 8 PM</div>
-          </div>
-          <span class="distance">3.4 mi</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">☕</div>
-          <div class="card-body">
-            <div class="card-name">White Rock Coffee - Lakewood</div>
-            <div class="card-meta">Coffee Shop · Open until 7 PM</div>
-          </div>
-          <span class="distance">5.1 mi</span>
-        </div>
-      </div>
-
-      <div class="empty-space"></div>
-
-      <div class="sheet-hint">
-        Distances are sample values. They come from each location's
-        coordinates compared with your device location.
-      </div>
-    </div>
-  </section>
-
-  <aside class="notes">
+<main>
+  <header class="page-head">
     <span class="tag">DESIGN PROPOSAL</span>
-    <h2>Near me</h2>
-    <p>
-      A &quot;Near me&quot; filter sorts Discover by how far each place is from
-      you, closest first, and shows the distance on every card. It only works
-      if we know two points: where you are (the phone provides it) and where
-      each place is.
-    </p>
+    <h1>Near me across the whole app</h1>
+    <p>The full flow at iPhone 12 size: Discover → permission → sorted results → a place → Saved → Settings. Near me is a sort, not a new tab, so every screen keeps its normal job and distances appear where they help.</p>
+  </header>
 
-    <h3>Why coordinates matter here</h3>
-    <p>
-      Right now every location has an address but no latitude/longitude.
-      The Directions button can get away with an address, but distance
-      math needs actual numbers - an address is text, not a point on a map.
-    </p>
-    <ul>
-      <li>Each location gets <code>latitude</code> and <code>longitude</code> once, checked against the address.</li>
-      <li>Your phone gives your position when you allow it.</li>
-      <li>The app computes the straight-line distance and sorts the list.</li>
-    </ul>
-    <p>
-      No permission, no coordinates, or an unknown place? The filter falls
-      back to the normal list - nothing breaks.
-    </p>
+  <div class="flow">
 
-    <h3>What it unlocks later</h3>
-    <ul>
-      <li>Real map pins instead of a list only.</li>
-      <li>&quot;Closest library with parking&quot; style filters.</li>
-      <li>Showing which branch of a college is nearest inside its card.</li>
-    </ul>
-  </aside>
+    <!-- 1 · Discover -->
+    <div class="frame">
+      <div class="caption"><b>1</b> Discover · default</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <h1>Discover</h1>
+          <p class="sub">Find a space that fits what you're doing.</p>
+          <div class="search">🔍 &nbsp;Search places, cities, types</div>
+          <div class="chips">
+            <span class="chip">📍 Near me</span>
+            <span class="chip chip--active">All</span>
+            <span class="chip">Quiet study</span>
+            <span class="chip">Remote work</span>
+          </div>
+          <p class="micro">Activity filters use reported amenities and may be incomplete.</p>
+          <div class="list-head"><span>Places in DFW</span><span>34 places</span></div>
+          <div class="list">
+            <div class="card">
+              <div class="card-icon">📚</div>
+              <div class="card-body"><div class="card-name">Haggard Library</div><div class="card-meta">Library · Plano, TX</div></div>
+            </div>
+            <div class="card">
+              <div class="card-icon">📚</div>
+              <div class="card-body"><div class="card-name">J. Erik Jonsson Central Library</div><div class="card-meta">Library · Dallas, TX</div></div>
+            </div>
+            <div class="card">
+              <div class="card-icon">☕</div>
+              <div class="card-body"><div class="card-name">La La Land Kind Cafe - Richardson</div><div class="card-meta">Coffee Shop · Richardson, TX</div></div>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎓</div>
+              <div class="card-body"><div class="card-name">Dallas College Richland Library</div><div class="card-meta">Academic Library · Dallas, TX</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
+    <!-- 2 · Permission -->
+    <div class="frame">
+      <div class="caption"><b>2</b> Tap Near me · permission</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <h1>Discover</h1>
+          <p class="sub">Find a space that fits what you're doing.</p>
+          <div class="search">🔍 &nbsp;Search places, cities, types</div>
+          <div class="chips">
+            <span class="chip chip--pressed">📍 Near me</span>
+            <span class="chip chip--active">All</span>
+            <span class="chip">Quiet study</span>
+            <span class="chip">Remote work</span>
+          </div>
+          <p class="micro">Activity filters use reported amenities and may be incomplete.</p>
+          <div class="list-head"><span>Places in DFW</span><span>34 places</span></div>
+          <div class="list">
+            <div class="card">
+              <div class="card-icon">📚</div>
+              <div class="card-body"><div class="card-name">Haggard Library</div><div class="card-meta">Library · Plano, TX</div></div>
+            </div>
+            <div class="card">
+              <div class="card-icon">☕</div>
+              <div class="card-body"><div class="card-name">White Rock Coffee - Lakewood</div><div class="card-meta">Coffee Shop · Dallas, TX</div></div>
+            </div>
+          </div>
+          <div class="alert-wrap">
+            <div class="alert" role="alertdialog" aria-label="Location permission">
+              <div class="alert-title">Allow “QuietHaven” to use your location?</div>
+              <div class="alert-body">QuietHaven uses your location to sort study spaces by distance.</div>
+              <div class="alert-actions">
+                <button type="button">Don’t Allow</button>
+                <button type="button">Allow</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3 · Sorted -->
+    <div class="frame">
+      <div class="caption"><b>3</b> Allowed · sorted by distance</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <h1>Discover</h1>
+          <p class="sub">Find a space that fits what you're doing.</p>
+          <div class="search">🔍 &nbsp;Search places, cities, types</div>
+          <div class="chips">
+            <span class="chip chip--active">📍 Near me</span>
+            <span class="chip">All</span>
+            <span class="chip">Quiet study</span>
+          </div>
+          <div class="near-row">
+            <span class="chip chip--active">Sorted by distance</span>
+            <span class="near-note">Closest first</span>
+          </div>
+          <div class="map" aria-label="Map with location pins">
+            <div class="road road--h" style="top: 38px;"></div>
+            <div class="road road--h" style="top: 92px;"></div>
+            <div class="road road--v" style="left: 86px;"></div>
+            <div class="road road--v" style="left: 244px;"></div>
+            <div class="road road--diag" style="top: 56px; left: -40px;"></div>
+            <div class="pin" style="top: 26px; left: 118px;"></div>
+            <div class="pin" style="top: 70px; left: 276px;"></div>
+            <div class="pin" style="top: 88px; left: 58px;"></div>
+            <div class="you" style="top: 48px; left: 196px;"></div>
+            <span class="map-label">Pins = coordinates · dot = you</span>
+          </div>
+          <div class="list">
+            <div class="card">
+              <div class="card-icon">📚</div>
+              <div class="card-body"><div class="card-name">Garland Central Library</div><div class="card-meta">Library · Open until 8 PM</div></div>
+              <span class="distance">0.8 mi</span>
+            </div>
+            <div class="card">
+              <div class="card-icon">☕</div>
+              <div class="card-body"><div class="card-name">Rosalind Coffee</div><div class="card-meta">Coffee Shop · Open until 3 PM</div></div>
+              <span class="distance">1.2 mi</span>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎓</div>
+              <div class="card-body"><div class="card-name">Dallas College Richland Library</div><div class="card-meta">Academic Library · Open until 8 PM</div></div>
+              <span class="distance">3.4 mi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4 · Detail -->
+    <div class="frame">
+      <div class="caption"><b>4</b> Open a place · distance</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <div class="back-row"><span class="round">‹</span><span class="round">⤴</span></div>
+          <h1 class="detail-title">Garland Central Library</h1>
+          <div class="detail-meta">Library · Garland, TX</div>
+          <div class="detail-addr">📍 &nbsp;625 Austin St, Garland, TX 75040</div>
+          <div class="trust">🛡 Hours checked Dec 14, 2026</div>
+          <div class="distance-row">
+            📍 <b>0.8 mi away</b> <span>· about 16 min by car · only with Near me on</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn--primary">📍 Directions</button>
+            <button class="btn btn--secondary">🔖 Save</button>
+          </div>
+          <div class="section-title">Hours</div>
+          <div class="hours-card">
+            <div class="hours-row"><span>Monday–Thursday</span><span>9:00 AM–8:00 PM</span></div>
+            <div class="hours-row"><span>Friday–Saturday</span><span>10:00 AM–6:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>2:00 PM–6:00 PM</span></div>
+          </div>
+          <div class="section-title">Right now <span class="count">Community reports</span></div>
+          <div class="condition-card">
+            <div class="condition-chips">
+              <span class="condition-chip">🔊 Noise: Quiet</span>
+              <span class="condition-chip">👥 Crowd: Low</span>
+              <span class="condition-chip">🪑 Seating: Plenty</span>
+            </div>
+            <div class="condition-meta">🕒 3 reports · last 12 min ago</div>
+            <button class="btn btn--full">＋ Update report</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5 · Saved -->
+    <div class="frame">
+      <div class="caption"><b>5</b> Saved · keeps the distance</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <h1>Saved</h1>
+          <p class="sub">Places you bookmarked.</p>
+          <div class="saved-card">
+            <div class="card-icon">📚</div>
+            <div class="saved-body"><div class="saved-name">Garland Central Library</div><div class="saved-meta">Library · Garland, TX</div></div>
+            <span class="distance">0.8 mi</span>
+          </div>
+          <div class="saved-card">
+            <div class="card-icon">📚</div>
+            <div class="saved-body"><div class="saved-name">Haggard Library</div><div class="saved-meta">Library · Plano, TX</div></div>
+            <span class="distance">14.2 mi</span>
+          </div>
+          <div class="saved-card">
+            <div class="card-icon">☕</div>
+            <div class="saved-body"><div class="saved-name">Mudleaf Coffee</div><div class="saved-meta">Coffee Shop · Plano, TX</div></div>
+            <span class="distance">11.7 mi</span>
+          </div>
+          <p class="micro" style="margin-top:12px">Distances show only while Near me is on. Saved places stay saved either way.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6 · Settings -->
+    <div class="frame">
+      <div class="caption"><b>6</b> Settings · unchanged</div>
+      <section class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <h1>Settings</h1>
+          <p class="sub">Manage QuietHaven and help us keep it accurate.</p>
+          <div class="section-title">Appearance</div>
+          <div class="setting-card appearance">
+            <div class="chips" style="margin:0">
+              <span class="chip chip--active">System</span>
+              <span class="chip">Light</span>
+              <span class="chip">Dark</span>
+            </div>
+            <p class="micro" style="margin:10px 0 0">System follows your device's dark mode setting.</p>
+          </div>
+          <div class="section-title">Trust &amp; data</div>
+          <div class="setting-card">
+            <div class="setting-row"><span class="left"><span class="setting-icon">🛡</span>How we verify</span><span class="chev">›</span></div>
+            <div class="setting-row"><span class="left"><span class="setting-icon">🚩</span>Report a wrong listing</span><span class="chev">›</span></div>
+            <div class="setting-row"><span class="left"><span class="setting-icon">＋</span>Suggest a place</span><span class="chev">›</span></div>
+          </div>
+          <div class="section-title">QuietHaven</div>
+          <div class="setting-card">
+            <div class="setting-row"><span class="left"><span class="setting-icon">↗</span>Share QuietHaven</span><span class="chev">›</span></div>
+            <div class="setting-row"><span class="left"><span class="setting-icon">✉</span>Send feedback</span><span class="chev">›</span></div>
+            <div class="setting-row"><span class="left"><span class="setting-icon">ⓘ</span>About QuietHaven</span><span class="chev">›</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="notes">
+    <section>
+      <h2>What Near me changes</h2>
+      <ul>
+        <li><b>Discover:</b> a Near me chip joins the activity filters. It sorts closest-first and puts a distance on each card.</li>
+        <li><b>Permission:</b> asked once, only when the chip is tapped. Denied or unavailable? The list stays as it was.</li>
+        <li><b>Detail:</b> the distance appears above Directions, so you can decide before opening maps.</li>
+        <li><b>Saved:</b> saved cards show distance too while Near me is on - useful when picking between bookmarks.</li>
+        <li><b>Settings:</b> nothing new. No extra toggle, no extra permission screen.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Why coordinates</h2>
+      <p>Distance needs two points, not two addresses. Every location now has a latitude/longitude generated from its address (US Census geocoder, OpenStreetMap for the stragglers), and the phone supplies yours.</p>
+      <p>The math is the haversine formula in <code>lib/format.ts</code> - a handful of lines, no map library or API key.</p>
+    </section>
+    <section>
+      <h2>Limits</h2>
+      <p>Distances here are sample values. Real ones are straight-line miles, not driving distance - good for "what's close", not for navigation. Directions still opens Google Maps with the address.</p>
+      <p>Locations without coordinates simply sort last instead of disappearing.</p>
+    </section>
+  </section>
 </main>
 </body>
 </html>

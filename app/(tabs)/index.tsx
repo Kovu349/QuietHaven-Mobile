@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import * as ExpoLocation from 'expo-location';
 import React, { useState } from 'react';
 import {
   ScrollView,
@@ -17,6 +18,7 @@ import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
+import { distanceInMiles, formatDistance } from '../../lib/format';
 
 type Activity = {
   key: string;
@@ -75,6 +77,39 @@ export default function DiscoverScreen() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
   const [activeActivity, setActiveActivity] = useState('all');
+  const [nearMe, setNearMe] = useState(false);
+  const [userPosition, setUserPosition] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
+  const [nearMeError, setNearMeError] = useState<string | null>(null);
+
+  const toggleNearMe = async () => {
+    if (nearMe) {
+      setNearMe(false);
+      return;
+    }
+
+    setNearMeError(null);
+
+    try {
+      const { status } =
+        await ExpoLocation.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        setNearMeError('Turn on location access to sort by distance.');
+        return;
+      }
+
+      const position = await ExpoLocation.getCurrentPositionAsync({});
+      setUserPosition({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+      setNearMe(true);
+    } catch {
+      setNearMeError('Could not get your location. Try again.');
+    }
+  };
 
   const activity =
     activities.find((item) => item.key === activeActivity) ??
@@ -96,6 +131,26 @@ export default function DiscoverScreen() {
       location.address.toLowerCase().includes(searchText)
     );
   });
+
+  // Distance is only known for locations with coordinates; unknown ones
+  // sort last instead of disappearing.
+  const listedLocations = filteredLocations
+    .map((location) => ({
+      location,
+      distance:
+        nearMe &&
+        userPosition &&
+        location.latitude != null &&
+        location.longitude != null
+          ? distanceInMiles(userPosition, {
+              latitude: location.latitude,
+              longitude: location.longitude,
+            })
+          : null,
+    }))
+    .sort((a, b) =>
+      nearMe ? (a.distance ?? Infinity) - (b.distance ?? Infinity) : 0
+    );
 
   return (
     <ScrollView
@@ -157,6 +212,12 @@ export default function DiscoverScreen() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.filters}
       >
+        <FilterChip
+          label="Near me"
+          icon="pin"
+          active={nearMe}
+          onPress={toggleNearMe}
+        />
         {activities.map((item) => (
           <FilterChip
             key={item.key}
@@ -175,6 +236,12 @@ export default function DiscoverScreen() {
         </Text>
       </View>
 
+      {nearMeError && (
+        <Text style={[styles.nearMeError, { color: theme.amber }]}>
+          {nearMeError}
+        </Text>
+      )}
+
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
           Places in DFW
@@ -185,11 +252,14 @@ export default function DiscoverScreen() {
         </Text>
       </View>
 
-      {filteredLocations.length > 0 ? (
-        filteredLocations.map((location) => (
+      {listedLocations.length > 0 ? (
+        listedLocations.map(({ location, distance }) => (
           <LocationCard
             key={location.id}
             location={location}
+            distance={
+              distance != null ? formatDistance(distance) : undefined
+            }
             onPress={() => router.push(`/location/${location.id}`)}
           />
         ))
@@ -309,6 +379,12 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.body,
     fontSize: 11.6,
     lineHeight: 16.5,
+  },
+  nearMeError: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16.5,
+    marginTop: 2,
   },
   sectionHeader: {
     flexDirection: 'row',

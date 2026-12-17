@@ -29,6 +29,12 @@
     "plugins": [
       "expo-router",
       [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "QuietHaven uses your location to sort study spaces by distance."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/images/leaf.png",

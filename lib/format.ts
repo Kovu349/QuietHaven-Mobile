@@ -39,3 +39,25 @@ export function cityFromAddress(address: string) {
 
   return parts[parts.length - 2].replace(/\s+TX$/, '');
 }
+
+/** Great-circle distance between two points, in miles. */
+export function distanceInMiles(
+  from: { latitude: number; longitude: number },
+  to: { latitude: number; longitude: number }
+) {
+  const toRadians = (value: number) => (value * Math.PI) / 180;
+  const dLat = toRadians(to.latitude - from.latitude);
+  const dLon = toRadians(to.longitude - from.longitude);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRadians(from.latitude)) *
+      Math.cos(toRadians(to.latitude)) *
+      Math.sin(dLon / 2) ** 2;
+
+  return 2 * 3958.8 * Math.asin(Math.sqrt(a));
+}
+
+/** 1.234 -> "1.2 mi", with a floor for very close places. */
+export function formatDistance(miles: number) {
+  return miles < 0.1 ? '< 0.1 mi' : `${miles.toFixed(1)} mi`;
+}
