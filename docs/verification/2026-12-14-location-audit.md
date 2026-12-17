@@ -186,6 +186,13 @@ location and the weekday-only Preston Center shop were left out on purpose.
   Sun 1–5, from the city page, which also documents free Wi-Fi and public PCs.
   It closes Jan 6 to mid-February 2027 for building work.
 
+### Dallas Public Library branches
+
+Three branches added from their official pages (address and weekly hours):
+Audelia Road (10045 Audelia Rd), Lakewood (6121 Worth St) and Preston Royal
+(5626 Royal Ln). All three: Mon–Tue 9–5, Wed–Thu 9–8, Fri 9–5, Sat 9–4,
+Sun closed. Preston Royal also lists a study room.
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
