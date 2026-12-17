@@ -667,6 +667,40 @@ export const locations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://mudleafcoffee.com/',
   },
+  {
+    id: '30',
+    slug: 'white-rock-coffee-lakewood',
+    name: 'White Rock Coffee - Lakewood',
+    category: 'Coffee Shop',
+    address: '6312 La Vista Dr, Dallas, TX 75214',
+    latitude: null,
+    longitude: null,
+    website: 'https://whiterockcoffee.com/',
+    hours: {
+      monday: '6:00 AM–7:00 PM',
+      tuesday: '6:00 AM–7:00 PM',
+      wednesday: '6:00 AM–7:00 PM',
+      thursday: '6:00 AM–7:00 PM',
+      friday: '6:00 AM–7:00 PM',
+      saturday: '6:00 AM–7:00 PM',
+      sunday: '6:00 AM–7:00 PM',
+    },
+    amenities: {
+      wifi: null,
+      outlets: null,
+      restrooms: null,
+      seating: null,
+      studyRooms: null,
+      parking: null,
+      computers: null,
+    },
+    noiseLevel: null,
+    lastVerified: '2026-12-16',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl:
+      'https://whiterockcoffee.com/pages/wrc-coffee-shop-locations-2',
+  },
 
   // Academic Libraries
   {
@@ -954,6 +988,45 @@ export const locations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
       'https://library.utdallas.edu/about-the-library/contacts-hours-location/visitor-information',
+  },
+  {
+    id: '31',
+    slug: 'ut-dallas-callier-library',
+    name: 'Callier Library',
+    category: 'Academic Library',
+    address: '1966 Inwood Rd, Dallas, TX 75235',
+    latitude: null,
+    longitude: null,
+    website: 'https://library.utdallas.edu/about-the-library/callier-library/',
+    hours: {
+      monday: '7:30 AM–4:00 PM',
+      tuesday: '7:30 AM–4:00 PM',
+      wednesday: '7:30 AM–4:00 PM',
+      thursday: '7:30 AM–4:00 PM',
+      friday: '7:30 AM–4:00 PM',
+      saturday: 'Closed',
+      sunday: 'Closed',
+    },
+    amenities: {
+      wifi: null,
+      outlets: null,
+      restrooms: null,
+      seating: null,
+      studyRooms: null,
+      parking: null,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'Specialized library at the Callier Center for Communication Disorders, near downtown Dallas.',
+    hoursNote:
+      'Closed 1:30–2:00 PM daily. Winter break: closed Dec 21–Jan 3.',
+    lastVerified: '2026-12-16',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl:
+      'https://library.utdallas.edu/about-the-library/callier-library/',
+    parentSlug: 'ut-dallas-library',
   },
   {
     id: '14',

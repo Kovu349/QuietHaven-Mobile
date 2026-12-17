@@ -143,6 +143,19 @@ Tue 9–5, Wed 9–8, Thu 9–5, Fri 9–4, Sat 9–4, Sun closed, from the
 - **Fort Worth Central Library was checked and skipped**: the 500 W 3rd St
   building closed permanently in 2023.
 
+### Coffee shops and college libraries
+
+- **White Rock Coffee - Lakewood**, 6312 La Vista Dr, Dallas: daily 6–7
+  ([official locations page](https://whiterockcoffee.com/pages/wrc-coffee-shop-locations-2)).
+- **Callier Library** (UT Dallas), 1966 Inwood Rd, Dallas: Mon–Fri
+  7:30–1:30 and 2–4, weekends closed; winter break Dec 21–Jan 3
+  ([Callier page](https://library.utdallas.edu/about-the-library/callier-library/)).
+  It is listed inside the UT Dallas card as a branch.
+- **Houndstooth, Merit, Davis Street Espresso**: their official pages don't
+  publish hours in readable text, so they are not added yet.
+- **SMU Hamon and Underwood**: hours change weekly on LibCal and the public
+  hours row is ambiguous, so they are deferred until a stable source is picked.
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
