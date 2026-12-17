@@ -1,0 +1,48 @@
+// Simple data checks for the location list.
+// Run with: node scripts/check-locations.mjs
+// Node can import the TypeScript file directly because it only strips types.
+
+import { locations } from '../data/locations.ts';
+
+const problems = [];
+const ids = new Set();
+const slugs = new Set();
+
+for (const location of locations) {
+  if (ids.has(location.id)) problems.push(`duplicate id: ${location.id}`);
+  if (slugs.has(location.slug)) {
+    problems.push(`duplicate slug: ${location.slug}`);
+  }
+  ids.add(location.id);
+  slugs.add(location.slug);
+}
+
+const hoursPattern = /^(Closed|\d{1,2}:\d{2} [AP]M–\d{1,2}:\d{2} [AP]M)$/;
+
+for (const location of locations) {
+  if (location.parentSlug && !slugs.has(location.parentSlug)) {
+    problems.push(
+      `${location.slug}: parentSlug "${location.parentSlug}" does not exist`
+    );
+  }
+  if (location.parentSlug === location.slug) {
+    problems.push(`${location.slug}: is its own parent`);
+  }
+
+  if (location.hours) {
+    for (const [day, value] of Object.entries(location.hours)) {
+      if (value !== null && !hoursPattern.test(value)) {
+        problems.push(
+          `${location.slug}: ${day} has an unexpected hours value "${value}"`
+        );
+      }
+    }
+  }
+}
+
+if (problems.length > 0) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}
+
+console.log(`Checked ${locations.length} locations - all good.`);

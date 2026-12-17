@@ -1,0 +1,35 @@
+# Runs the same checks on every push and pull request.
+# If one fails, GitHub marks the commit with a red X.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Location data
+        run: node --no-warnings scripts/check-locations.mjs
+
+      # Catches errors that only appear when the app is built for the web,
+      # like code that touches window during server rendering.
+      - name: Web build
+        run: npx expo export -p web
