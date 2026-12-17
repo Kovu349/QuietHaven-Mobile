@@ -129,6 +129,20 @@ Also added the J. Erik Jonsson Central Library (1515 Young St): Mon 9–8,
 Tue 9–5, Wed 9–8, Thu 9–5, Fri 9–4, Sat 9–4, Sun closed, from the
 [Dallas Public Library hours table](https://www.dallaslibrary.org/about/hours).
 
+### More DFW libraries
+
+- **George W. Hawkes Downtown Library** (Arlington), 100 S. Center St:
+  Mon–Thu 9–9, Fri–Sat 9–6, Sun 2–6
+  ([Arlington locations](https://arlingtonlibrary.org/locations)).
+- **Roy & Helen Hall Memorial Library** (McKinney), 101 E. Hunt St:
+  Mon–Thu 8–7, Fri–Sun 10–6. Reopened Dec 5, 2026 after renovation; city pages
+  have disagreed on its hours, so the record says to call first.
+- **John & Judy Gay Library** (McKinney), 6861 W. Eldorado Pkwy:
+  Mon–Thu 10–9, Fri–Sun 10–6. The city's computer-services page documents its
+  Wi-Fi and public computers.
+- **Fort Worth Central Library was checked and skipped**: the 500 W 3rd St
+  building closed permanently in 2023.
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
