@@ -51,7 +51,9 @@ never be presented as verified facts. All 15 records keep
   address. The library reopened at `421 W. Arapaho Rd` on 2026-11-21. The city's
   hours page still shows the temporary `2360 Campbell Creek Blvd` location in
   places, so the official pages currently disagree with each other. Confirm by
-  phone (972-744-4350) before publishing the address as final.
+  phone (972-744-4350) before publishing the address as final. A local
+  confirmed on r/dfw in Dec 2026 that Arapaho is the permanent address; that is
+  community evidence, not an official source.
 - **Plano was not a real branch.** `1515 H Ave` does not match any of Plano's
   five libraries. The system is headquartered with Haggard at `2501 Coit Rd`.
   This should eventually be split into five branch records, and Haggard is
