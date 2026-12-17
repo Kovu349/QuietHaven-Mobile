@@ -193,6 +193,12 @@ Audelia Road (10045 Audelia Rd), Lakewood (6121 Worth St) and Preston Royal
 (5626 Royal Ln). All three: Mon–Tue 9–5, Wed–Thu 9–8, Fri 9–5, Sat 9–4,
 Sun closed. Preston Royal also lists a study room.
 
+Three more followed: Renner Frankford (6400 Frankford Rd; closed Mondays),
+Timberglen (18505 Midway Rd) and Vickery Park (8333 Park Ln), each with the
+hours listed on its own branch page. Collin College's other campuses were
+checked but not added: its LibCal shows only the holiday-closure week right
+now, so regular hours could not be verified.
+
 ## 2026-12-16: Plano split into its five branches
 
 The single "Plano Public Library" record (Haggard) became five branch records,
