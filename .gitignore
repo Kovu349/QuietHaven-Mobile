@@ -48,3 +48,6 @@ app-example
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# exported marketing images (regenerate from marketing/screenshots/index.html)
+marketing/screenshots/export/

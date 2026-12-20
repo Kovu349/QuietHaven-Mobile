@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · marketing screenshots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Each .shot is one marketing image at App Store size (1290 x 2796).
+   * To export: screenshot each .shot element with a browser
+   * (Playwright: page.locator('.shot').nth(i).screenshot()).
+   * For a different size, change width/height on .shot.
+   */
+  :root {
+    --teal: #2F6F5E;
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --mist: #EFEFEC;
+    --surface: #FFFFFF;
+    --sage: #DCE8E2;
+    --line: #E3E4DF;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 60px;
+    background: #DADAD4;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    align-items: center;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+
+  /*
+   * Export mode: opening index.html#shot-2 shows only that shot, flush at
+   * 0,0, so a headless browser at 1290x2796 saves it as an exact PNG.
+   */
+  body:has(.shot:target) {
+    padding: 0;
+    gap: 0;
+    background: #fff;
+  }
+
+  body:has(.shot:target) .shot:not(:target) { display: none; }
+
+  .shot {
+    width: 1290px;
+    height: 2796px;
+    padding: 150px 100px 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #D7E6DE 0%, #F4F4F0 60%);
+  }
+
+  .shot--warm { background: linear-gradient(180deg, #F3E9D8 0%, #F6F5F1 60%); }
+  .shot--plain { background: linear-gradient(180deg, #E6E9E6 0%, #F4F4F0 60%); }
+
+  .copy { text-align: center; }
+
+  .copy h2 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 122px;
+    line-height: .94;
+    letter-spacing: -5px;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .copy p {
+    font-size: 40px;
+    line-height: 1.35;
+    color: var(--slate);
+    margin: 38px auto 0;
+    max-width: 900px;
+  }
+
+  /* The phone is exactly 2x the app's 390 x 844 screen. */
+  .device {
+    position: relative;
+    width: 780px;
+    height: 1688px;
+    margin-top: 96px;
+    border-radius: 96px;
+    background: var(--surface);
+    box-shadow: 0 0 0 20px #101614, 0 70px 130px rgba(20, 28, 26, .28);
+    overflow: hidden;
+    flex: none;
+  }
+
+  .island {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 54px;
+    border-radius: 30px;
+    background: #101614;
+    z-index: 3;
+  }
+
+  .screen {
+    width: 390px;
+    height: 844px;
+    transform: scale(2);
+    transform-origin: top left;
+    background: #F7F6F2;
+    padding: 14px 20px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .brand {
+    margin-top: auto;
+    padding-top: 90px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--teal);
+    letter-spacing: -.5px;
+  }
+
+  .brand small {
+    font-family: Inter, sans-serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--slate);
+    letter-spacing: 0;
+  }
+
+  /* ---------- app UI, drawn at 390 width ---------- */
+  .statusbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 6px 10px;
+  }
+
+  h1 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 29px;
+    letter-spacing: -.6px;
+    margin: 0;
+  }
+
+  .sub { color: var(--slate); font-size: 12.5px; margin: 4px 0 14px; }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: var(--slate);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .chips { display: flex; gap: 7px; overflow: hidden; margin-bottom: 10px; }
+
+  .chip {
+    white-space: nowrap;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 11px;
+  }
+
+  .chip--active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .micro { font-size: 10.5px; color: var(--slate); margin: 0 0 10px; line-height: 15px; }
+
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 2px 0 10px;
+  }
+
+  .list-head span:last-child { color: var(--slate); font-size: 11px; font-weight: 500; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--sage); color: var(--teal);
+    display: grid; place-items: center; font-size: 15px; flex: none;
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+  .card-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { font-size: 10.5px; color: var(--slate); margin-top: 2px; }
+
+  .distance {
+    background: var(--sage); color: var(--teal);
+    border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    padding: 4px 8px; white-space: nowrap;
+  }
+
+  .near-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .near-note { font-size: 11px; color: var(--slate); }
+
+  .map {
+    position: relative;
+    height: 126px;
+    border-radius: 16px;
+    background: #E7EDE6;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+  }
+
+  .road { position: absolute; background: #fff; opacity: .9; }
+  .road--h { left: -10%; right: -10%; height: 9px; }
+  .road--v { top: -10%; bottom: -10%; width: 9px; }
+  .road--diag { width: 150%; height: 6px; transform: rotate(-24deg); }
+
+  .pin {
+    position: absolute; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--teal); border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  }
+
+  .you {
+    position: absolute; width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(47, 111, 94, .16); border: 1px solid rgba(47, 111, 94, .35);
+    display: grid; place-items: center;
+  }
+
+  .you::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); border: 2px solid #fff; }
+
+  /* detail screen */
+  .back-row { display: flex; justify-content: space-between; margin: 4px 0 14px; }
+  .round { width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font-size: 16px; }
+  .detail-title { font-size: 26px; }
+  .detail-meta { color: var(--slate); font-size: 12px; margin: 4px 0 6px; }
+  .detail-addr { color: var(--slate); font-size: 12px; }
+  .trust { display: inline-flex; align-items: center; gap: 6px; background: var(--sage); color: var(--teal); border-radius: 10px; font-size: 11px; font-weight: 600; padding: 7px 9px; margin: 12px 0 10px; }
+  .actions { display: flex; gap: 8px; }
+  .btn { border-radius: 12px; padding: 12px 14px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; }
+  .btn--primary { flex: 1.4; background: var(--teal); color: #fff; }
+  .btn--secondary { flex: 1; background: var(--surface); border-color: var(--line); color: var(--teal); }
+  .btn--full { width: 100%; margin-top: 10px; background: var(--surface); border-color: var(--line); color: var(--teal); }
+  .section-title { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 14.5px; margin: 16px 0 9px; }
+  .section-title .count { font-size: 10.5px; color: var(--slate); font-weight: 500; }
+  .hours-card, .condition-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .hours-card { padding: 4px 13px; }
+  .hours-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .hours-row:last-child { border-bottom: 0; }
+  .hours-row span:first-child { color: var(--slate); }
+  .hours-row span:last-child { font-weight: 600; }
+  .condition-card { padding: 12px; }
+  .condition-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .condition-chip { background: var(--sage); color: var(--teal); border-radius: 8px; font-size: 10.5px; font-weight: 600; padding: 5px 8px; }
+  .condition-meta { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--slate); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Discover -->
+<section class="shot" id="shot-1">
+  <div class="copy">
+    <h2>Find your<br>quiet.</h2>
+    <p>50 study spots across DFW - libraries, coffee shops and campuses.</p>
+  </div>
+  <div class="device">
+    <div class="island"></div>
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+      <h1>Discover</h1>
+      <p class="sub">Find a space that fits what you're doing.</p>
+      <div class="search">🔍 &nbsp;Search places, cities, types</div>
+      <div class="chips">
+        <span class="chip">📍 Near me</span>
+        <span class="chip chip--active">All</span>
+        <span class="chip">Quiet study</span>
+      </div>
+      <p class="micro">Activity filters use reported amenities and may be incomplete.</p>
+      <div class="list-head"><span>Places in DFW</span><span>50 places</span></div>
+      <div class="list">
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <div class="card-body"><div class="card-name">Haggard Library</div><div class="card-meta">Library · Plano, TX</div></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <div class="card-body"><div class="card-name">J. Erik Jonsson Central Library</div><div class="card-meta">Library · Dallas, TX</div></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <div class="card-body"><div class="card-name">La La Land Kind Cafe - Richardson</div><div class="card-meta">Coffee Shop · Richardson, TX</div></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div class="card-body"><div class="card-name">Dallas College Richland Library</div><div class="card-meta">Academic Library · Dallas, TX</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brand">QuietHaven <small>quiethaven.pages.dev</small></div>
+</section>
+
+<!-- 2 · Near me -->
+<section class="shot shot--warm" id="shot-2">
+  <div class="copy">
+    <h2>Near you,<br>sorted.</h2>
+    <p>Turn on Near me and the closest study spots come first.</p>
+  </div>
+  <div class="device">
+    <div class="island"></div>
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+      <h1>Discover</h1>
+      <p class="sub">Find a space that fits what you're doing.</p>
+      <div class="search">🔍 &nbsp;Search places, cities, types</div>
+      <div class="chips">
+        <span class="chip chip--active">📍 Near me</span>
+        <span class="chip">All</span>
+        <span class="chip">Quiet study</span>
+      </div>
+      <div class="near-row">
+        <span class="chip chip--active">Sorted by distance</span>
+        <span class="near-note">Closest first</span>
+      </div>
+      <div class="map">
+        <div class="road road--h" style="top: 38px;"></div>
+        <div class="road road--h" style="top: 92px;"></div>
+        <div class="road road--v" style="left: 86px;"></div>
+        <div class="road road--v" style="left: 244px;"></div>
+        <div class="road road--diag" style="top: 56px; left: -40px;"></div>
+        <div class="pin" style="top: 26px; left: 118px;"></div>
+        <div class="pin" style="top: 70px; left: 276px;"></div>
+        <div class="pin" style="top: 88px; left: 58px;"></div>
+        <div class="you" style="top: 48px; left: 196px;"></div>
+      </div>
+      <div class="list">
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <div class="card-body"><div class="card-name">Garland Central Library</div><div class="card-meta">Library · Open until 8 PM</div></div>
+          <span class="distance">0.8 mi</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <div class="card-body"><div class="card-name">Rosalind Coffee</div><div class="card-meta">Coffee Shop · Open until 3 PM</div></div>
+          <span class="distance">1.2 mi</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div class="card-body"><div class="card-name">Dallas College Richland Library</div><div class="card-meta">Academic Library · Open until 8 PM</div></div>
+          <span class="distance">3.4 mi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brand">QuietHaven <small>quiethaven.pages.dev</small></div>
+</section>
+
+<!-- 3 · Verified hours -->
+<section class="shot shot--plain" id="shot-3">
+  <div class="copy">
+    <h2>Real hours,<br>checked.</h2>
+    <p>Every schedule checked against an official source - and marked when it isn't.</p>
+  </div>
+  <div class="device">
+    <div class="island"></div>
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+      <div class="back-row"><span class="round">‹</span><span class="round">⤴</span></div>
+      <h1 class="detail-title">Garland Central Library</h1>
+      <div class="detail-meta">Library · Garland, TX</div>
+      <div class="detail-addr">📍 &nbsp;625 Austin St, Garland, TX 75040</div>
+      <div class="trust">🛡 Hours checked Dec 14, 2026</div>
+      <div class="actions">
+        <button class="btn btn--primary">📍 Directions</button>
+        <button class="btn btn--secondary">🔖 Save</button>
+      </div>
+      <div class="section-title">Hours</div>
+      <div class="hours-card">
+        <div class="hours-row"><span>Monday–Thursday</span><span>9:00 AM–8:00 PM</span></div>
+        <div class="hours-row"><span>Friday–Saturday</span><span>10:00 AM–6:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>2:00 PM–6:00 PM</span></div>
+      </div>
+      <div class="section-title">Right now <span class="count">Community reports</span></div>
+      <div class="condition-card">
+        <div class="condition-chips">
+          <span class="condition-chip">🔊 Noise: Quiet</span>
+          <span class="condition-chip">👥 Crowd: Low</span>
+          <span class="condition-chip">🪑 Seating: Plenty</span>
+          <span class="condition-chip">🚗 Parking: Available</span>
+        </div>
+        <div class="condition-meta">🕒 3 reports · last 12 min ago</div>
+        <button class="btn btn--full">＋ Update report</button>
+      </div>
+    </div>
+  </div>
+  <div class="brand">QuietHaven <small>quiethaven.pages.dev</small></div>
+</section>
+
+</body>
+</html>
