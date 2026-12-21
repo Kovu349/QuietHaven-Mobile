@@ -1111,43 +1111,6 @@ const baseLocations: Location[] = [
     sourceUrl: 'https://www.rosalindcoffeetx.com/pages/contact',
   },
   {
-    id: '9',
-    slug: 'black-rock-coffee-bar',
-    name: 'Black Rock Coffee Bar',
-    category: 'Coffee Shop',
-    address: '5200 N Garland Ave, Garland, TX 75040',
-    latitude: null,
-    longitude: null,
-    website:
-      'https://www.br.coffee/locations/garland-ave-george-bush-toll-rd',
-    hours: {
-      monday: '5:00 AM–8:00 PM',
-      tuesday: '5:00 AM–8:00 PM',
-      wednesday: '5:00 AM–8:00 PM',
-      thursday: '5:00 AM–8:00 PM',
-      friday: '5:00 AM–8:00 PM',
-      saturday: '6:00 AM–8:00 PM',
-      sunday: '6:00 AM–8:00 PM',
-    },
-    amenities: {
-      wifi: true,
-      outlets: null,
-      restrooms: null,
-      seating: null,
-      studyRooms: null,
-      parking: null,
-      computers: null,
-    },
-    noiseLevel: null,
-    notes:
-      'Drive-thru and online ordering; indoor seating and restroom access were not confirmed.',
-    lastVerified: '2026-12-14',
-    verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
-    sourceUrl:
-      'https://www.br.coffee/locations/garland-ave-george-bush-toll-rd',
-  },
-  {
     id: '11',
     slug: 'mudleaf-coffee',
     name: 'Mudleaf Coffee',

@@ -13,7 +13,6 @@ Live-data checks that still need a phone call. Update the status after each call
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Not called |
-| Black Rock Coffee (Garland) | ? | seating, restrooms, outlets | No number recorded; check in person |
 
 ## Notes from calls
 
