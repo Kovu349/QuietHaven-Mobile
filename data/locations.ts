@@ -1105,9 +1105,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Located in downtown Garland. This listing previously pointed to a different address in McKinney.',
-    hoursNote:
-      "Rosalind's homepage and contact page list different closing times; call (972) 494-9449 to confirm.",
-    lastVerified: '2026-12-14',
+    lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.rosalindcoffeetx.com/pages/contact',
