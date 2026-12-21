@@ -2253,7 +2253,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true,
-      outlets: null,
+      outlets: true,
       restrooms: true,
       seating: true,
       studyRooms: null,
@@ -2263,10 +2263,9 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Popular for laptop work on weekdays; crowded Friday nights and weekends.',
-    hoursNote:
-      'Hours from Google Maps; the store could not be reached to confirm.',
-    lastVerified: null,
-    verifiedBy: null,
+    lastVerified: '2026-12-21',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://harazcoffeehouse.com/pages/texas-locations',
   },
   {
@@ -2298,11 +2297,10 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Weekday mornings and early afternoons are the easiest for a table; evenings fill up.',
-    hoursNote:
-      'Hours from Google Maps and listings; the venue could not be reached to confirm.',
-    lastVerified: null,
-    verifiedBy: null,
+      'Weekday mornings and early afternoons are the easiest for a table; evenings fill up. No dedicated study room or enforced quiet zone at this location.',
+    lastVerified: '2026-12-21',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://arwacoffee.com/locations/',
   },
 ];
