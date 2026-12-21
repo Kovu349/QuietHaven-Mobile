@@ -144,7 +144,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Reopened at this address on Nov 21, 2026 after renovations. A local confirmed in Dec 2026 that Arapaho is the permanent address; some city pages still show the temporary Campbell Creek location.',
-    lastVerified: '2026-12-14',
+    lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
