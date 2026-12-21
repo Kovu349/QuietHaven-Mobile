@@ -1133,7 +1133,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true,
-      outlets: true,
+      outlets: null,
       restrooms: null,
       seating: null,
       studyRooms: null,
@@ -1168,8 +1168,8 @@ const baseLocations: Location[] = [
       sunday: '5:30 AM–8:00 PM',
     },
     amenities: {
-      wifi: true,
-      outlets: true,
+      wifi: null,
+      outlets: null,
       restrooms: null,
       seating: null,
       studyRooms: null,
