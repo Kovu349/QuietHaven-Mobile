@@ -65,4 +65,8 @@ export const coordinates: Record<
   'slow-and-steady-coffee': { latitude: 32.72786, longitude: -96.84453 },
   'well-grounded-coffee': { latitude: 32.74947, longitude: -96.82312 },
   'frisco-public-library': { latitude: 33.14328, longitude: -96.83869 },
+  'carrollton-hebron-josey-library': { latitude: 33.0253, longitude: -96.88478 },
+  'carrollton-josey-ranch-library': { latitude: 32.97045, longitude: -96.89375 },
+  'west-irving-library': { latitude: 32.84633, longitude: -97.0113 },
+  'sayfani-coffee-coppell': { latitude: 32.95368, longitude: -96.95807 },
 };
