@@ -50,7 +50,7 @@ export const coordinates: Record<
   'white-rock-coffee-university-park': { latitude: 32.84777, longitude: -96.78694 },
   'cafe-brazil-richardson': { latitude: 32.97652, longitude: -96.71606 },
   'cafe-brazil-university-park': { latitude: 32.84492, longitude: -96.77342 },
-  'dallas-college-richland-library': { latitude: 32.92108, longitude: -96.7294 },
+  'dallas-college-richland-library': { latitude: 32.92054, longitude: -96.72881 },
   'dallas-college-brookhaven-library': { latitude: 32.9254, longitude: -96.85133 },
   'dallas-college-cedar-valley-library': { latitude: 32.62565, longitude: -96.7713 },
   'dallas-college-eastfield-library': { latitude: 32.81358, longitude: -96.65699 },
@@ -69,4 +69,5 @@ export const coordinates: Record<
   'carrollton-josey-ranch-library': { latitude: 32.97045, longitude: -96.89375 },
   'west-irving-library': { latitude: 32.84633, longitude: -97.0113 },
   'sayfani-coffee-coppell': { latitude: 32.95368, longitude: -96.95807 },
+  'miao-carrollton': { latitude: 32.98985, longitude: -96.90974 },
 };

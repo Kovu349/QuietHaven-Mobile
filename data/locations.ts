@@ -2198,6 +2198,41 @@ const baseLocations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://sayfanicoppell.com/',
   },
+  {
+    id: '68',
+    slug: 'miao-carrollton',
+    name: 'Miao',
+    category: 'Coffee Shop',
+    address: '2700 Old Denton Rd, Ste 103, Carrollton, TX 75007',
+    latitude: null,
+    longitude: null,
+    website: 'https://miao-website.netlify.app/',
+    hours: {
+      monday: '1:00 PM–2:00 AM',
+      tuesday: '1:00 PM–2:00 AM',
+      wednesday: '1:00 PM–2:00 AM',
+      thursday: '1:00 PM–2:00 AM',
+      friday: '1:00 PM–2:00 AM',
+      saturday: '1:00 PM–2:00 AM',
+      sunday: '1:00 PM–2:00 AM',
+    },
+    amenities: {
+      wifi: true,
+      outlets: true,
+      restrooms: null,
+      seating: true,
+      studyRooms: null,
+      parking: true,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'All-you-can-drink boba lounge with no time limit; quieter in the early afternoon.',
+    lastVerified: '2026-12-21',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl: 'https://miao-website.netlify.app/',
+  },
 ];
 
 // Coordinates live in a separate generated file so the curated records stay

@@ -109,14 +109,25 @@ export function openStatus(
   const closes = toMinutes(closeHour, closeMin, closeSuffix);
   const current = now.getHours() * 60 + now.getMinutes();
 
-  if (current >= opens && current < closes) {
+  // Some places close after midnight (e.g. 1 PM-2 AM), so the close time can
+  // be smaller than the open time.
+  const overnight = closes <= opens;
+  const isOpen = overnight
+    ? current >= opens || current < closes
+    : current >= opens && current < closes;
+
+  if (isOpen) {
     return {
       open: true,
       label: `Open now · until ${short(closeHour, closeMin, closeSuffix)}`,
     };
   }
 
-  if (current < opens) {
+  const opensLater = overnight
+    ? current >= closes && current < opens
+    : current < opens;
+
+  if (opensLater) {
     return {
       open: false,
       label: `Closed · opens ${short(openHour, openMin, openSuffix)}`,
