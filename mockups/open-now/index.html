@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · Open now mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* iPhone 12 mockup: 390 x 844 of content. */
+  :root {
+    --teal: #2F6F5E;
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --mist: #EFEFEC;
+    --surface: #FFFFFF;
+    --sage: #DCE8E2;
+    --line: #E3E4DF;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px;
+    background: var(--mist);
+    display: flex;
+    justify-content: center;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--surface);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 10px #101614, 0 24px 60px rgba(32, 42, 46, .18);
+    flex: none;
+  }
+
+  .notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 150px; height: 26px; background: #101614;
+    border-radius: 0 0 18px 18px; z-index: 5;
+  }
+
+  .screen {
+    height: 100%;
+    overflow: hidden;
+    padding: 14px 20px 0;
+    display: flex;
+    flex-direction: column;
+    background: #F7F6F2;
+  }
+
+  .statusbar { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; padding: 4px 6px 10px; }
+  h1 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 29px; letter-spacing: -.6px; margin: 0; }
+  .sub { color: var(--slate); font-size: 12.5px; margin: 4px 0 14px; }
+
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; color: var(--slate); font-size: 13px; margin-bottom: 12px;
+  }
+
+  .chips { display: flex; gap: 7px; overflow: hidden; margin-bottom: 10px; }
+  .chip { white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--teal); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; }
+  .chip--active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .micro { font-size: 10.5px; color: var(--slate); margin: 0 0 10px; line-height: 15px; }
+  .list-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 600; margin: 2px 0 10px; }
+  .list-head span:last-child { color: var(--slate); font-size: 11px; font-weight: 500; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; }
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .card-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--sage); color: var(--teal); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .card-body { flex: 1; min-width: 0; }
+  .card-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { font-size: 10.5px; color: var(--slate); margin-top: 2px; }
+  .card-addr { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--slate); margin-top: 8px; }
+
+  .status-row { margin-top: 9px; display: flex; gap: 6px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 5px;
+    border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    padding: 4px 9px;
+  }
+  .status--open { background: var(--sage); color: var(--teal); }
+  .status--closed { background: #ECECEA; color: #7C868A; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+      <h1>Discover</h1>
+      <p class="sub">Find a space that fits what you're doing.</p>
+      <div class="search">🔍 &nbsp;Search places, cities, or addresses</div>
+      <div class="chips">
+        <span class="chip">📍 Near me</span>
+        <span class="chip chip--active">All</span>
+        <span class="chip">Quiet study</span>
+      </div>
+      <p class="micro">Activity filters use reported amenities and may be incomplete.</p>
+      <div class="list-head"><span>Places in DFW</span><span>52 places</span></div>
+
+      <div class="list">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">📚</div>
+            <div class="card-body">
+              <div class="card-name">Garland Central Library</div>
+              <div class="card-meta">Library · Garland</div>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="card-addr">📍 625 Austin St, Garland, TX 75040</div>
+          <div class="status-row">
+            <span class="status status--open"><span class="dot"></span>Open now · until 8 PM</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">📚</div>
+            <div class="card-body">
+              <div class="card-name">Haggard Library</div>
+              <div class="card-meta">Library · Plano</div>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="card-addr">📍 2501 Coit Rd, Plano, TX 75075</div>
+          <div class="status-row">
+            <span class="status status--open"><span class="dot"></span>Open now · until 9 PM</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">☕</div>
+            <div class="card-body">
+              <div class="card-name">White Rock Coffee - Lakewood</div>
+              <div class="card-meta">Coffee Shop · Dallas</div>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="card-addr">📍 6312 La Vista Dr, Dallas, TX 75214</div>
+          <div class="status-row">
+            <span class="status status--closed"><span class="dot"></span>Closed · opens 6 AM</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">🎓</div>
+            <div class="card-body">
+              <div class="card-name">Dallas College Richland Library</div>
+              <div class="card-meta">Academic Library · Dallas</div>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="card-addr">📍 12800 Abrams Rd, Dallas, TX 75243</div>
+          <div class="status-row">
+            <span class="status status--open"><span class="dot"></span>Open now · until 8 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
