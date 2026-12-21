@@ -58,7 +58,7 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   Rowlett: {
     card: 'Free for any Texas resident with photo ID and proof of residency; replacement card $1.',
     rooms:
-      'No public meeting or study room policy is published - call 972-412-6161.',
+      'Meeting and study rooms can be reserved in person with a library card, free, one hour at a time.',
   },
 };
 
