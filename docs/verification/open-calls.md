@@ -1,0 +1,21 @@
+# Open calls
+
+Live-data checks that still need a phone call. Update the status after each call.
+
+| Place | Number | Still needed | Status |
+|---|---|---|---|
+| Richardson Public Library | 972-744-4363 | card rules, study rooms | Done 2026-12-21 |
+| Rosalind Coffee | (972) 494-9449 | hours, Wi-Fi, outlets | Done 2026-12-21 |
+| Well Grounded Coffee | (214) 608-7374 | closing time, Wi-Fi, outlets | Done 2026-12-21 |
+| Slow and Steady Coffee | (972) 885-7343 | weekday close, outlets, restrooms | Done 2026-12-21 |
+| TCC Trinity River | 817-515-1220 | can a courtesy card reserve a study room? | Closed Dec 12-Jan 3; call after Jan 4 |
+| Denton Public Library | (940) 349-8752 | study-room rules, meeting-room fees/card | Only holiday info reached; call again |
+| Rowlett Public Library | 972-412-6161 | meeting/study rooms | Not called |
+| Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Not called |
+| Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Not called |
+| Black Rock Coffee (Garland) | ? | seating, restrooms, outlets | No number recorded; check in person |
+
+## Notes from calls
+
+- Denton (2026-12-21): all branches close at 6 PM Dec 23 and Dec 31, are closed Dec 24-25 and Jan 1, and resume regular hours Dec 26 and Jan 2. Not added to the app because it is temporary; the room questions are still open.
+- TCC Trinity River is closed for winter break, so its room question waits until January.
