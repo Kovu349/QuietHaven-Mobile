@@ -10,6 +10,9 @@ Live-data checks that still need a phone call. Update the status after each call
 | Slow and Steady Coffee | (972) 885-7343 | weekday close, outlets, restrooms | Done 2026-12-21 |
 | TCC Trinity River | 817-515-1220 | can a courtesy card reserve a study room? | Closed Dec 12-Jan 3; call after Jan 4 |
 | Denton Public Library | (940) 349-8752 | study-room rules, meeting-room fees/card | Only holiday info reached; call again |
+| Miao Boba (Carrollton) | via Google Maps | opening time (closes 2 AM per their Instagram) | Not called |
+| Haraz Coffee House (Plano/Irving) | via Google Maps | weekly hours (official site lists none) | Not called |
+| Arwa Coffee (Richardson/Frisco/Arlington) | via Google Maps | weekly hours (official site lists none) | Not called |
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Done 2026-12-21 (all branches have lots) |
