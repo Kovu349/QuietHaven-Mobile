@@ -2145,10 +2145,19 @@ const baseLocations: Location[] = [
       sunday: '1:00 PM–5:00 PM',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true,
+      outlets: true,
+      restrooms: null,
+      seating: null,
+      studyRooms: true,
+      parking: true,
+      computers: null,
     },
     noiseLevel: null,
+    notes:
+      'Half the parking lot is closed for water tower work; park on the other side of the building.',
+    hoursNote:
+      'Holidays: closed Dec 24-25, closes 5 PM Dec 31, reopens Jan 2.',
     lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
