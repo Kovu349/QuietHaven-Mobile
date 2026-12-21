@@ -2089,6 +2089,8 @@ const baseLocations: Location[] = [
       studyRooms: null, parking: null, computers: null,
     },
     noiseLevel: null,
+    hoursNote:
+      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 closes at 5 PM at Hebron & Josey (Josey Ranch is closed Thursdays). Regular hours resume Jan 2.',
     lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2117,6 +2119,8 @@ const baseLocations: Location[] = [
       studyRooms: null, parking: null, computers: null,
     },
     noiseLevel: null,
+    hoursNote:
+      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 closes at 5 PM at Hebron & Josey (Josey Ranch is closed Thursdays). Regular hours resume Jan 2.',
     lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
