@@ -2269,6 +2269,42 @@ const baseLocations: Location[] = [
     verifiedBy: null,
     sourceUrl: 'https://harazcoffeehouse.com/pages/texas-locations',
   },
+  {
+    id: '70',
+    slug: 'arwa-coffee-richardson',
+    name: 'Arwa Yemeni Coffee',
+    category: 'Coffee Shop',
+    address: '888 S Greenville Ave, Ste 223, Richardson, TX 75081',
+    latitude: null,
+    longitude: null,
+    website: 'https://arwacoffee.com/',
+    hours: {
+      monday: '10:00 AM–11:00 PM',
+      tuesday: '10:00 AM–11:00 PM',
+      wednesday: '10:00 AM–11:00 PM',
+      thursday: '10:00 AM–11:00 PM',
+      friday: '10:00 AM–1:00 AM',
+      saturday: '10:00 AM–1:00 AM',
+      sunday: '10:00 AM–11:00 PM',
+    },
+    amenities: {
+      wifi: true,
+      outlets: true,
+      restrooms: true,
+      seating: true,
+      studyRooms: null,
+      parking: true,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'Weekday mornings and early afternoons are the easiest for a table; evenings fill up.',
+    hoursNote:
+      'Hours from Google Maps and listings; the venue could not be reached to confirm.',
+    lastVerified: null,
+    verifiedBy: null,
+    sourceUrl: 'https://arwacoffee.com/locations/',
+  },
 ];
 
 // Coordinates live in a separate generated file so the curated records stay

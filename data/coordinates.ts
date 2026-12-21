@@ -71,4 +71,5 @@ export const coordinates: Record<
   'sayfani-coffee-coppell': { latitude: 32.95368, longitude: -96.95807 },
   'miao-carrollton': { latitude: 32.98985, longitude: -96.90974 },
   'haraz-coffee-plano': { latitude: 33.01914, longitude: -96.68717 },
+  'arwa-coffee-richardson': { latitude: 32.93763, longitude: -96.73436 },
 };
