@@ -66,9 +66,8 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
 // its parent's slug). Their rules are about visitor access, not a city card.
 export const academicPolicies: Record<string, LibraryPolicy> = {
   'dallas-college-richland-library': {
-    card: 'Open to the public except El Centro. Borrowing needs a TexShare card (2 items). Guest Wi-Fi: ? - official pages conflict.',
-    rooms:
-      'Study rooms are first-come with a student ID, 2-hour limit. Visitor use: ?',
+    card: 'Open to the public, including El Centro per phone (its website says El Centro is excluded). Borrowing needs a TexShare card (2 items). Guest Wi-Fi available.',
+    rooms: 'Study rooms are for students only, with a student ID and 2-hour limit.',
   },
   'collin-college-plano-library': {
     card: 'Open to the public. Collin County residents 16+ can get a free card (5 items). No guest Wi-Fi or computers.',

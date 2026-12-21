@@ -11,7 +11,7 @@ Live-data checks that still need a phone call. Update the status after each call
 | TCC Trinity River | 817-515-1220 | can a courtesy card reserve a study room? | Closed Dec 12-Jan 3; call after Jan 4 |
 | Denton Public Library | (940) 349-8752 | study-room rules, meeting-room fees/card | Only holiday info reached; call again |
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
-| Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Not called |
+| Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Not called |
 | Black Rock Coffee (Garland) | ? | seating, restrooms, outlets | No number recorded; check in person |
 
