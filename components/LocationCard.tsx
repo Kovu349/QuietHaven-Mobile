@@ -10,7 +10,7 @@ import { Amenities } from '../constants/Amenities';
 import { Fonts } from '../constants/Typography';
 import type { Location } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
-import { cityFromAddress, formatCheckedDate } from '../lib/format';
+import { cityFromAddress, formatCheckedDate, openStatus } from '../lib/format';
 import { AmenityChip } from './AmenityChip';
 import { Icon, type IconName } from './Icon';
 
@@ -39,6 +39,7 @@ export function LocationCard({
   const theme = useTheme();
   const city = cityFromAddress(location.address);
   const checked = location.lastVerified;
+  const status = openStatus(location.hours);
 
   const shownAmenities = Amenities.filter(
     ({ key }) => location.amenities[key] === true
@@ -126,6 +127,40 @@ export function LocationCard({
           {location.address}
         </Text>
       </View>
+
+      {status && (
+        <View style={styles.statusRow}>
+          <View
+            style={[
+              styles.status,
+              {
+                backgroundColor: status.open
+                  ? theme.brandSoft
+                  : theme.background,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.statusDot,
+                {
+                  backgroundColor: status.open
+                    ? theme.brand
+                    : theme.subtext,
+                },
+              ]}
+            />
+            <Text
+              style={[
+                styles.statusText,
+                { color: status.open ? theme.brand : theme.subtext },
+              ]}
+            >
+              {status.label}
+            </Text>
+          </View>
+        </View>
+      )}
 
       <View style={styles.amenities}>
         {shownAmenities.map((item) => (
@@ -265,6 +300,27 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 5,
     marginTop: 10,
+  },
+  statusRow: {
+    marginTop: 8,
+  },
+  status: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  statusDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  statusText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 10.5,
   },
   address: {
     flex: 1,

@@ -1,3 +1,5 @@
+import type { WeeklyHours } from '../data/types';
+
 const monthNames = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
@@ -59,4 +61,67 @@ export function distanceInMiles(from: Coordinates, to: Coordinates) {
 /** 1.234 -> "1.2 mi", with a floor for very close places. */
 export function formatDistance(miles: number) {
   return miles < 0.1 ? '< 0.1 mi' : `${miles.toFixed(1)} mi`;
+}
+
+const dayKeys = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+] as const;
+
+export type OpenStatus = { open: boolean; label: string };
+
+/**
+ * Works out whether a place is open right now from its weekly hours.
+ * Returns null when today's hours are unknown.
+ */
+export function openStatus(
+  hours: WeeklyHours,
+  now: Date = new Date()
+): OpenStatus | null {
+  if (!hours) return null;
+
+  const value = hours[dayKeys[now.getDay()]];
+  if (!value) return null;
+  if (value === 'Closed') return { open: false, label: 'Closed today' };
+  if (value === '24 hours') return { open: true, label: 'Open 24 hours' };
+
+  const match = value.match(
+    /^(\d{1,2}):(\d{2}) (AM|PM)–(\d{1,2}):(\d{2}) (AM|PM)$/
+  );
+  if (!match) return null;
+
+  const [, openHour, openMin, openSuffix, closeHour, closeMin, closeSuffix] =
+    match;
+
+  const toMinutes = (hour: string, minute: string, suffix: string) =>
+    ((Number(hour) % 12) + (suffix === 'PM' ? 12 : 0)) * 60 + Number(minute);
+  const short = (hour: string, minute: string, suffix: string) =>
+    minute === '00'
+      ? `${Number(hour)} ${suffix}`
+      : `${Number(hour)}:${minute} ${suffix}`;
+
+  const opens = toMinutes(openHour, openMin, openSuffix);
+  const closes = toMinutes(closeHour, closeMin, closeSuffix);
+  const current = now.getHours() * 60 + now.getMinutes();
+
+  if (current >= opens && current < closes) {
+    return {
+      open: true,
+      label: `Open now · until ${short(closeHour, closeMin, closeSuffix)}`,
+    };
+  }
+
+  if (current < opens) {
+    return {
+      open: false,
+      label: `Closed · opens ${short(openHour, openMin, openSuffix)}`,
+    };
+  }
+
+  return { open: false, label: 'Closed' };
 }
