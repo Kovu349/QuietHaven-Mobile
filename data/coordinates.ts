@@ -64,4 +64,7 @@ export const coordinates: Record<
   'collin-college-plano-library': { latitude: 33.04902, longitude: -96.67234 },
   'smu-fondren-library': { latitude: 32.8442, longitude: -96.78406 },
   'tcc-trinity-river-library': { latitude: 32.75612, longitude: -97.33877 },
+  'slow-and-steady-coffee': { latitude: 32.72786, longitude: -96.84453 },
+  'well-grounded-coffee': { latitude: 32.74947, longitude: -96.82312 },
+  'frisco-public-library': { latitude: 33.14328, longitude: -96.83869 },
 };
