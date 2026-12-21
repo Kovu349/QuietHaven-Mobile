@@ -2,6 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import {
@@ -44,15 +45,33 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <SavedLocationsProvider>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen
-              name="location/[id]"
-              options={{ headerShown: false }}
-            />
-          </Stack>
+          <View style={styles.root}>
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="location/[id]"
+                options={{ headerShown: false }}
+              />
+            </Stack>
+          </View>
         </SavedLocationsProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    ...Platform.select({
+      // The layout is designed for a phone. On the web, keep it in a
+      // centered phone-width column instead of stretching across a
+      // desktop window.
+      web: {
+        width: '100%',
+        maxWidth: 520,
+        marginHorizontal: 'auto',
+      },
+    }),
+  },
+});
