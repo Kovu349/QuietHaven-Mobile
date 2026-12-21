@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · App Store screenshots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+   * App Store promotional screenshots for QuietHaven, 1290 x 2796
+   * (iPhone 6.7-inch size - check App Store Connect for the current
+   * required display sizes before submitting).
+   *
+   * The phone content is the REAL app, captured from the running web build
+   * at 390x844 @2x (see ../original-screenshots/).
+   *
+   * Export one image: open this file with #shot-3 in the URL, then take a
+   * 1290x2796 screenshot with the browser.
+   */
+  :root {
+    --teal: #2F6F5E;
+    --teal-deep: #24584A;
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --mist: #EFEFEC;
+    --sage: #DCE8E2;
+    --surface: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 60px;
+    background: #D6D6D0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+
+  body:has(.shot:target) { padding: 0; gap: 0; background: #fff; }
+  body:has(.shot:target) .shot:not(:target) { display: none; }
+
+  .shot {
+    width: 1290px;
+    height: 2796px;
+    padding: 130px 90px 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #DCE8E2 0%, #F4F4F0 58%);
+  }
+
+  .shot--text {
+    justify-content: flex-start;
+    padding-top: 240px;
+    background: linear-gradient(165deg, #2F6F5E 0%, #24584A 70%);
+    color: #fff;
+  }
+
+  .hook {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .float {
+    width: 780px;
+    height: 1150px;
+    margin-top: 110px;
+    border-radius: 52px;
+    overflow: hidden;
+    flex: none;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, .18),
+      0 60px 100px rgba(0, 0, 0, .3);
+  }
+
+  .float img { display: block; width: 780px; }
+
+  .eyebrow {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--teal);
+  }
+
+  .shot--text .eyebrow { color: #BFE8DA; }
+
+  h2 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 106px;
+    line-height: .95;
+    letter-spacing: -4.5px;
+    margin: 28px 0 0;
+    max-width: 1040px;
+  }
+
+  p {
+    font-size: 38px;
+    line-height: 1.35;
+    color: var(--slate);
+    margin: 32px auto 0;
+    max-width: 900px;
+  }
+
+  .shot--text p { color: #D7EDE5; }
+
+  .device {
+    position: relative;
+    width: 780px;
+    height: 1688px;
+    margin-top: 78px;
+    border-radius: 96px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 18px #101614,
+      0 90px 140px rgba(20, 28, 26, .3);
+    flex: none;
+  }
+
+  .device img { display: block; width: 780px; height: 1688px; }
+
+  .wordmark {
+    margin-top: auto;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    letter-spacing: -.5px;
+    color: var(--teal);
+  }
+
+  .shot--text .wordmark { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Hook (text-led) -->
+<section class="shot shot--text" id="shot-1">
+  <div class="hook">
+    <span class="eyebrow">DFW STUDY SPACES</span>
+    <h2>Find your<br>quiet.</h2>
+    <p>Libraries, coffee shops and campuses - with hours you can trust.</p>
+  </div>
+  <div class="float">
+    <img src="../original-screenshots/discover.png" alt="QuietHaven app preview">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+<!-- 2 · Discover -->
+<section class="shot" id="shot-2">
+  <span class="eyebrow">DISCOVER</span>
+  <h2>52 places,<br>one list.</h2>
+  <p>Search by city, activity or amenity across Dallas–Fort Worth.</p>
+  <div class="device">
+    <img src="../original-screenshots/discover.png" alt="QuietHaven Discover screen">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+<!-- 3 · Verified hours -->
+<section class="shot" id="shot-3">
+  <span class="eyebrow">TRUST</span>
+  <h2>Real hours,<br>checked.</h2>
+  <p>Every schedule verified against an official source - and marked when it isn't.</p>
+  <div class="device">
+    <img src="../original-screenshots/detail.png" alt="QuietHaven location detail screen">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+<!-- 4 · Saved -->
+<section class="shot" id="shot-4">
+  <span class="eyebrow">SAVED</span>
+  <h2>Keep the<br>good ones.</h2>
+  <p>Bookmark your favorites and come back when you're nearby.</p>
+  <div class="device">
+    <img src="../original-screenshots/saved.png" alt="QuietHaven Saved screen">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+<!-- 5 · Settings -->
+<section class="shot" id="shot-5">
+  <span class="eyebrow">YOURS</span>
+  <h2>Make it<br>yours.</h2>
+  <p>Appearance, feedback and the rest of QuietHaven in one place.</p>
+  <div class="device">
+    <img src="../original-screenshots/settings.png" alt="QuietHaven Settings screen">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+</body>
+</html>
