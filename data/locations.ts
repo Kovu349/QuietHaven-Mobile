@@ -1992,7 +1992,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Library is in Building TREF 2302 on the Trinity River Campus.',
-    hoursNote: 'Summer: Mon–Thu 7:30–9, closed weekends.',
+    hoursNote:
+      'Summer: Mon–Thu 7:30–9, closed weekends. Winter break: closed Dec 12–Jan 3, reopens Jan 4 at 8 AM.',
     lastVerified: '2026-12-21',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
