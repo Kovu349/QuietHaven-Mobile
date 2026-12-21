@@ -9,6 +9,8 @@ export type LibraryPolicy = {
   rooms: string;
   /** Visitor/entry details, mostly for college libraries. */
   access?: string;
+  /** Food and drink rules. */
+  food?: string;
 };
 
 export const libraryPolicies: Record<string, LibraryPolicy> = {
@@ -16,26 +18,31 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Free for Dallas residents, workers and students. $250/year for non-residents, or punch cards from $25.',
     rooms:
       'Study rooms are free for 2 hours, first-come. Branch meeting rooms $30; Central Library rentals from $100.',
+    food: 'Covered drinks and non-messy snacks are fine; messy food only in the designated area. No food or drink at computer areas.',
   },
   Plano: {
     card: 'Free for Plano and reciprocal cities: Allen, The Colony, Frisco, Garland, McKinney, Richardson, Wylie. $50/year for everyone else.',
     rooms:
       'Study rooms are free with a card. Meeting rooms $15–75/hour, card required.',
+    food: 'Snacks and covered drinks allowed; no meals.',
   },
   Garland: {
     card: 'Free for Garland and service-area cities: Mesquite, Plano, Richardson, Rowlett, Sachse, Wylie. Other Texas cities $50/year.',
     rooms:
       'Cardholders can reserve meeting rooms and use study rooms. Meeting rooms are free for Garland groups.',
+    food: 'No food except in designated areas. Drinks must be spill-proof and re-closable - no pop-top cans or fast-food cups.',
   },
   Richardson: {
     card: 'Free for residents. Nearby nonresidents pay what their own city charges Richardson residents (free for Plano, $50/year for Garland since Oct 2026); RISD children qualify. TexShare cards also work.',
     rooms:
       'Study rooms are first-come, first-served; no booking rules are published. No public meeting-room rentals.',
+    food: 'Drinks with lids allowed; food only in designated areas.',
   },
   Frisco: {
     card: 'Free for Frisco plus Allen, McKinney, Plano and The Colony. Other Texas residents $75/year.',
     rooms:
       'Study and small meeting rooms for members 14+, 2 hours a day, bookable online.',
+    food: 'Light snacks and non-alcoholic drinks allowed; no messy foods.',
   },
   McKinney: {
     card: 'Free for Collin County residents. Out-of-county $10/year for physical items.',
@@ -51,16 +58,19 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Free for Irving residents. Nonresidents $40/year; Irving ISD and city employees are exempt. TexShare visitors can check out 5 items.',
     rooms:
       'Study rooms are free with a card, first-come, 2 hours. Meeting rooms $25 (residents) or $75 for up to 4 hours.',
+    food: 'Pre-packaged snacks and covered drinks in designated areas only. No food at computers; no meals.',
   },
   Arlington: {
     card: 'Free with photo ID and proof of Arlington residency. Reciprocal with Mansfield and Kennedale; AISD and UTA students and staff are free. Nonresident $120/year.',
     rooms:
       'Study rooms are free with a card. Meeting rooms need a card and cost $10-120 depending on the room and user.',
+    food: 'No food except in designated areas.',
   },
   Rowlett: {
     card: 'Free for any Texas resident with photo ID and proof of residency; replacement card $1.',
     rooms:
       'Meeting and study rooms can be reserved in person with a library card, free, one hour at a time.',
+    food: 'Drinks must be covered; food only in designated areas.',
   },
 };
 
@@ -72,24 +82,28 @@ export const academicPolicies: Record<string, LibraryPolicy> = {
     rooms: 'Study rooms are for students only, with a student ID and 2-hour limit.',
     access:
       'No ID at entry. Guest Wi-Fi available. Printing needs a Dallas College ID, so visitors cannot print. Winter break: closed 5 PM Dec 24-Jan 1, reopens Jan 4.',
+    food: 'Snacks and sealed drinks in common areas and group study rooms; no full meals. Not near shelves or in the testing center.',
   },
   'collin-college-plano-library': {
     card: 'Open to the public. Collin County residents 16+ can get a free card (5 items).',
     rooms: 'Study rooms and computers are for students only; no reservations.',
     access:
       'No ID at entry. No guest Wi-Fi, computers or printing - bring your own device. Winter break: closed Dec 24-Jan 3, reopens Jan 4.',
+    food: 'No food or drink except in designated areas.',
   },
   'smu-fondren-library': {
     card: 'Guests welcome during public hours. Borrowing via TexShare, clergy or Friends membership ($30-35/year).',
     rooms: 'Study rooms are for SMU students, faculty and staff only.',
     access:
       'No ID during public hours; SMU ID after hours. Guest Wi-Fi SMU_Guest (no password, 72 hours). No public computers; guest printing via a funded PaperCut account. Visitor parking: garage permit or metered street parking. Winter break: closed Dec 23-Jan 3, reopens Jan 4.',
+    food: 'Drinks with a lid anywhere; food allowed in Fondren (not in special collections).',
   },
   'ut-dallas-library': {
     card: 'Open to the community. Borrowing with a TexShare card and Texas ID (5 items, 21 days).',
     rooms: 'Study rooms are for enrolled students; a Comet Card is required.',
     access:
       'A physical government photo ID and sign-in are required to enter. Free scanning, no visitor printing. Visitors stay only until closing. Winter break: closed Dec 19-Jan 3, reopens Jan 4.',
+    food: 'Food and covered drinks allowed in most study areas; none in Special Collections. No deliveries.',
   },
   'tcc-trinity-river-library': {
     card: 'Visitors welcome. Tarrant County residents 18+ can get a courtesy card (3 items); others need TexShare.',

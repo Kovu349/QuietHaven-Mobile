@@ -1560,7 +1560,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Library is in Lavaca Hall, Room L100. Study rooms are first-come, first-served.',
+      'Library is in Lavaca Hall, Room L100. Study rooms are first-come, first-served, and only for enrolled Dallas College students with a student ID.',
     hoursNote:
       'Regular fall/spring semester hours. Summer and mini-mesters are Mon–Fri 8–5, closed weekends.',
     lastVerified: '2026-12-14',
@@ -1884,6 +1884,8 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
+    notes:
+      'Community patrons can study and read, but there is no guest Wi-Fi, computers or printing - bring paper or offline material.',
     hoursNote:
       'Fall semester hours. Intersession hours (Dec 14–23) are Mon–Fri 7:45–5, closed weekends.',
     lastVerified: '2026-12-14',

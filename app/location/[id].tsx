@@ -164,6 +164,13 @@ export default function LocationDetailsScreen() {
         text: policy.access,
       });
     }
+    if (policy.food) {
+      policyRows.push({
+        icon: 'coffee',
+        label: 'Food & drink',
+        text: policy.food,
+      });
+    }
   }
 
   const shareLocation = async () => {
