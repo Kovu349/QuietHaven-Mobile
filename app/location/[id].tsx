@@ -20,7 +20,10 @@ import { Sheet } from '../../components/Sheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
-import { libraryPolicies } from '../../data/libraryPolicies';
+import {
+  academicPolicies,
+  libraryPolicies,
+} from '../../data/libraryPolicies';
 import type { WeeklyHours } from '../../data/types';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
@@ -134,7 +137,13 @@ export default function LocationDetailsScreen() {
     (item) => item.parentSlug === location.slug
   );
   const policy =
-    location.category === 'Library' ? libraryPolicies[city] : null;
+    location.category === 'Library'
+      ? libraryPolicies[city]
+      : academicPolicies[location.parentSlug ?? location.slug];
+  const policyLabel =
+    location.category === 'Library'
+      ? `${city} Public Library`
+      : 'Community access';
 
   const shareLocation = async () => {
     try {
@@ -394,7 +403,7 @@ export default function LocationDetailsScreen() {
               Card &amp; rooms
             </Text>
             <Text style={[styles.sectionCount, { color: theme.subtext }]}>
-              {city} Public Library
+              {policyLabel}
             </Text>
           </View>
           <View
