@@ -26,9 +26,9 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
       'Cardholders can reserve meeting rooms and use study rooms. Meeting rooms are free for Garland groups.',
   },
   Richardson: {
-    card: 'Free for residents. Nearby nonresidents are free when their city does not charge Richardson residents (Plano and Garland currently do not). Nonresident cards are limited to the immediate area - call 972-744-4363. TexShare cards also work.',
+    card: 'Free for residents. Nearby nonresidents pay what their own city charges Richardson residents (free for Plano, $50/year for Garland since Oct 2026); RISD children qualify. TexShare cards also work.',
     rooms:
-      'Dedicated study rooms exist since the Nov 2026 reopening, but no booking rules or time limits are published. No public meeting-room rentals.',
+      'Study rooms are first-come, first-served; no booking rules are published. No public meeting-room rentals.',
   },
   Frisco: {
     card: 'Free for Frisco plus Allen, McKinney, Plano and The Colony. Other Texas residents $75/year.',
