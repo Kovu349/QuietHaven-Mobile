@@ -70,4 +70,5 @@ export const coordinates: Record<
   'west-irving-library': { latitude: 32.84633, longitude: -97.0113 },
   'sayfani-coffee-coppell': { latitude: 32.95368, longitude: -96.95807 },
   'miao-carrollton': { latitude: 32.98985, longitude: -96.90974 },
+  'haraz-coffee-plano': { latitude: 33.01914, longitude: -96.68717 },
 };

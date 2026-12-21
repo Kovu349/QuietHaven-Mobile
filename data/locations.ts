@@ -2233,6 +2233,42 @@ const baseLocations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://miao-website.netlify.app/',
   },
+  {
+    id: '69',
+    slug: 'haraz-coffee-plano',
+    name: 'Haraz Coffee House',
+    category: 'Coffee Shop',
+    address: '4341 14th St, Suite 300, Plano, TX 75074',
+    latitude: null,
+    longitude: null,
+    website: 'https://harazcoffeehouse.com/pages/texas-locations',
+    hours: {
+      monday: '7:00 AM–11:00 PM',
+      tuesday: '7:00 AM–11:00 PM',
+      wednesday: '7:00 AM–11:00 PM',
+      thursday: '7:00 AM–11:00 PM',
+      friday: '7:00 AM–12:00 AM',
+      saturday: '7:00 AM–12:00 AM',
+      sunday: '7:00 AM–11:00 PM',
+    },
+    amenities: {
+      wifi: true,
+      outlets: null,
+      restrooms: true,
+      seating: true,
+      studyRooms: null,
+      parking: true,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'Popular for laptop work on weekdays; crowded Friday nights and weekends.',
+    hoursNote:
+      'Hours from Google Maps; the store could not be reached to confirm.',
+    lastVerified: null,
+    verifiedBy: null,
+    sourceUrl: 'https://harazcoffeehouse.com/pages/texas-locations',
+  },
 ];
 
 // Coordinates live in a separate generated file so the curated records stay
