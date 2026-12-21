@@ -7,6 +7,8 @@
 export type LibraryPolicy = {
   card: string;
   rooms: string;
+  /** Visitor/entry details, mostly for college libraries. */
+  access?: string;
 };
 
 export const libraryPolicies: Record<string, LibraryPolicy> = {
@@ -66,23 +68,33 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
 // its parent's slug). Their rules are about visitor access, not a city card.
 export const academicPolicies: Record<string, LibraryPolicy> = {
   'dallas-college-richland-library': {
-    card: 'Open to the public, including El Centro per phone (its website says El Centro is excluded). Borrowing needs a TexShare card (2 items). Guest Wi-Fi available.',
+    card: 'Open to the public, including El Centro per phone (its website says El Centro is excluded). Borrowing needs a TexShare card (2 items).',
     rooms: 'Study rooms are for students only, with a student ID and 2-hour limit.',
+    access:
+      'No ID at entry. Guest Wi-Fi available. Printing needs a Dallas College ID, so visitors cannot print.',
   },
   'collin-college-plano-library': {
-    card: 'Open to the public. Collin County residents 16+ can get a free card (5 items). No guest Wi-Fi or computers.',
+    card: 'Open to the public. Collin County residents 16+ can get a free card (5 items).',
     rooms: 'Study rooms and computers are for students only; no reservations.',
+    access:
+      'No ID at entry. No guest Wi-Fi, computers or printing - bring your own device.',
   },
   'smu-fondren-library': {
     card: 'Guests welcome during public hours. Borrowing via TexShare, clergy or Friends membership ($30-35/year).',
     rooms: 'Study rooms are for SMU students, faculty and staff only.',
+    access:
+      'No ID during public hours; an SMU ID is needed after hours. Guest printing works through a paid PaperCut account.',
   },
   'ut-dallas-library': {
     card: 'Open to the community. Borrowing with a TexShare card and Texas ID (5 items, 21 days).',
     rooms: 'Study rooms are for enrolled students; a Comet Card is required.',
+    access:
+      'A physical government photo ID and sign-in are required to enter. Free scanning, no visitor printing. Visitors stay only until closing.',
   },
   'tcc-trinity-river-library': {
     card: 'Visitors welcome. Tarrant County residents 18+ can get a courtesy card (3 items); others need TexShare.',
     rooms: 'Students reserve study rooms with a TCC ID. Visitor use: ?',
+    access:
+      'No ID at entry. Visitors can print at Wēpa stations (account plus a $5 cash card).',
   },
 };

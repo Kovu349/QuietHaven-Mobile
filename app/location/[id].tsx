@@ -145,6 +145,27 @@ export default function LocationDetailsScreen() {
       ? `${city} Public Library`
       : 'Community access';
 
+  const policyRows: { icon: IconName; label: string; text: string }[] = [];
+  if (policy) {
+    policyRows.push({
+      icon: 'book',
+      label: 'Library card',
+      text: policy.card,
+    });
+    policyRows.push({
+      icon: 'users',
+      label: 'Meeting & study rooms',
+      text: policy.rooms,
+    });
+    if (policy.access) {
+      policyRows.push({
+        icon: 'pin',
+        label: 'Visiting',
+        text: policy.access,
+      });
+    }
+  }
+
   const shareLocation = async () => {
     try {
       await Share.share({
@@ -412,48 +433,40 @@ export default function LocationDetailsScreen() {
               { backgroundColor: theme.card, borderColor: theme.border },
             ]}
           >
-            <View style={styles.policyRow}>
-              <View
-                style={[
-                  styles.policyIcon,
-                  { backgroundColor: theme.brandSoft },
-                ]}
-              >
-                <Icon name="book" size={14} color={theme.brand} />
+            {policyRows.map((row, index) => (
+              <View key={row.label}>
+                {index > 0 && (
+                  <View
+                    style={[
+                      styles.policyDivider,
+                      { backgroundColor: theme.border },
+                    ]}
+                  />
+                )}
+                <View style={styles.policyRow}>
+                  <View
+                    style={[
+                      styles.policyIcon,
+                      { backgroundColor: theme.brandSoft },
+                    ]}
+                  >
+                    <Icon name={row.icon} size={14} color={theme.brand} />
+                  </View>
+                  <View style={styles.policyBody}>
+                    <Text
+                      style={[styles.policyLabel, { color: theme.text }]}
+                    >
+                      {row.label}
+                    </Text>
+                    <Text
+                      style={[styles.policyText, { color: theme.subtext }]}
+                    >
+                      {row.text}
+                    </Text>
+                  </View>
+                </View>
               </View>
-              <View style={styles.policyBody}>
-                <Text style={[styles.policyLabel, { color: theme.text }]}>
-                  Library card
-                </Text>
-                <Text style={[styles.policyText, { color: theme.subtext }]}>
-                  {policy.card}
-                </Text>
-              </View>
-            </View>
-            <View
-              style={[
-                styles.policyDivider,
-                { backgroundColor: theme.border },
-              ]}
-            />
-            <View style={styles.policyRow}>
-              <View
-                style={[
-                  styles.policyIcon,
-                  { backgroundColor: theme.brandSoft },
-                ]}
-              >
-                <Icon name="users" size={14} color={theme.brand} />
-              </View>
-              <View style={styles.policyBody}>
-                <Text style={[styles.policyLabel, { color: theme.text }]}>
-                  Meeting &amp; study rooms
-                </Text>
-                <Text style={[styles.policyText, { color: theme.subtext }]}>
-                  {policy.rooms}
-                </Text>
-              </View>
-            </View>
+            ))}
           </View>
           {(policy.card.includes('?') || policy.rooms.includes('?')) && (
             <Text style={[styles.dataNote, { color: theme.subtext }]}>
