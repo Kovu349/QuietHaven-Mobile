@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     maxHeight: '88%',
     ...Platform.select({
       // Match the app's centered phone-width column on the web.
-      web: { maxWidth: 520, alignSelf: 'center' },
+      web: { maxWidth: 440, alignSelf: 'center' },
     }),
   },
   grip: {

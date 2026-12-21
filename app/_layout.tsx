@@ -39,6 +39,12 @@ export default function RootLayout() {
     }
   }, [fontsLoaded]);
 
+  // On the web, put the phone-width column on a soft backdrop.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.body.style.backgroundColor = '#EFEFEC';
+  }, []);
+
   if (!fontsLoaded) return null;
 
   return (
@@ -69,8 +75,13 @@ const styles = StyleSheet.create({
       // desktop window.
       web: {
         width: '100%',
-        maxWidth: 520,
+        maxWidth: 440,
         marginHorizontal: 'auto',
+        backgroundColor: '#FFFFFF',
+        shadowColor: '#202A2E',
+        shadowOpacity: 0.16,
+        shadowRadius: 26,
+        shadowOffset: { width: 0, height: 10 },
       },
     }),
   },
