@@ -20,6 +20,7 @@ import { Sheet } from '../../components/Sheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
+import { libraryPolicies } from '../../data/libraryPolicies';
 import type { WeeklyHours } from '../../data/types';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
@@ -132,6 +133,8 @@ export default function LocationDetailsScreen() {
   const childLibraries = locations.filter(
     (item) => item.parentSlug === location.slug
   );
+  const policy =
+    location.category === 'Library' ? libraryPolicies[city] : null;
 
   const shareLocation = async () => {
     try {
@@ -383,6 +386,73 @@ export default function LocationDetailsScreen() {
           Reported by the venue or community. Not independently checked.
         </Text>
       </View>
+
+      {policy && (
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={[styles.sectionTitle, { color: theme.text }]}>
+              Card &amp; rooms
+            </Text>
+            <Text style={[styles.sectionCount, { color: theme.subtext }]}>
+              {city} Public Library
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.policyCard,
+              { backgroundColor: theme.card, borderColor: theme.border },
+            ]}
+          >
+            <View style={styles.policyRow}>
+              <View
+                style={[
+                  styles.policyIcon,
+                  { backgroundColor: theme.brandSoft },
+                ]}
+              >
+                <Icon name="book" size={14} color={theme.brand} />
+              </View>
+              <View style={styles.policyBody}>
+                <Text style={[styles.policyLabel, { color: theme.text }]}>
+                  Library card
+                </Text>
+                <Text style={[styles.policyText, { color: theme.subtext }]}>
+                  {policy.card}
+                </Text>
+              </View>
+            </View>
+            <View
+              style={[
+                styles.policyDivider,
+                { backgroundColor: theme.border },
+              ]}
+            />
+            <View style={styles.policyRow}>
+              <View
+                style={[
+                  styles.policyIcon,
+                  { backgroundColor: theme.brandSoft },
+                ]}
+              >
+                <Icon name="users" size={14} color={theme.brand} />
+              </View>
+              <View style={styles.policyBody}>
+                <Text style={[styles.policyLabel, { color: theme.text }]}>
+                  Meeting &amp; study rooms
+                </Text>
+                <Text style={[styles.policyText, { color: theme.subtext }]}>
+                  {policy.rooms}
+                </Text>
+              </View>
+            </View>
+          </View>
+          {(policy.card.includes('?') || policy.rooms.includes('?')) && (
+            <Text style={[styles.dataNote, { color: theme.subtext }]}>
+              ? means a detail isn&apos;t confirmed yet.
+            </Text>
+          )}
+        </View>
+      )}
 
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
@@ -1293,6 +1363,41 @@ const styles = StyleSheet.create({
     fontSize: 11.6,
     lineHeight: 16,
     marginTop: 2,
+  },
+  policyCard: {
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 13,
+  },
+  policyRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  policyIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  policyBody: {
+    flex: 1,
+    minWidth: 0,
+  },
+  policyLabel: {
+    fontFamily: Fonts.semibold,
+    fontSize: 13.2,
+  },
+  policyText: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16.5,
+    marginTop: 2,
+  },
+  policyDivider: {
+    height: 1,
+    marginVertical: 11,
+    marginLeft: 40,
   },
   amenities: {
     flexDirection: 'row',
