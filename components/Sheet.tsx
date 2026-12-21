@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Animated,
   Modal,
+  Platform,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
@@ -114,6 +115,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 10,
     maxHeight: '88%',
+    ...Platform.select({
+      // Match the app's centered phone-width column on the web.
+      web: { maxWidth: 520, alignSelf: 'center' },
+    }),
   },
   grip: {
     width: 38,
