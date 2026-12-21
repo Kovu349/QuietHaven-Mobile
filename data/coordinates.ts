@@ -38,7 +38,6 @@ export const coordinates: Record<
   '1418-coffee': { latitude: 33.01916, longitude: -96.69917 },
   'rosalind-coffee': { latitude: 32.91277, longitude: -96.63781 },
   'black-rock-coffee-bar': { latitude: 32.96297, longitude: -96.64567 },
-  'scooters-coffee': { latitude: 32.94356, longitude: -96.62189 },
   'mudleaf-coffee': { latitude: 33.03919, longitude: -96.75315 },
   'white-rock-coffee-lakewood': { latitude: 32.81263, longitude: -96.75467 },
   'lalaland-oak-lawn': { latitude: 32.81032, longitude: -96.80733 },

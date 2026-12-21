@@ -171,6 +171,9 @@ page, bringing the chain's DFW entries to six.
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
 
+Scooter's Coffee was removed on 2026-12-21: it is drive-thru-focused with no
+confirmed seating, so it is not a study space.
+
 ### Cafe Brazil
 
 Two of the chain's six locations were added from their official pages:
