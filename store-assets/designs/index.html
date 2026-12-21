@@ -138,6 +138,47 @@
   }
 
   .shot--text .wordmark { color: #fff; }
+
+  /* B-roll direction: a soft misty background (no photo available),
+     with the real app floating over it. */
+  .shot--broll {
+    position: relative;
+    padding-top: 250px;
+    background: #E9EDE6;
+  }
+
+  .broll-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1200px 900px at 18% 6%, rgba(255, 255, 255, .95), transparent 62%),
+      radial-gradient(900px 700px at 86% 18%, rgba(220, 232, 226, .95), transparent 60%),
+      radial-gradient(1300px 1100px at 50% 104%, rgba(36, 88, 74, .3), transparent 66%),
+      linear-gradient(180deg, #DCE8E2 0%, #F4F2EA 52%, #D9E4DD 100%);
+  }
+
+  .broll-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .broll-float {
+    position: relative;
+    z-index: 1;
+    width: 780px;
+    height: 1210px;
+    margin-top: 96px;
+    border-radius: 54px;
+    overflow: hidden;
+    flex: none;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, .5),
+      0 70px 120px rgba(20, 40, 34, .3);
+  }
+
+  .broll-float img { display: block; width: 780px; }
+
+  .shot--broll .wordmark { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -195,6 +236,20 @@
   <p>Appearance, feedback and the rest of QuietHaven in one place.</p>
   <div class="device">
     <img src="../original-screenshots/settings.png" alt="QuietHaven Settings screen">
+  </div>
+  <div class="wordmark">QuietHaven</div>
+</section>
+
+<!-- 6 · B-roll direction (soft background, floating UI) -->
+<section class="shot shot--broll" id="shot-6">
+  <div class="broll-bg"></div>
+  <div class="broll-copy">
+    <span class="eyebrow">DFW STUDY SPACES</span>
+    <h2>Study somewhere<br>quieter.</h2>
+    <p>52 spots with hours you can trust.</p>
+  </div>
+  <div class="broll-float">
+    <img src="../original-screenshots/discover.png" alt="QuietHaven Discover screen">
   </div>
   <div class="wordmark">QuietHaven</div>
 </section>
