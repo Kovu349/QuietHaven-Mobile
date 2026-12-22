@@ -233,7 +233,9 @@ export default function LocationDetailsScreen() {
         <TouchableOpacity
           accessibilityRole="button"
           accessibilityLabel="Back"
-          onPress={() => router.back()}
+          onPress={() =>
+            router.canGoBack() ? router.back() : router.replace('/')
+          }
           style={[
             styles.iconButton,
             {
