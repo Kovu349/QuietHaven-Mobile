@@ -19,7 +19,7 @@ import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
-import { distanceInMiles, formatDistance } from '../../lib/format';
+import { distanceInMiles, formatDistance, openStatus } from '../../lib/format';
 import type { Coordinates } from '../../lib/format';
 
 type Activity = {
@@ -150,25 +150,36 @@ export default function DiscoverScreen() {
 
   // Distance is only known for locations with coordinates; unknown ones
   // sort last instead of disappearing.
-  const listedLocations = filteredLocations
-    .map((location) => ({
-      location,
-      distance:
-        nearMe &&
-        userPosition &&
-        location.latitude != null &&
-        location.longitude != null
-          ? distanceInMiles(userPosition, {
-              latitude: location.latitude,
-              longitude: location.longitude,
-            })
-          : null,
-    }))
-    .sort((a, b) =>
-      // When Near me is on, closest first. Places without coordinates
-      // count as infinitely far and keep their original order at the end.
-      nearMe ? (a.distance ?? Infinity) - (b.distance ?? Infinity) : 0
-    );
+  const listedLocations = filteredLocations.map((location) => ({
+    location,
+    distance:
+      nearMe &&
+      userPosition &&
+      location.latitude != null &&
+      location.longitude != null
+        ? distanceInMiles(userPosition, {
+            latitude: location.latitude,
+            longitude: location.longitude,
+          })
+        : null,
+    status: openStatus(location.hours),
+  }));
+
+  // If everything is closed, show what opens soonest first.
+  const allClosed =
+    listedLocations.length > 0 &&
+    listedLocations.every(({ status }) => status !== null && !status.open);
+
+  listedLocations.sort((a, b) => {
+    if (nearMe) return (a.distance ?? Infinity) - (b.distance ?? Infinity);
+    if (allClosed) {
+      return (
+        (a.status?.opensInMinutes ?? Infinity) -
+        (b.status?.opensInMinutes ?? Infinity)
+      );
+    }
+    return 0;
+  });
 
   return (
     <ScrollView

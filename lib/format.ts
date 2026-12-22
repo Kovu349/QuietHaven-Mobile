@@ -73,11 +73,50 @@ const dayKeys = [
   'saturday',
 ] as const;
 
-export type OpenStatus = { open: boolean; label: string };
+export type OpenStatus = {
+  open: boolean;
+  label: string;
+  /** Minutes until it opens, when closed and the next opening is known. */
+  opensInMinutes?: number;
+};
+
+const timePattern =
+  /^(\d{1,2}):(\d{2}) (AM|PM)–(\d{1,2}):(\d{2}) (AM|PM)$/;
+
+type DayHours = { opens: number; closes: number } | 'closed' | '24h' | null;
+
+function parseDay(value: string | null | undefined): DayHours {
+  if (!value) return null;
+  if (value === 'Closed') return 'closed';
+  if (value === '24 hours') return '24h';
+
+  const match = value.match(timePattern);
+  if (!match) return null;
+
+  const toMinutes = (hour: string, minute: string, suffix: string) =>
+    ((Number(hour) % 12) + (suffix === 'PM' ? 12 : 0)) * 60 + Number(minute);
+
+  return {
+    opens: toMinutes(match[1], match[2], match[3]),
+    closes: toMinutes(match[4], match[5], match[6]),
+  };
+}
+
+/** 780 -> "1 PM", 810 -> "1:30 PM" */
+function minutesLabel(minutes: number) {
+  const hour24 = Math.floor(minutes / 60) % 24;
+  const minute = minutes % 60;
+  const suffix = hour24 >= 12 ? 'PM' : 'AM';
+  const hour = hour24 % 12 === 0 ? 12 : hour24 % 12;
+
+  return minute === 0
+    ? `${hour} ${suffix}`
+    : `${hour}:${String(minute).padStart(2, '0')} ${suffix}`;
+}
 
 /**
- * Works out whether a place is open right now from its weekly hours.
- * Returns null when today's hours are unknown.
+ * Works out whether a place is open right now from its weekly hours, and
+ * when it opens next if it is closed. Returns null when hours are unknown.
  */
 export function openStatus(
   hours: WeeklyHours,
@@ -85,52 +124,51 @@ export function openStatus(
 ): OpenStatus | null {
   if (!hours) return null;
 
-  const value = hours[dayKeys[now.getDay()]];
-  if (!value) return null;
-  if (value === 'Closed') return { open: false, label: 'Closed today' };
-  if (value === '24 hours') return { open: true, label: 'Open 24 hours' };
-
-  const match = value.match(
-    /^(\d{1,2}):(\d{2}) (AM|PM)–(\d{1,2}):(\d{2}) (AM|PM)$/
-  );
-  if (!match) return null;
-
-  const [, openHour, openMin, openSuffix, closeHour, closeMin, closeSuffix] =
-    match;
-
-  const toMinutes = (hour: string, minute: string, suffix: string) =>
-    ((Number(hour) % 12) + (suffix === 'PM' ? 12 : 0)) * 60 + Number(minute);
-  const short = (hour: string, minute: string, suffix: string) =>
-    minute === '00'
-      ? `${Number(hour)} ${suffix}`
-      : `${Number(hour)}:${minute} ${suffix}`;
-
-  const opens = toMinutes(openHour, openMin, openSuffix);
-  const closes = toMinutes(closeHour, closeMin, closeSuffix);
   const current = now.getHours() * 60 + now.getMinutes();
+  const today = parseDay(hours[dayKeys[now.getDay()]]);
 
-  // Some places close after midnight (e.g. 1 PM-2 AM), so the close time can
-  // be smaller than the open time.
-  const overnight = closes <= opens;
-  const isOpen = overnight
-    ? current >= opens || current < closes
-    : current >= opens && current < closes;
+  if (today === '24h') return { open: true, label: 'Open 24 hours' };
 
-  if (isOpen) {
-    return {
-      open: true,
-      label: `Open now · until ${short(closeHour, closeMin, closeSuffix)}`,
-    };
+  if (today && today !== 'closed') {
+    // Some places close after midnight (e.g. 1 PM-2 AM), so the close time
+    // can be smaller than the open time.
+    const overnight = today.closes <= today.opens;
+    const isOpen = overnight
+      ? current >= today.opens || current < today.closes
+      : current >= today.opens && current < today.closes;
+
+    if (isOpen) {
+      return {
+        open: true,
+        label: `Open now · until ${minutesLabel(today.closes)}`,
+      };
+    }
+
+    if (current < today.opens) {
+      return {
+        open: false,
+        label: `Closed · opens ${minutesLabel(today.opens)}`,
+        opensInMinutes: today.opens - current,
+      };
+    }
   }
 
-  const opensLater = overnight
-    ? current >= closes && current < opens
-    : current < opens;
+  // Closed for the rest of today: find the next day that opens.
+  for (let step = 1; step <= 7; step++) {
+    const day = parseDay(hours[dayKeys[(now.getDay() + step) % 7]]);
+    if (!day || day === 'closed') continue;
 
-  if (opensLater) {
+    const opens = day === '24h' ? 0 : day.opens;
+    const nextDay = dayKeys[(now.getDay() + step) % 7];
+    const when =
+      step === 1
+        ? 'tomorrow'
+        : nextDay.charAt(0).toUpperCase() + nextDay.slice(1);
+
     return {
       open: false,
-      label: `Closed · opens ${short(openHour, openMin, openSuffix)}`,
+      label: `Opens ${when} at ${minutesLabel(opens)}`,
+      opensInMinutes: step * 1440 + opens - current,
     };
   }
 
