@@ -79,4 +79,9 @@ export const coordinates: Record<
   'watauga-public-library': { latitude: 32.87553, longitude: -97.25509 },
   'coppell-public-library': { latitude: 32.97219, longitude: -96.98908 },
   'azle-memorial-library': { latitude: 32.89551, longitude: -97.54665 },
+  'cedar-hill-traphene-hickman-library': { latitude: 32.59505, longitude: -96.95 },
+  'desoto-public-library': { latitude: 32.60432, longitude: -96.85475 },
+  'grand-prairie-main-library': { latitude: 32.73754, longitude: -97.0174 },
+  'mansfield-public-library': { latitude: 32.56571, longitude: -97.12328 },
+  'duncanville-public-library': { latitude: 32.64859, longitude: -96.90747 },
 };
