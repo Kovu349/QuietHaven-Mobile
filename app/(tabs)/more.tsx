@@ -16,6 +16,7 @@ import { Icon, type IconName } from '../../components/Icon';
 import { ListingReportSheet } from '../../components/ListingReportSheet';
 import { Sheet } from '../../components/Sheet';
 import { Fonts } from '../../constants/Typography';
+import { termsOfUse } from '../../constants/Legal';
 import { useTheme } from '../../hooks/useTheme';
 import { useThemePreference } from '../../hooks/ThemeProvider';
 import { openSupportEmail } from '../../lib/email';
@@ -33,6 +34,7 @@ export default function MoreScreen() {
   const [verifyVisible, setVerifyVisible] = useState(false);
   const [suggestVisible, setSuggestVisible] = useState(false);
   const [listingVisible, setListingVisible] = useState(false);
+  const [termsVisible, setTermsVisible] = useState(false);
   const [suggestName, setSuggestName] = useState('');
   const [suggestAddress, setSuggestAddress] = useState('');
   const [suggestCategory, setSuggestCategory] =
@@ -214,6 +216,34 @@ export default function MoreScreen() {
           icon="info"
           label="About QuietHaven"
           onPress={() => setAboutVisible(true)}
+          theme={theme}
+        />
+      </View>
+
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>
+        Legal
+      </Text>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: theme.card,
+            borderColor: theme.border,
+          },
+        ]}
+      >
+        <ActionRow
+          icon="shield"
+          label="Privacy policy"
+          onPress={() => router.push('/privacy')}
+          theme={theme}
+        />
+        <Divider color={theme.border} />
+        <ActionRow
+          icon="book"
+          label="Terms of use"
+          onPress={() => setTermsVisible(true)}
           theme={theme}
         />
       </View>
@@ -454,6 +484,47 @@ export default function MoreScreen() {
         </TouchableOpacity>
       </Sheet>
 
+      <Sheet visible={termsVisible} onClose={() => setTermsVisible(false)}>
+        <View style={styles.modalHeader}>
+          <Text style={[styles.modalTitle, { color: theme.text }]}>
+            Terms of use
+          </Text>
+          <TouchableOpacity
+            accessibilityLabel="Close Terms of use"
+            onPress={() => setTermsVisible(false)}
+            style={styles.closeIconButton}
+          >
+            <Icon name="x" size={24} color={theme.subtext} />
+          </TouchableOpacity>
+        </View>
+
+        {termsOfUse.map((section, index) => (
+          <View key={index} style={styles.legalSection}>
+            {section.heading ? (
+              <Text
+                style={[styles.modalStrong, { color: theme.text }]}
+              >
+                {section.heading}
+              </Text>
+            ) : null}
+            {section.text ? (
+              <Text style={[styles.modalText, { color: theme.text }]}>
+                {section.text}
+              </Text>
+            ) : null}
+          </View>
+        ))}
+
+        <TouchableOpacity
+          style={[styles.closeButton, { backgroundColor: theme.brand }]}
+          onPress={() => setTermsVisible(false)}
+        >
+          <Text style={[styles.closeButtonText, { color: theme.onBrand }]}>
+            Close
+          </Text>
+        </TouchableOpacity>
+      </Sheet>
+
       <ListingReportSheet
         visible={listingVisible}
         onClose={() => setListingVisible(false)}
@@ -642,6 +713,9 @@ const styles = StyleSheet.create({
     fontSize: 13.8,
     lineHeight: 20.6,
     marginBottom: 12,
+  },
+  legalSection: {
+    marginBottom: 4,
   },
   versionText: {
     fontFamily: Fonts.body,
