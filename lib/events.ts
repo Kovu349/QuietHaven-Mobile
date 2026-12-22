@@ -28,6 +28,8 @@ async function isSelfExcluded() {
  * app_open should count visits, not reloads: one event per 30 minutes.
  */
 async function shouldLog(name: EventName) {
+  // Never count developer sessions (Expo Go, Metro, local dev server).
+  if (__DEV__) return false;
   if (await isSelfExcluded()) return false;
   if (name !== 'app_open') return true;
 
