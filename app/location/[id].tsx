@@ -414,6 +414,12 @@ export default function LocationDetailsScreen() {
         </View>
       )}
 
+      {location.hoursNote && (
+        <Text style={[styles.hoursNote, { color: theme.subtext }]}>
+          {location.hoursNote}
+        </Text>
+      )}
+
       <TouchableOpacity
         accessibilityRole="link"
         style={styles.linkRow}
@@ -1381,6 +1387,12 @@ const styles = StyleSheet.create({
   },
   hoursRowLast: {
     borderBottomWidth: 0,
+  },
+  hoursNote: {
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16.5,
+    marginTop: 7,
   },
   hoursDay: {
     fontFamily: Fonts.body,
