@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · Seating type mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* iPhone 12 mockup: exactly 390 x 844 of screen content. */
+  :root {
+    --teal: #2F6F5E;
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --mist: #EFEFEC;
+    --surface: #FFFFFF;
+    --sage: #DCE8E2;
+    --line: #E3E4DF;
+    --screen: #F7F6F2;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px;
+    background: var(--mist);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--surface);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 10px #101614, 0 24px 60px rgba(32, 42, 46, .18);
+    flex: none;
+  }
+
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 26px;
+    background: #101614;
+    border-radius: 0 0 18px 18px;
+    z-index: 5;
+  }
+
+  /* ---------- Detail screen behind the sheet ---------- */
+  .detail {
+    height: 100%;
+    padding: 14px 20px 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--screen);
+  }
+
+  .statusbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 6px 10px;
+  }
+
+  .back-row { display: flex; justify-content: space-between; margin: 4px 0 12px; }
+
+  .round {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 26px;
+    letter-spacing: -.5px;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .detail-meta { color: var(--slate); font-size: 12px; margin: 5px 0 4px; }
+  .detail-addr { color: var(--slate); font-size: 12px; display: flex; gap: 5px; align-items: center; }
+
+  .trust {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage);
+    color: var(--teal);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 9px;
+    margin: 12px 0 10px;
+    align-self: stretch;
+  }
+  .trust .verify { margin-left: auto; text-decoration: underline; font-size: 10.5px; }
+
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+  }
+  .btn--primary { flex: 1.4; background: var(--teal); color: #fff; }
+  .btn--secondary { flex: 1; background: var(--surface); border-color: var(--teal); color: var(--teal); }
+
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: -.1px;
+    margin: 16px 0 9px;
+  }
+  .section-title .count { font-size: 10.5px; color: var(--slate); font-weight: 500; }
+
+  .condition-card {
+    background: var(--surface);
+    border: 1px solid var(--sage);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .condition-empty { display: flex; align-items: center; gap: 9px; }
+  .perk-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    flex: none;
+  }
+  .condition-empty p { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 17px; }
+
+  /* ---------- Dim + bottom sheet ---------- */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 22, 20, .38);
+    z-index: 3;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 164px;
+    background: var(--surface);
+    border-radius: 26px 26px 0 0;
+    z-index: 4;
+    padding: 8px 18px 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -18px 40px rgba(16, 22, 20, .22);
+  }
+
+  .grabber {
+    width: 38px;
+    height: 5px;
+    border-radius: 999px;
+    background: #D8DAD4;
+    margin: 0 auto 12px;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2px;
+  }
+
+  .sheet-title {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.3px;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--mist);
+    color: var(--slate);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--slate);
+    margin: 4px 0 15px;
+  }
+  .location b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Question groups ---------- */
+  .group { margin-bottom: 15px; }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .group-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .group-label .optional { color: #97A19E; font-weight: 600; letter-spacing: .3px; }
+
+  .hint { font-size: 10.5px; color: var(--slate); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 11.8px;
+    font-weight: 500;
+    color: var(--ink);
+    background: #F7F8F6;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .chip--on {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .chip--multi-on {
+    background: var(--sage);
+    border-color: var(--teal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .check { font-size: 10px; font-weight: 700; }
+
+  .example-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: #F7F8F6;
+    border: 1px dashed #C9D6D0;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-top: 10px;
+  }
+  .example-tag {
+    flex: none;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--sage);
+    border-radius: 999px;
+    padding: 2px 6px;
+    margin-top: 1px;
+  }
+  .example-note p { margin: 0; font-size: 10.5px; line-height: 15px; color: var(--slate); }
+  .example-note b { color: var(--ink); font-weight: 600; }
+
+  .divider { height: 1px; background: var(--line); margin: 0 0 13px; }
+
+  /* ---------- Add details ---------- */
+  .details-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .details-toggle .plus { color: var(--teal); font-size: 13px; font-weight: 700; }
+  .details-toggle .chev { margin-left: auto; color: var(--slate); font-size: 12px; }
+  .details-sub { font-size: 10px; color: var(--slate); line-height: 14px; margin: 6px 2px 0; }
+
+  /* ---------- Footer ---------- */
+  .sheet-footer { margin-top: auto; padding: 14px 0 20px; }
+
+  .share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(47, 111, 94, .28);
+  }
+  .share .arrow { font-size: 16px; opacity: .9; }
+
+  .expiry { margin: 8px 0 0; text-align: center; font-size: 10px; color: var(--slate); }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+
+    <!-- Dimmed detail screen behind the sheet -->
+    <div class="detail">
+      <div class="statusbar"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+
+      <div class="back-row">
+        <span class="round">‹</span>
+        <span class="round">⤴</span>
+      </div>
+
+      <h1>1418 Coffee</h1>
+      <div class="detail-meta">Coffee Shop · Plano, TX</div>
+      <div class="detail-addr">📍 &nbsp;1418 K Ave, Plano, TX 75074</div>
+
+      <div class="trust">
+        🛡 Community-sourced details
+        <span class="verify">How we verify ↗</span>
+      </div>
+
+      <div class="actions">
+        <span class="btn btn--primary">📍 Directions</span>
+        <span class="btn btn--secondary">🔖 Save</span>
+      </div>
+
+      <div class="section-title">Right now <span class="count">Community reports</span></div>
+      <div class="condition-card">
+        <div class="condition-empty">
+          <div class="perk-icon">👥</div>
+          <p>No recent reports. Conditions are unknown.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Report conditions sheet -->
+    <div class="sheet">
+      <div class="grabber"></div>
+
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow">Report conditions</div>
+          <h2 class="sheet-title">What's it like right now?</h2>
+        </div>
+        <span class="close">✕</span>
+      </div>
+
+      <div class="location">📍 <b>1418 Coffee</b> · Plano, TX</div>
+
+      <!-- Noise -->
+      <div class="group">
+        <div class="group-head"><span class="group-label">Noise</span></div>
+        <div class="chips">
+          <span class="chip">Quiet</span>
+          <span class="chip chip--on">Moderate</span>
+          <span class="chip">Loud</span>
+        </div>
+      </div>
+
+      <!-- Crowd -->
+      <div class="group">
+        <div class="group-head"><span class="group-label">Crowd</span></div>
+        <div class="chips">
+          <span class="chip">Empty</span>
+          <span class="chip chip--on">Light</span>
+          <span class="chip">Busy</span>
+          <span class="chip">Packed</span>
+        </div>
+      </div>
+
+      <!-- Seating -->
+      <div class="group">
+        <div class="group-head"><span class="group-label">Seating</span></div>
+        <div class="chips">
+          <span class="chip">Plenty</span>
+          <span class="chip chip--on">Limited</span>
+          <span class="chip">None</span>
+        </div>
+      </div>
+
+      <!-- NEW: Seating type (multi-select) -->
+      <div class="group">
+        <div class="group-head">
+          <span class="group-label">Seating type <span class="optional">· Optional</span></span>
+          <span class="hint">Pick all that apply</span>
+        </div>
+        <div class="chips">
+          <span class="chip chip--multi-on"><span class="check">✓</span> Tables</span>
+          <span class="chip chip--multi-on"><span class="check">✓</span> Couches</span>
+          <span class="chip">Bar stools</span>
+          <span class="chip">Outdoor</span>
+          <span class="chip">Standing desks</span>
+        </div>
+
+        <div class="example-note">
+          <span class="example-tag">Example</span>
+          <p>At 1418 people report <b>comfy chairs and couches</b> with small tables, a small barstool area, and few real tables.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Shortened add details -->
+      <div class="details-toggle">
+        <span class="plus">＋</span>
+        Add details (optional)
+        <span class="chev">⌄</span>
+      </div>
+      <p class="details-sub">Outlets, Wi-Fi, parking, a note... only if you want.</p>
+
+      <div class="sheet-footer">
+        <div class="share">Share report <span class="arrow">→</span></div>
+        <p class="expiry">Reports expire after 3 hours · No account needed</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

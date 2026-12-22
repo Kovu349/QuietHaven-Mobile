@@ -243,3 +243,13 @@ other three keep "?".
   pages do not mention parking or computers (checked by searching each page).
   They stay unknown rather than being guessed.
 
+
+## 2026-12-22: seating types
+
+Checked every coffee shop's official site for seating types. Only four confirm anything:
+- Mudleaf (Mudroom): a 14-foot table, 3 bar seats, a couch and two chairs.
+- White Rock Coffee - Lake Highlands: patio.
+- Cafe Brazil - Richardson: outdoor patio.
+- Arwa Yemeni Coffee - Richardson: outdoor courtyard.
+
+The other shops publish address and hours but no interior detail, which is why the report sheet is getting an optional seating-type field.
