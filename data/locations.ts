@@ -2329,6 +2329,9 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote:
+      'Holidays: Dec 21-23 and 28-31 open 9-5; closed Dec 24-25 and Jan 1; Jan 4-7 open 9-5.',
+    temporaryNoteUntil: '2027-01-08',
     sourceUrl: 'https://benbrooklibrary.org/branch/benbrook-public-library',
   },
   {
@@ -2359,6 +2362,9 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote:
+      'Holidays: Dec 23 closes at noon; closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+    temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://bedfordlibrary.org/hours-location',
   },
   {
@@ -2387,6 +2393,8 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote: 'Holidays: closed Dec 24-26 and Jan 1-2.',
+    temporaryNoteUntil: '2027-01-03',
     sourceUrl: 'https://lakeworthtx.org/library',
   },
   {
@@ -2473,6 +2481,9 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote:
+      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+    temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://coppelltx.gov/341/Hours-and-Location',
   },
   {
@@ -2501,6 +2512,9 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote:
+      'Holidays: closed Dec 24-26 and Jan 1; Dec 31 closes at 6 PM.',
+    temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://www.cityofazle.org/203/Library',
   },
   {

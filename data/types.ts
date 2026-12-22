@@ -52,6 +52,10 @@ export type Location = {
   noiseLevel: NoiseLevel;
   notes?: string;
   hoursNote?: string;
+  /** Short-lived notice, e.g. a holiday closure. Hidden after the date. */
+  temporaryNote?: string;
+  /** ISO date (YYYY-MM-DD) after which the temporary note is hidden. */
+  temporaryNoteUntil?: string;
   lastVerified: string | null;
   verifiedBy: VerifiedBy;
   verifiedFields?: VerifiedField[];

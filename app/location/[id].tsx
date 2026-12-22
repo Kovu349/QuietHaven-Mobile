@@ -191,6 +191,13 @@ export default function LocationDetailsScreen() {
     }
   }
 
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const temporaryNote =
+    location.temporaryNote &&
+    (!location.temporaryNoteUntil || location.temporaryNoteUntil >= todayIso)
+      ? location.temporaryNote
+      : null;
+
   const shareLocation = async () => {
     try {
       await Share.share({
@@ -383,6 +390,20 @@ export default function LocationDetailsScreen() {
           theme={theme}
         />
       </View>
+
+      {temporaryNote && (
+        <View
+          style={[
+            styles.tempNote,
+            { backgroundColor: theme.amberSoft, borderColor: theme.amber },
+          ]}
+        >
+          <Icon name="clock" size={13} color={theme.amber} />
+          <Text style={[styles.tempNoteText, { color: theme.amber }]}>
+            {temporaryNote}
+          </Text>
+        </View>
+      )}
 
       {hours && (
         <View
@@ -1393,6 +1414,21 @@ const styles = StyleSheet.create({
     fontSize: 11.6,
     lineHeight: 16.5,
     marginTop: 7,
+  },
+  tempNote: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 11,
+    marginBottom: 10,
+  },
+  tempNoteText: {
+    flex: 1,
+    fontFamily: Fonts.body,
+    fontSize: 11.6,
+    lineHeight: 16.5,
   },
   hoursDay: {
     fontFamily: Fonts.body,

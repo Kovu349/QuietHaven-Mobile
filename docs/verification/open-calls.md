@@ -17,8 +17,8 @@ Live-data checks that still need a phone call. Update the status after each call
 | Cozby Library (Coppell) | 972-304-3655 | weekly hours (city pages disagree), non-resident fee | Not called |
 | Benbrook Public Library | from its site | non-resident card fee | Not called |
 | Mary Lou Reddick Library (Lake Worth) | from its site | non-resident card / TexShare | Not called |
-| Keller Public Library | from its site | non-resident fee | Not called |
-| Watauga Public Library | from its site | non-resident fee | Not called |
+| Keller Public Library | from its site | non-resident fee, holiday hours | Not called |
+| Watauga Public Library | from its site | non-resident fee, holiday hours | Not called |
 | Azle Memorial Library | from its site | non-resident fee | Not called |
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
