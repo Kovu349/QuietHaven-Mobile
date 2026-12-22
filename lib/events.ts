@@ -6,22 +6,30 @@ import { getSupabase } from './supabase';
 export type EventName = 'app_open' | 'location_view' | 'near_me';
 
 const LAST_OPEN_KEY = 'quiethaven.lastAppOpen';
+const SELF_KEY = 'quiethaven.selfExcluded';
 const SESSION_MINUTES = 30;
 
 /**
+ * Lets the developer ignore their own visits. Opening any page once with
+ * ?self=1 remembers it in this browser, so the normal URL is excluded too.
+ */
+async function isSelfExcluded() {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+
+  if (window.location.search.includes('self=1')) {
+    await AsyncStorage.setItem(SELF_KEY, '1');
+    return true;
+  }
+
+  return (await AsyncStorage.getItem(SELF_KEY)) === '1';
+}
+
+/**
  * app_open should count visits, not reloads: one event per 30 minutes.
- * Testing from your own browser can be excluded with ?self=1 in the URL.
  */
 async function shouldLog(name: EventName) {
+  if (await isSelfExcluded()) return false;
   if (name !== 'app_open') return true;
-
-  if (
-    Platform.OS === 'web' &&
-    typeof window !== 'undefined' &&
-    window.location.search.includes('self=1')
-  ) {
-    return false;
-  }
 
   const last = Number(await AsyncStorage.getItem(LAST_OPEN_KEY)) || 0;
   return Date.now() - last > SESSION_MINUTES * 60 * 1000;
