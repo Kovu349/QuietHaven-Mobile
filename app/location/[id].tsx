@@ -27,6 +27,7 @@ import {
 import type { WeeklyHours } from '../../data/types';
 import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
+import { logEvent } from '../../lib/events';
 import {
   cityFromAddress,
   formatCheckedDate,
@@ -114,6 +115,11 @@ export default function LocationDetailsScreen() {
       active = false;
     };
   }, [location, conditionsRefresh]);
+
+  // Count location views (anonymous, no personal data).
+  useEffect(() => {
+    if (location) logEvent('location_view', location.slug);
+  }, [location]);
 
   if (!location) {
     return (
