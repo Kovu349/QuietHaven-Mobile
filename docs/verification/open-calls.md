@@ -12,7 +12,14 @@ Live-data checks that still need a phone call. Update the status after each call
 | Denton Public Library | (940) 349-8752 | study-room rules, meeting-room fees/card | Only holiday info reached; call again |
 | Miao Boba (Carrollton) | via Google Maps | opening time (closes 2 AM per their Instagram) | Not called |
 | Haraz Coffee House (Plano/Irving) | via Google Maps | weekly hours (official site lists none) | Not called |
-| Arwa Coffee (Richardson/Frisco/Arlington) | via Google Maps | weekly hours (official site lists none) | Not called |
+| Arwa Coffee (Richardson/Frisco/Arlington) | via Google Maps | weekly hours (official site lists none) | Done - hours + outlets confirmed |
+| Bedford Public Library | 817-952-2350 | Tuesday opening (9 vs 10 AM), non-resident fee | Not called |
+| Cozby Library (Coppell) | 972-304-3655 | weekly hours (city pages disagree), non-resident fee | Not called |
+| Benbrook Public Library | from its site | non-resident card fee | Not called |
+| Mary Lou Reddick Library (Lake Worth) | from its site | non-resident card / TexShare | Not called |
+| Keller Public Library | from its site | non-resident fee | Not called |
+| Watauga Public Library | from its site | non-resident fee | Not called |
+| Azle Memorial Library | from its site | non-resident fee | Not called |
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Done 2026-12-21 (all branches have lots) |
@@ -21,3 +28,4 @@ Live-data checks that still need a phone call. Update the status after each call
 
 - Denton (2026-12-21): all branches close at 6 PM Dec 23 and Dec 31, are closed Dec 24-25 and Jan 1, and resume regular hours Dec 26 and Jan 2. Not added to the app because it is temporary; the room questions are still open.
 - TCC Trinity River is closed for winter break, so its room question waits until January.
+- Holiday hours for the seven mid-cities libraries (Dec 2026-Jan 2027) were shared but not added to the app, because they are temporary.
