@@ -19,17 +19,26 @@ type ListingReportSheetProps = {
   /** Set when reporting one specific listing; omitted in Settings. */
   locationName?: string;
   address?: string;
+  /** Overrides so the same sheet can collect other kinds of report. */
+  title?: string;
+  subject?: string;
+  intro?: string;
+  placeholder?: string;
 };
 
 /**
- * Collects a wrong-listing report in a sheet, then hands it to the
- * device's mail app addressed to QuietHaven support.
+ * Collects a report in a sheet, then hands it to the device's mail app
+ * addressed to QuietHaven support.
  */
 export function ListingReportSheet({
   visible,
   onClose,
   locationName,
   address,
+  title = 'Report a wrong listing',
+  subject,
+  intro,
+  placeholder,
 }: ListingReportSheetProps) {
   const theme = useTheme();
   const [text, setText] = useState('');
@@ -44,9 +53,11 @@ export function ListingReportSheet({
   const send = () => {
     if (!canSend) return;
 
-    const subject = locationName
-      ? `QuietHaven listing report: ${locationName}`
-      : 'QuietHaven listing report';
+    const mailSubject =
+      subject ??
+      (locationName
+        ? `QuietHaven listing report: ${locationName}`
+        : 'QuietHaven listing report');
 
     const lines = [
       locationName ? `Listing: ${locationName}` : 'Which listing is wrong?',
@@ -55,7 +66,7 @@ export function ListingReportSheet({
       text.trim(),
     ];
 
-    openSupportEmail(subject, lines.join('\n'));
+    openSupportEmail(mailSubject, lines.join('\n'));
     close();
   };
 
@@ -63,7 +74,7 @@ export function ListingReportSheet({
     <Sheet visible={visible} onClose={close}>
       <View style={styles.header}>
         <Text style={[styles.title, { color: theme.text }]}>
-          Report a wrong listing
+          {title}
         </Text>
         <TouchableOpacity
           accessibilityLabel="Close listing report"
@@ -74,17 +85,19 @@ export function ListingReportSheet({
         </TouchableOpacity>
       </View>
       <Text style={[styles.sub, { color: theme.subtext }]}>
-        {locationName
-          ? `Tell us what looks off at ${locationName}. We review every report.`
-          : 'Tell us which listing is wrong and what looks off. We review every report.'}
+        {intro ??
+          (locationName
+            ? `Tell us what looks off at ${locationName}. We review every report.`
+            : 'Tell us which listing is wrong and what looks off. We review every report.')}
       </Text>
       <TextInput
         value={text}
         onChangeText={setText}
         placeholder={
-          locationName
+          placeholder ??
+          (locationName
             ? 'e.g. The hours are wrong, or this place has closed.'
-            : 'e.g. Which place, and what looks wrong?'
+            : 'e.g. Which place, and what looks wrong?')
         }
         placeholderTextColor={theme.subtext}
         multiline

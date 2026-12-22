@@ -93,6 +93,7 @@ export default function LocationDetailsScreen() {
   const { isSaved, toggleSaved } = useSavedLocations();
   const [conditionsVisible, setConditionsVisible] = useState(false);
   const [listingVisible, setListingVisible] = useState(false);
+  const [communityVisible, setCommunityVisible] = useState(false);
   const [conditions, setConditions] =
     useState<LocationConditions | null>(null);
   const [conditionsRefresh, setConditionsRefresh] = useState(0);
@@ -760,6 +761,35 @@ export default function LocationDetailsScreen() {
             color={theme.subtext}
           />
         </TouchableOpacity>
+        <TouchableOpacity
+          accessibilityRole="button"
+          style={[
+            styles.reportRow,
+            styles.reportRowNext,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            },
+          ]}
+          onPress={() => setCommunityVisible(true)}
+        >
+          <View
+            style={[
+              styles.reportIcon,
+              { backgroundColor: theme.brandSoft },
+            ]}
+          >
+            <Icon name="users" size={16} color={theme.brand} />
+          </View>
+          <Text style={[styles.reportText, { color: theme.text }]}>
+            Report community content
+          </Text>
+          <Icon
+            name="chevronRight"
+            size={15}
+            color={theme.subtext}
+          />
+        </TouchableOpacity>
       </View>
 
       <ConditionsSheet
@@ -776,6 +806,15 @@ export default function LocationDetailsScreen() {
         onClose={() => setListingVisible(false)}
         locationName={location.name}
         address={location.address}
+      />
+      <ListingReportSheet
+        visible={communityVisible}
+        onClose={() => setCommunityVisible(false)}
+        locationName={location.name}
+        title="Report community content"
+        subject={`QuietHaven community report: ${location.name}`}
+        intro="Does something in the community reports look offensive, spammy or wrong? Tell us and we review every report."
+        placeholder="e.g. An offensive note, spam, or a report that looks wrong."
       />
     </ScrollView>
   );
@@ -1475,6 +1514,9 @@ const styles = StyleSheet.create({
     fontSize: 11.6,
     lineHeight: 16,
     marginTop: 2,
+  },
+  reportRowNext: {
+    marginTop: 8,
   },
   policyCard: {
     borderWidth: 1,
