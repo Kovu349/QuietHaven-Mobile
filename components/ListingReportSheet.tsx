@@ -130,6 +130,9 @@ export function ListingReportSheet({
           Send report
         </Text>
       </TouchableOpacity>
+      <Text style={[styles.note, { color: theme.subtext }]}>
+        By reporting you agree to the terms of use.
+      </Text>
     </Sheet>
   );
 }
@@ -175,5 +178,12 @@ const styles = StyleSheet.create({
   primaryText: {
     fontFamily: Fonts.bold,
     fontSize: 14.3,
+  },
+  note: {
+    fontFamily: Fonts.body,
+    fontSize: 10.5,
+    lineHeight: 15,
+    textAlign: 'center',
+    marginTop: 10,
   },
 });
