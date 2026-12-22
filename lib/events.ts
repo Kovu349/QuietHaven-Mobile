@@ -1,6 +1,6 @@
 import { getSupabase } from './supabase';
 
-export type EventName = 'app_open' | 'location_view';
+export type EventName = 'app_open' | 'location_view' | 'near_me';
 
 /**
  * Records a simple usage event. It carries no personal data - just the

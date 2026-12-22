@@ -21,6 +21,7 @@ import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
 import { distanceInMiles, formatDistance, openStatus } from '../../lib/format';
 import type { Coordinates } from '../../lib/format';
+import { logEvent } from '../../lib/events';
 
 type Activity = {
   key: string;
@@ -120,6 +121,7 @@ export default function DiscoverScreen() {
         longitude: position.coords.longitude,
       });
       setNearMe(true);
+      logEvent('near_me');
     } catch {
       setNearMeError('Could not get your location. Try again.');
     } finally {
