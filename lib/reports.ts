@@ -9,6 +9,7 @@ export type ConditionReportInput = {
   outletsWorking?: boolean | null;
   parkingAvailable?: boolean | null;
   computersAvailable?: boolean | null;
+  seatingTypes?: string[] | null;
   note?: string;
 };
 
@@ -23,6 +24,7 @@ export type LocationConditions = {
   outlets_working: boolean | null;
   parking_available: boolean | null;
   computers_available: boolean | null;
+  seating_types: string[] | null;
 };
 
 const notConfigured = () =>
@@ -67,6 +69,9 @@ export async function submitConditionReport(
   }
   if (input.computersAvailable != null) {
     payload.computers_available = input.computersAvailable;
+  }
+  if (input.seatingTypes?.length) {
+    payload.seating_types = input.seatingTypes;
   }
 
   const { data, error } = await supabase

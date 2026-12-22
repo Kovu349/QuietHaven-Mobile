@@ -65,6 +65,17 @@ function todayHours(hours: WeeklyHours) {
   return hours[dayKeys[new Date().getDay()]];
 }
 
+const seatingTypeOptions = [
+  { key: 'tables', label: 'Tables' },
+  { key: 'couches', label: 'Couches' },
+  { key: 'bar', label: 'Bar stools' },
+  { key: 'outdoor', label: 'Outdoor' },
+  { key: 'standing', label: 'Standing desks' },
+] as const;
+
+const seatingTypeLabel = (key: string) =>
+  seatingTypeOptions.find((option) => option.key === key)?.label ?? key;
+
 const days = [
   ['monday', 'Monday'],
   ['tuesday', 'Tuesday'],
@@ -552,6 +563,13 @@ export default function LocationDetailsScreen() {
                     label={`Computers: ${conditions.computers_available ? 'Available' : 'Not available'}`}
                   />
                 )}
+                {conditions.seating_types &&
+                  conditions.seating_types.length > 0 && (
+                    <ConditionChip
+                      icon="seat"
+                      label={`Seats: ${conditions.seating_types.map(seatingTypeLabel).join(', ')}`}
+                    />
+                  )}
               </View>
               <View style={styles.conditionMeta}>
                 <Icon name="clock" size={11} color={theme.subtext} />
@@ -883,6 +901,7 @@ function ConditionsSheet({
   const [outlets, setOutlets] = useState<string | null>(null);
   const [parking, setParking] = useState<string | null>(null);
   const [computers, setComputers] = useState<string | null>(null);
+  const [seatingTypes, setSeatingTypes] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -896,12 +915,20 @@ function ConditionsSheet({
     setOutlets(null);
     setParking(null);
     setComputers(null);
+    setSeatingTypes([]);
     setNote('');
     onClose();
   };
 
   const canShare = Boolean(
-    noise || crowd || seating || wifi || outlets || parking || computers
+    noise ||
+      crowd ||
+      seating ||
+      wifi ||
+      outlets ||
+      parking ||
+      computers ||
+      seatingTypes.length > 0
   );
 
   const share = async () => {
@@ -936,6 +963,7 @@ function ConditionsSheet({
             : computers === 'Not available'
               ? false
               : null,
+        seatingTypes,
         note,
       });
 
@@ -988,6 +1016,53 @@ function ConditionsSheet({
         value={seating}
         onChange={setSeating}
       />
+
+      <View style={styles.optionGroup}>
+        <View style={styles.seatingTypeHeader}>
+          <Text style={[styles.optionLabel, { color: theme.subtext }]}>
+            SEATING TYPE (OPTIONAL)
+          </Text>
+          <Text style={[styles.seatingTypeHint, { color: theme.subtext }]}>
+            Pick all that apply
+          </Text>
+        </View>
+        <View style={styles.optionRow}>
+          {seatingTypeOptions.map(({ key, label }) => {
+            const active = seatingTypes.includes(key);
+
+            return (
+              <TouchableOpacity
+                key={key}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                onPress={() =>
+                  setSeatingTypes((current) =>
+                    current.includes(key)
+                      ? current.filter((item) => item !== key)
+                      : [...current, key]
+                  )
+                }
+                style={[
+                  styles.option,
+                  {
+                    backgroundColor: active ? theme.brand : theme.card,
+                    borderColor: active ? theme.brand : theme.border,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.optionText,
+                    { color: active ? theme.onBrand : theme.text },
+                  ]}
+                >
+                  {active ? `✓ ${label}` : label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
 
       <TouchableOpacity
         accessibilityRole="button"
@@ -1521,6 +1596,16 @@ const styles = StyleSheet.create({
   optionText: {
     fontFamily: Fonts.semibold,
     fontSize: 13.2,
+  },
+  seatingTypeHeader: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    marginBottom: 7,
+  },
+  seatingTypeHint: {
+    fontFamily: Fonts.body,
+    fontSize: 10.5,
   },
   detailsToggle: {
     flexDirection: 'row',
