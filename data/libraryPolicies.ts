@@ -118,7 +118,8 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     food: 'Covered drinks and packaged snacks are fine, including in study rooms. No alcohol or tobacco.',
   },
   'Lake Worth': {
-    card: "Free for Lake Worth residents with a driver's license. Non-resident cards: ?",
+    card: "Free for Lake Worth residents with a driver's license. Non-resident cards: staff said they are not issued.",
+    food: 'No food or drink rules (per staff).',
   },
 };
 

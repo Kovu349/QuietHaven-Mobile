@@ -2384,10 +2384,12 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: null, seating: true,
-      studyRooms: true, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: true, seating: true,
+      studyRooms: true, parking: null, computers: true,
     },
     noiseLevel: null,
+    notes:
+      'Staff said there are no food or drink rules, and that non-resident cards are not issued. Parking is unconfirmed.',
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
