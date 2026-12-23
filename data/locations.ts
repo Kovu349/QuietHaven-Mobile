@@ -2324,7 +2324,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: true, restrooms: true, seating: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
@@ -2425,6 +2425,9 @@ const baseLocations: Location[] = [
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote:
+      'New Year: closed Jan 1; Dec 31 follows regular Thursday hours (an early close is possible).',
+    temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://www.cityofkeller.com/library',
   },
   {
