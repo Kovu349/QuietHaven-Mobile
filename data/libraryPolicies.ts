@@ -95,6 +95,11 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     rooms:
       'Two 1-person study booths, two small rooms (up to 3) and a conference room (up to 8).',
   },
+  Benbrook: {
+    card: 'Free for Benbrook residents (76126). Non-residents can get a card, and MetroShare partner cards work here. Fort Worth residents need a TexShare card.',
+    rooms:
+      'Small study room (1-4) and three 1-person booths, 1-2 hours, bookable up to 2 days ahead. Meeting room for nonprofit public events.',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
