@@ -2385,11 +2385,11 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true, outlets: null, restrooms: true, seating: true,
-      studyRooms: true, parking: null, computers: true,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     notes:
-      'Staff said there are no food or drink rules, and that non-resident cards are not issued. Parking is unconfirmed.',
+      'Staff said there are no food or drink rules, and that non-resident cards are not issued.',
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],

@@ -73,6 +73,9 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     food: 'Drinks must be covered; food only in designated areas.',
   },
   Coppell: {
+    card: 'Non-resident card $20 for 6 months or $40 for a year.',
+    rooms:
+      'Reserve meeting rooms online at least 6 days ahead; a card is required and the room still needs approval. Small rooms 14+, large rooms 18+, and large rooms are for nonprofits only.',
     food: 'Snacks and water are allowed - wipe up any moisture before you leave.',
   },
   Azle: {
