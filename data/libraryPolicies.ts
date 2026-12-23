@@ -105,6 +105,9 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     rooms:
       'Book with your library card on MyLIBRO (or ask staff), up to 2 weeks ahead: 8 rooms for 5-8 people. No fee listed; limits vary from 1 to 2 hours.',
   },
+  Duncanville: {
+    card: 'Free for Duncanville, Cedar Hill, DeSoto and Lancaster residents and TexShare holders; $35/year for others (first card per household).',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
