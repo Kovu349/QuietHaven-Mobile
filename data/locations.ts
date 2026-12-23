@@ -2535,7 +2535,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true, outlets: null, restrooms: true, seating: true,
-      studyRooms: true, parking: true, computers: null,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     notes: 'Formerly the Zula B. Wylie Public Library; moved to Pioneer Trail.',

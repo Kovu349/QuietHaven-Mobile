@@ -100,6 +100,11 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     rooms:
       'Small study room (1-4) and three 1-person booths, 1-2 hours, bookable up to 2 days ahead. Meeting room for nonprofit public events.',
   },
+  'Cedar Hill': {
+    card: 'Free for Texas residents with proof of address (ID or recent bill within 6 months). Out-of-state fees: ?',
+    rooms:
+      'Book with your library card on MyLIBRO (or ask staff), up to 2 weeks ahead: 8 rooms for 5-8 people. No fee listed; limits vary from 1 to 2 hours.',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
