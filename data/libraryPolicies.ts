@@ -90,6 +90,11 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   'Grand Prairie': {
     card: 'Free cards for any US resident with government ID. Non-Grand Prairie residents cannot check out some extras (MiFis, kits, Hoopla).',
   },
+  Mansfield: {
+    card: 'Free for anyone 17+ with ID. Non-residents get a Mansfield card with restricted access to partner libraries; separate Arlington and Kennedale non-resident cards exist.',
+    rooms:
+      'Two 1-person study booths, two small rooms (up to 3) and a conference room (up to 8).',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses

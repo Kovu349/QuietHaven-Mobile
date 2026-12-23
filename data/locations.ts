@@ -2620,7 +2620,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: true, seating: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
