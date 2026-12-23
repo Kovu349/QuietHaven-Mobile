@@ -113,6 +113,13 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     rooms:
       'Two reservable study rooms (up to 2 hours a day) plus first-come single booths.',
   },
+  Watauga: {
+    card: 'Non-resident card $25/year, usable at all MetroShare libraries. Free for MetroShare partner cities and Bedford, Hurst and North Richland Hills.',
+    food: 'Covered drinks and packaged snacks are fine, including in study rooms. No alcohol or tobacco.',
+  },
+  'Lake Worth': {
+    card: "Free for Lake Worth residents with a driver's license. Non-resident cards: ?",
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses

@@ -2384,8 +2384,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: null, seating: true,
+      studyRooms: true, parking: null, computers: null,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2442,8 +2442,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: true, seating: true,
-      studyRooms: null, parking: true, computers: null,
+      wifi: true, outlets: null, restrooms: true, seating: true,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
