@@ -2322,8 +2322,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: null, outlets: null, restrooms: true, seating: null,
+      studyRooms: null, parking: true, computers: null,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2353,8 +2353,8 @@ const baseLocations: Location[] = [
       sunday: '1:00 PM–5:00 PM',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: true, restrooms: true, seating: true,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     notes:
@@ -2416,8 +2416,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: null, outlets: null, restrooms: true, seating: true,
+      studyRooms: null, parking: true, computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2444,8 +2444,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: null, outlets: null, restrooms: true, seating: true,
+      studyRooms: null, parking: true, computers: null,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2472,8 +2472,8 @@ const baseLocations: Location[] = [
       sunday: '12:00 PM–5:00 PM',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: true, restrooms: true, seating: true,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     notes:
@@ -2505,8 +2505,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: null, seating: true,
+      studyRooms: null, parking: null, computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2536,8 +2536,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: true, seating: true,
+      studyRooms: true, parking: true, computers: null,
     },
     noiseLevel: null,
     notes: 'Formerly the Zula B. Wylie Public Library; moved to Pioneer Trail.',
@@ -2565,8 +2565,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: null, seating: true,
+      studyRooms: null, parking: true, computers: null,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2593,7 +2593,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
+      wifi: null, outlets: null, restrooms: null, seating: true,
       studyRooms: null, parking: null, computers: null,
     },
     noiseLevel: null,
@@ -2622,8 +2622,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: null, outlets: null, restrooms: true, seating: true,
+      studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
     notes: 'City pages disagree on hours - call 817-728-3690 before you go.',
@@ -2651,10 +2651,11 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: null,
-      studyRooms: null, parking: null, computers: null,
+      wifi: null, outlets: null, restrooms: null, seating: true,
+      studyRooms: null, parking: true, computers: null,
     },
     noiseLevel: null,
+    notes: 'No food or drink allowed inside (per entrance signage).',
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
