@@ -117,6 +117,7 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Non-resident card $25/family/year ($12.50 for seniors 62+). MetroShare partner cards work free; TexShare gets a limited-access card.',
     rooms:
       'Two reservable study rooms (up to 2 hours a day) plus first-come single booths.',
+    food: 'Covered drinks and snacks are fine if you are careful.',
   },
   Watauga: {
     card: 'Non-resident card $25/year, usable at all MetroShare libraries. Free for MetroShare partner cities and Bedford, Hurst and North Richland Hills.',

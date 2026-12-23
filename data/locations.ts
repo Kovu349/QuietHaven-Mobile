@@ -2324,7 +2324,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: true, seating: true,
+      wifi: null, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
@@ -2446,10 +2446,12 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: true, seating: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
+    notes:
+      'Outlets are on the pillars, some walls and at the computers; tables are on wheels for events.',
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2567,7 +2569,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: true, seating: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
