@@ -73,7 +73,7 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Group study rooms are available for library patrons.',
+    notes: 'Group study rooms are available for library patrons; a library card is required.',
     lastVerified: '2026-12-14',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -108,7 +108,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Includes group study rooms available for collaborative study sessions.',
+      'Includes group study rooms available for collaborative study sessions; a library card is required.',
     lastVerified: '2026-12-14',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
