@@ -2357,8 +2357,6 @@ const baseLocations: Location[] = [
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
-    notes:
-      'Tuesday opening shows 9 AM on the library page and 10 AM in the city directory - call 817-952-2350.',
     lastVerified: '2026-12-22',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2505,7 +2503,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: null, seating: true,
+      wifi: true, outlets: true, restrooms: null, seating: true,
       studyRooms: null, parking: null, computers: true,
     },
     noiseLevel: null,

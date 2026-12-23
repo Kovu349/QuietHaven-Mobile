@@ -13,13 +13,13 @@ Live-data checks that still need a phone call. Update the status after each call
 | Miao Boba (Carrollton) | via Google Maps | opening time (closes 2 AM per their Instagram) | Not called |
 | Haraz Coffee House (Plano/Irving) | via Google Maps | weekly hours (official site lists none) | Not called |
 | Arwa Coffee (Richardson/Frisco/Arlington) | via Google Maps | weekly hours (official site lists none) | Done - hours + outlets confirmed |
-| Bedford Public Library | 817-952-2350 | Tuesday opening (9 vs 10 AM), non-resident fee | Not called |
+| Bedford Public Library | 817-952-2350 | Tuesday opening (9 vs 10 AM), non-resident fee | Done 2026-12-22 (opens 9 AM) |
 | Cozby Library (Coppell) | 972-304-3655 | weekly hours (city pages disagree), non-resident fee | Not called |
 | Benbrook Public Library | from its site | non-resident card fee | Not called |
 | Mary Lou Reddick Library (Lake Worth) | from its site | non-resident card / TexShare | Not called |
 | Keller Public Library | from its site | non-resident fee, holiday hours | Not called |
 | Watauga Public Library | from its site | non-resident fee, holiday hours | Not called |
-| Azle Memorial Library | from its site | non-resident fee | Not called |
+| Azle Memorial Library | from its site | non-resident fee | Done 2026-12-22 (free card within ~1 hour) |
 | Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Done 2026-12-21 (all branches have lots) |

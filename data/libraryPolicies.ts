@@ -75,6 +75,13 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   Coppell: {
     food: 'Snacks and water are allowed - wipe up any moisture before you leave.',
   },
+  Azle: {
+    card: 'Free card, no fee - you do not need to live in Azle, about an hour away counts.',
+    food: 'Drinks with a lid and light snacks are fine; no full meals.',
+  },
+  Bedford: {
+    card: 'Free for Bedford, Hurst, Euless, Colleyville and North Richland Hills residents; $50/year for others.',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
