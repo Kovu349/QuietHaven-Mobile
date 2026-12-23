@@ -1,4 +1,5 @@
 import { coordinates } from './coordinates.ts';
+import { amenityPatches } from './amenityPatches.ts';
 import type { Location } from './types';
 
 // Identity and weekly hours were checked against official sources on
@@ -679,6 +680,8 @@ const baseLocations: Location[] = [
       studyRooms: null, parking: null, computers: null,
     },
     noiseLevel: null,
+    notes:
+      'Limited services at the Kleberg-Rylie Recreation Center (1515 Edd Rd) after water damage.',
     lastVerified: '2026-12-16',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2675,4 +2678,8 @@ const baseLocations: Location[] = [
 export const locations: Location[] = baseLocations.map((location) => ({
   ...location,
   ...(coordinates[location.slug] ?? {}),
+  amenities: {
+    ...location.amenities,
+    ...(amenityPatches[location.slug] ?? {}),
+  },
 }));
