@@ -82,6 +82,9 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   Bedford: {
     card: 'Free for Bedford, Hurst, Euless, Colleyville and North Richland Hills residents; $50/year for others.',
   },
+  DeSoto: {
+    card: 'Non-resident card $15/year for families outside DeSoto. Free guest computer passes need no card (age 10+).',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses

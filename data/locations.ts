@@ -2564,7 +2564,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true, outlets: null, restrooms: null, seating: true,
-      studyRooms: null, parking: true, computers: null,
+      studyRooms: null, parking: true, computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
