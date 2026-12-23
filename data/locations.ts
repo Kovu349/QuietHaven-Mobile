@@ -171,7 +171,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: true,
-      outlets: null,
+      outlets: true,
       restrooms: true,
       seating: true,
       studyRooms: true,
@@ -180,7 +180,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Plano Public Library branch. The library and its parking lot are closed from Jan 1 for roof and window replacement.',
+      'Plano Public Library branch. The library and its parking lot are closed from Jan 1 for roof and window replacement. Outlets are at some upstairs tables.',
     lastVerified: '2026-12-16',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -372,15 +372,17 @@ const baseLocations: Location[] = [
     amenities: {
       wifi: null,
       outlets: null,
-      restrooms: null,
+      restrooms: true,
       seating: null,
-      studyRooms: null,
+      studyRooms: true,
       parking: true,
-      computers: null,
+      computers: true,
     },
     noiseLevel: null,
     notes:
       'Central branch of the Dallas Public Library, downtown on Young Street.',
+    temporaryNote: 'Closed Dec 24-25 for Christmas.',
+    temporaryNoteUntil: '2026-12-26',
     lastVerified: '2026-12-16',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],

@@ -25,4 +25,13 @@ export const amenityPatches: Record<
   'dallas-lochwood-library': { wifi: true },
   'dallas-mountain-creek-library': { wifi: true },
   'dallas-prairie-creek-library': { wifi: true },
+
+  // Phone-confirmed (Dec 2026): outlets for students at Dallas College.
+  'dallas-college-richland-library': { outlets: true },
+  'dallas-college-brookhaven-library': { outlets: true },
+  'dallas-college-cedar-valley-library': { outlets: true },
+  'dallas-college-eastfield-library': { outlets: true },
+  'dallas-college-el-centro-library': { outlets: true },
+  'dallas-college-mountain-view-library': { outlets: true },
+  'dallas-college-north-lake-library': { outlets: true },
 };
