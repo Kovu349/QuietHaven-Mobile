@@ -16,6 +16,10 @@ const SESSION_MINUTES = 30;
 async function isSelfExcluded() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
 
+  // Local test servers (screenshot scripts, expo web) never count.
+  const host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return true;
+
   if (window.location.search.includes('self=1')) {
     await AsyncStorage.setItem(SELF_KEY, '1');
     return true;
