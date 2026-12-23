@@ -13,10 +13,10 @@ const fields = [
 ];
 
 for (const field of fields) {
-  const missing = locations.filter(
-    (location) => location.amenities[field] === null
-  );
-  console.log(`${field}: ${missing.length} unknown`);
+  const yes = locations.filter((l) => l.amenities[field] === true).length;
+  const no = locations.filter((l) => l.amenities[field] === false).length;
+  const unknown = locations.filter((l) => l.amenities[field] === null).length;
+  console.log(`${field}: ${yes} yes, ${no} no, ${unknown} unknown`);
 }
 
 console.log('\nOutlets unknown at:');
