@@ -165,16 +165,20 @@ export default function LocationDetailsScreen() {
 
   const policyRows: { icon: IconName; label: string; text: string }[] = [];
   if (policy) {
-    policyRows.push({
-      icon: 'book',
-      label: 'Library card',
-      text: policy.card,
-    });
-    policyRows.push({
-      icon: 'users',
-      label: 'Meeting & study rooms',
-      text: policy.rooms,
-    });
+    if (policy.card) {
+      policyRows.push({
+        icon: 'book',
+        label: 'Library card',
+        text: policy.card,
+      });
+    }
+    if (policy.rooms) {
+      policyRows.push({
+        icon: 'users',
+        label: 'Meeting & study rooms',
+        text: policy.rooms,
+      });
+    }
     if (policy.access) {
       policyRows.push({
         icon: 'pin',
@@ -522,7 +526,7 @@ export default function LocationDetailsScreen() {
               </View>
             ))}
           </View>
-          {(policy.card.includes('?') || policy.rooms.includes('?')) && (
+          {(policy.card?.includes('?') || policy.rooms?.includes('?')) && (
             <Text style={[styles.dataNote, { color: theme.subtext }]}>
               ? means a detail isn&apos;t confirmed yet.
             </Text>

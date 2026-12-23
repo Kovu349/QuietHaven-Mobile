@@ -5,8 +5,8 @@
 // Only public libraries use this - college libraries have their own rules.
 
 export type LibraryPolicy = {
-  card: string;
-  rooms: string;
+  card?: string;
+  rooms?: string;
   /** Visitor/entry details, mostly for college libraries. */
   access?: string;
   /** Food and drink rules. */
@@ -71,6 +71,9 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     rooms:
       'Meeting and study rooms can be reserved in person with a library card, free, one hour at a time.',
     food: 'Drinks must be covered; food only in designated areas.',
+  },
+  Coppell: {
+    food: 'Snacks and water are allowed - wipe up any moisture before you leave.',
   },
 };
 
