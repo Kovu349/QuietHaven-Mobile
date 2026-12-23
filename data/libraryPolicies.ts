@@ -84,6 +84,11 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   },
   DeSoto: {
     card: 'Non-resident card $15/year for families outside DeSoto. Free guest computer passes need no card (age 10+).',
+    rooms:
+      'Study rooms are first-come, in person only, 2 hours a day, max 3 people. Meeting rooms are not available to the public.',
+  },
+  'Grand Prairie': {
+    card: 'Free cards for any US resident with government ID. Non-Grand Prairie residents cannot check out some extras (MiFis, kits, Hoopla).',
   },
 };
 
