@@ -2536,7 +2536,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: true, seating: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
@@ -2565,7 +2565,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: null, seating: true,
+      wifi: true, outlets: null, restrooms: true, seating: true,
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
@@ -2593,8 +2593,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null, outlets: null, restrooms: null, seating: true,
-      studyRooms: null, parking: null, computers: null,
+      wifi: true, outlets: null, restrooms: true, seating: true,
+      studyRooms: null, parking: null, computers: true,
     },
     noiseLevel: null,
     notes: 'Two other branches: Betty Warmack Library and Tony Shotwell Life Center.',
@@ -2651,7 +2651,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: null, restrooms: null, seating: true,
+      wifi: true, outlets: true, restrooms: null, seating: true,
       studyRooms: null, parking: true, computers: true,
     },
     noiseLevel: null,

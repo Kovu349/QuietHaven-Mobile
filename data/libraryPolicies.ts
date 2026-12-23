@@ -89,6 +89,7 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Non-resident card $15/year for families outside DeSoto. Free guest computer passes need no card (age 10+).',
     rooms:
       'Study rooms are first-come, in person only, 2 hours a day, max 3 people. Meeting rooms are not available to the public.',
+    food: 'Food and drinks are fine in general areas if not messy or strong-smelling; no food at computers.',
   },
   'Grand Prairie': {
     card: 'Free cards for any US resident with government ID. Non-Grand Prairie residents cannot check out some extras (MiFis, kits, Hoopla).',
@@ -102,6 +103,7 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Free for Benbrook residents (76126). Non-residents can get a card, and MetroShare partner cards work here. Fort Worth residents need a TexShare card.',
     rooms:
       'Small study room (1-4) and three 1-person booths, 1-2 hours, bookable up to 2 days ahead. Meeting room for nonprofit public events.',
+    food: 'No eating or drinking at computer workstations.',
   },
   'Cedar Hill': {
     card: 'Free for Texas residents with proof of address (ID or recent bill within 6 months). Out-of-state fees: ?',
