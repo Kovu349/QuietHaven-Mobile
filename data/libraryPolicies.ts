@@ -108,6 +108,11 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   Duncanville: {
     card: 'Free for Duncanville, Cedar Hill, DeSoto and Lancaster residents and TexShare holders; $35/year for others (first card per household).',
   },
+  Keller: {
+    card: 'Non-resident card $25/family/year ($12.50 for seniors 62+). MetroShare partner cards work free; TexShare gets a limited-access card.',
+    rooms:
+      'Two reservable study rooms (up to 2 hours a day) plus first-come single booths.',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
