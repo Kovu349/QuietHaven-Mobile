@@ -39,7 +39,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Group study rooms for 1–8 people are available for library patrons.',
+      'Group study rooms for 1–8 people are available for library patrons; a library card is required.',
     lastVerified: '2026-12-14',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
