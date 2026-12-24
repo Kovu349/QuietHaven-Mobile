@@ -2749,6 +2749,21 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Features a Workspace, lounge, reading nooks, plenty of outlets, five study rooms, and five study pods.',
+    temporarySchedules: [
+      {
+        from: '2026-12-24',
+        until: '2026-12-25',
+        hours: {
+          monday: 'Closed',
+          tuesday: 'Closed',
+          wednesday: 'Closed',
+          thursday: 'Closed',
+          friday: 'Closed',
+          saturday: 'Closed',
+          sunday: 'Closed',
+        },
+      },
+    ],
     temporaryNote: 'Closed Dec 24–25 for Christmas.',
     temporaryNoteUntil: '2026-12-26',
     lastVerified: '2026-12-24',

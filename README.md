@@ -54,7 +54,6 @@ Verification logs and open follow-up checks are kept in [`docs/verification/2026
 ```text
 app/
   _layout.tsx              # Root Stack, fonts, theme & saved-places providers
-  +html.tsx                # Web HTML shell + Cloudflare Web Analytics beacon
   privacy.tsx              # /privacy route (also linked for App Store Connect)
   (tabs)/
     _layout.tsx            # Bottom tab bar (Discover, Saved, Settings)
