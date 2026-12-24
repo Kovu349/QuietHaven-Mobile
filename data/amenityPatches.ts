@@ -124,7 +124,10 @@ export const amenityPatches: Record<
   },
   'lake-worth-public-library': { outlets: true },
   'azle-memorial-library': { studyRooms: true },
-  'duncanville-public-library': { studyRooms: true },
+  // Restrooms: official Library Policies (adopted Dec 2025, current)
+  // section 20.2 bars cameras in areas with a reasonable expectation of
+  // privacy "such as restrooms", and Apple Maps lists Restrooms.
+  'duncanville-public-library': { restrooms: true, studyRooms: true },
 
   // Plano branches: outlets at study carrels/tables. Harrington and Parr
   // are High confidence (press + the library's own carrel video filmed at
