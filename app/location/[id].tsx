@@ -29,9 +29,11 @@ import { useSavedLocations } from '../../hooks/SavedLocationsProvider';
 import { useTheme } from '../../hooks/useTheme';
 import { logEvent } from '../../lib/events';
 import {
+  activeHours,
   cityFromAddress,
   formatCheckedDate,
   formatRelativeTime,
+  localIsoDate,
 } from '../../lib/format';
 import {
   deleteMyReport,
@@ -148,7 +150,7 @@ export default function LocationDetailsScreen() {
     );
   }
 
-  const hours = location.hours;
+  const hours = activeHours(location);
   const city = cityFromAddress(location.address);
   const saved = isSaved(location.id);
   const childLibraries = locations.filter(
@@ -195,7 +197,7 @@ export default function LocationDetailsScreen() {
     }
   }
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = localIsoDate();
   const temporaryNote =
     location.temporaryNote &&
     (!location.temporaryNoteUntil || location.temporaryNoteUntil >= todayIso)
@@ -688,7 +690,7 @@ export default function LocationDetailsScreen() {
           </Text>
           <View style={styles.branchList}>
             {childLibraries.map((child) => {
-              const today = todayHours(child.hours);
+              const today = todayHours(activeHours(child));
               const amenityLabels = Amenities.filter(
                 (amenity) => child.amenities[amenity.key]
               )

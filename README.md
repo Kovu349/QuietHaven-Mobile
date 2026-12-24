@@ -1,306 +1,123 @@
-# 📱 QuietHaven
+# QuietHaven
 
-**A mobile app that helps students find better places to study.**
+**Find places where you can actually focus across Dallas–Fort Worth.**
 
-QuietHaven helps students discover libraries, coffee shops, and academic spaces by providing useful information about the environment and amenities **before they visit**.
+QuietHaven is a free, no-account, no-ads directory of public libraries, coffee shops, and campus study spaces in DFW—built to help students and remote workers decide where to go before making the trip.
 
-> **Find a place. Focus. Get things done.**
-
-Instead of making students search across multiple websites to figure out whether a location will work for studying, QuietHaven brings the most useful information together in one simple experience.
+Live web app: [quiethaven.pages.dev](https://quiethaven.pages.dev)
 
 ---
 
-## 🎯 Why I Built QuietHaven
+## Current Directory
 
-The project started with a simple question:
+The directory currently includes **81 verified locations** (**74** top-level places on Discover plus **7** grouped college branch libraries):
 
-> **"How do I know if a place is actually good for studying before I waste time going there?"**
+- **49** public libraries (Dallas, Plano, Garland, Richardson, Irving, Arlington, McKinney, Denton, Frisco, Carrollton, Bedford, Hurst, Euless, Coppell, Keller, Watauga, Benbrook, Azle, Lake Worth, Cedar Hill, DeSoto, Duncanville, Grand Prairie, Mansfield, Rowlett)
+- **20** coffee shops & study cafes
+- **12** academic libraries (**5** main campus listings + **7** grouped branch libraries across Dallas College and UT Dallas)
 
-Students often know where a library or coffee shop is, but not whether it has Wi-Fi, outlets, seating, study rooms, computers, or other features they need.
-
-QuietHaven was built to make that decision easier.
-
----
-
-## 🚀 Current Status
-
-**QuietHaven v1.0 — Early MVP / Public Beta**
-
-The current MVP contains **15 curated study locations**:
-
-* 📚 **6 libraries**
-* ☕ **5 coffee shops**
-* 🎓 **4 academic spaces**
-
-Every location was researched individually using available official sources and other relevant information rather than assuming that every location offers the same amenities.
-
-On **December 14, 2026**, all 15 listings were checked again for identity and weekly hours. Four addresses needed corrections. The sources and open questions are recorded in [`docs/verification/2026-12-14-location-audit.md`](./docs/verification/2026-12-14-location-audit.md).
+Every listing is checked against official venue or municipal sources for its name, address, and weekly hours before being added, and unverified details stay marked unknown (`?`) instead of being guessed.
 
 ---
 
-# ✨ Features
+## Features
 
-### 🔍 Explore Study Locations
-
-Browse curated locations organized into:
-
-* 📚 Libraries
-* ☕ Coffee Shops
-* 🎓 Academic Spaces
-
-### 📍 Location Details
-
-Each location has a dedicated details page containing:
-
-* Location name
-* Address
-* Weekly hours, with a checked date
-* Amenities marked as confirmed, unavailable, or not confirmed
-* Notes when available
-* Official website
-* Map directions
-
-### 🔖 Saved Places
-
-Save a location from its detail page and find it again under the Saved tab. Saved data stays on the device with AsyncStorage, so no account is needed.
-
-### 🏷️ Study Amenities
-
-QuietHaven tracks useful study-related amenities, including:
-
-* 📶 Wi-Fi
-* 🔌 Outlets
-* 🪑 Seating
-* 👥 Study rooms
-* 🚻 Restrooms
-* 🚗 Parking
-* 💻 Computers
-
-The goal is not simply to list locations, but to help students determine whether a location fits their needs.
-
-### 🌐 Official Sources
-
-Each location can link to its official website so users can verify information and access the most current details directly from the source.
-
-### 🗺️ Maps & Directions
-
-Users can open directions to a location and navigate there using their device's map application.
-
-### 🌙 Light & Dark Mode
-
-QuietHaven includes a custom theme system supporting:
-
-* ☀️ Light Mode
-* 🌙 Dark Mode
-* ⚙️ System, Light, or Dark from More (the choice is saved)
-
-### 📤 Share QuietHaven
-
-QuietHaven uses the native device sharing functionality so users can easily share the app with friends and classmates.
-
-### ✉️ Feedback
-
-Users can send feedback, report a wrong listing, or suggest a place directly from the app. These open a prefilled email until a backend is added.
-
-Feedback helped shape the product throughout public testing.
+- **Activity-first discovery & search**: Filter by `All`, `Quiet study`, `Remote work`, `Reading`, `Group work`, or `Meetings`, and search by name, category, city, or street address.
+- **Open status & seasonal schedules**: Live `Open now · until …` / `Opens …` badges calculated from each venue's weekly schedule, including date-bounded overrides (`temporarySchedules` and `temporaryNote`) for holiday closures and college intersessions/wintermesters.
+- **Near me sorting**: Optional on-device location sorting (`expo-location`) using verified street-address coordinates (`data/coordinates.ts`), without storing or transmitting user coordinates.
+- **Decision-ready location details**:
+  - Weekly hours, checked date, temporary closure/break notices, and official source links
+  - Amenities (`Wi-Fi`, `Outlets`, `Seating`, `Study rooms`, `Restrooms`, `Parking`, `Computers`) separated by checked vs. reported status
+  - Public library card, room-reservation, food/drink, and campus visitor policies (`data/libraryPolicies.ts`)
+  - Grouped campus branches inside parent academic listings (Dallas College's 7 campuses and UT Dallas Callier Library)
+  - Native map directions and share sheet
+- **Live community reports**: Visitors can share current conditions—noise, crowd, seating availability, seating types (`Tables`, `Couches`, `Bar stools`, `Outdoor`, `Standing desks`), working `Wi-Fi` / `Outlets` / `Parking` / `Computers`, and an optional note (up to 500 characters)—backed by Supabase with anonymous sign-in. Reports expire automatically after 3 hours, and authors can delete their own report in the app.
+- **Saved places**: Save favorite spots locally via `AsyncStorage` (no account required), with change notices when a saved place's verification date updates.
+- **Appearance, trust & legal**: `System`, `Light`, and `Dark` theme options, `How we verify` explainer, listing-issue reports and place suggestions via email, plus `/privacy` and Terms of Use screens.
 
 ---
 
-# 📌 Data Accuracy
+## Data Accuracy & Verification
 
-QuietHaven separates what has been checked from what has been reported.
+QuietHaven separates what has been checked from what is reported:
 
-* **Identity and weekly hours** were checked against official sources on December 14, 2026.
-* **Amenities** are legacy values and were not re-verified. They are shown as reported, not guaranteed.
-* **Live conditions** (noise, crowd, seating right now) are not available yet. They must come from recent community reports with an expiry, never from static data.
+- **Identity & weekly hours**: Verified against official city, college, or venue websites (`data/locations.ts`), with `lastVerified` dates and `sourceUrl` links on each record.
+- **Amenities & policies**: Documented from official pages, staff calls, or multi-source checks (`data/locations.ts`, `data/amenityPatches.ts`, `data/libraryPolicies.ts`). Anything unconfirmed stays `null` (`?` in the UI).
+- **Live conditions**: Always come from recent, 3-hour-expiring community reports (`lib/reports.ts`), never from static guesses.
 
-See [`docs/verification/2026-12-14-location-audit.md`](./docs/verification/2026-12-14-location-audit.md) for the sources.
-
----
-
-# 📊 Public Testing & Impact
-
-QuietHaven was not built and left untouched.
-
-After launching the public beta, I shared the app across multiple developer, testing, and product communities and used the resulting feedback to identify problems and make changes.
-
-### Current public testing results
-
-* **2,300+ combined public views** across testing and product communities
-* **270 views / 174 unique visitors** on 1kusers
-* **12 Product Hunt upvotes**
-* **8+ Peerlist upvotes**
-* **10 meaningful external contributors**
-* **20+ actionable pieces of feedback**
-* **2 confirmed beta testers**
-
-The goal of public testing was not simply to collect numbers. It was to learn how people who had never seen the app before would actually experience it.
+Verification logs and open follow-up checks are kept in [`docs/verification/2026-12-14-location-audit.md`](./docs/verification/2026-12-14-location-audit.md) and [`docs/verification/open-calls.md`](./docs/verification/open-calls.md).
 
 ---
 
-# 🧪 What Real Users Taught Me
-
-Public testing changed the direction of QuietHaven in several important ways.
-
-## 📱 Testing Friction Matters
-
-Early testers found Expo Go confusing or inconvenient for testing the app.
-
-### What changed
-
-I created a **standalone Android APK** so Android testers could install QuietHaven directly instead of relying entirely on Expo Go.
-
-> A technically working product can still have a poor user experience if getting to the product is difficult.
-
----
-
-## 🧭 Navigation Bugs Matter
-
-An external beta tester discovered an issue where content could be hidden behind the bottom navigation.
-
-### What changed
-
-I investigated the issue and implemented improved safe-area and bottom-padding handling across Android and iOS.
-
----
-
-## 📍 Location Data Is a Product Problem
-
-Multiple contributors raised an important question:
-
-> **How will QuietHaven keep location information accurate as locations change?**
-
-This led me to think more seriously about the long-term data strategy rather than simply adding more locations.
-
-For the current MVP, I prioritize **accuracy and manual curation over quantity**.
-
----
-
-## 🔊 Study Environment Is More Than Amenities
-
-Feedback pushed the product beyond simply answering:
-
-> **"Does this place have Wi-Fi?"**
-
-Contributors suggested information such as:
-
-* Noise level
-* Music level
-* Crowding
-* Study environment
-* Solo vs. group suitability
-* Time-of-day differences
-
-This helped shape the longer-term direction of QuietHaven toward helping students choose environments where they can actually be productive.
-
----
-
-## 🔄 Retention Matters
-
-One of the most important pieces of product feedback was that simply having a large number of locations does not necessarily make an app useful.
-
-The bigger question is:
-
-> **"Why would a student come back and use QuietHaven again?"**
-
-That changed how I think about future features.
-
-Rather than adding features simply because they sound useful, future development should focus on information that helps students make better study decisions repeatedly.
-
----
-
-# 📈 Product Evolution
-
-QuietHaven originally focused on:
-
-> **"Find study locations."**
-
-After building, launching, and testing the app, the idea evolved toward:
-
-> **"Help students choose study environments where they can actually be productive."**
-
-That shift came directly from real user feedback.
-
-### Build → Test → Learn → Iterate
+## Project Structure
 
 ```text
-Initial MVP
-     ↓
-Public Beta
-     ↓
-Real User Feedback
-     ↓
-Bug Fixes & Distribution Improvements
-     ↓
-Product Strategy Changes
-     ↓
-Future Focus on Study Environment
+app/
+  _layout.tsx              # Root Stack, fonts, theme & saved-places providers
+  +html.tsx                # Web HTML shell + Cloudflare Web Analytics beacon
+  privacy.tsx              # /privacy route (also linked for App Store Connect)
+  (tabs)/
+    _layout.tsx            # Bottom tab bar (Discover, Saved, Settings)
+    index.tsx              # Discover screen (search, activity chips, Near me)
+    saved.tsx              # Saved locations screen
+    more.tsx               # Settings, theme, verification & suggestion sheets
+  location/[id].tsx        # Location detail screen & condition reporting sheet
+components/                # Reusable cards, chips, icons, sheets
+constants/                 # Colors, Typography, Amenities, Legal copy
+data/
+  types.ts                 # Location, WeeklyHours, TemporarySchedule types
+  locations.ts             # Curated locations + date-bounded schedule overrides
+  amenityPatches.ts        # Documented official/multi-source amenity patches
+  libraryPolicies.ts       # Public library & campus visitor policy rules
+  coordinates.ts           # Generated street-address lat/lon map
+hooks/                     # ThemeProvider, SavedLocationsProvider, useTheme
+lib/                       # Formatting/open-status, Supabase client, reports, events, email
+scripts/                   # Data validation, geocoding, audits, analytics injection
+docs/                      # Verification logs & Supabase SQL queries
 ```
 
 ---
 
-# 🧠 Product Decisions
+## Local Development
 
-QuietHaven intentionally avoids adding features just because other apps have them.
+### Prerequisites
 
-### Saved Locations
+- Node.js & npm
+- Optional for live community reports and anonymous usage counts: create `.env` from [`.env.example`](./.env.example):
+  ```env
+  EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+  ```
 
-The app originally included a Saved tab. It was removed during the MVP to keep the experience simpler.
+### Run the App
 
-It is back now, because saving a place is one of the few features that gives someone a reason to return. It is stored locally with AsyncStorage, so it needs no account or backend.
+```bash
+npm install
+npm start          # Start Expo dev server (Expo Go / simulator)
+npm run web        # Start Expo web dev server
+npm run android    # Build & run native Android
+npm run ios        # Build & run native iOS
+npm run lint       # Run ESLint via Expo
+```
 
-> **Useful features are better than more features.**
+### Data & Deployment Scripts
 
----
-
-# 📱 Distribution
-
-> ⚠️ The links below were built for **SDK 54**. After the SDK 58 upgrade they are outdated and new builds will be posted. For local testing, run `npx expo start -c` and use the current Expo Go.
-
-## Android
-
-QuietHaven has a standalone Android APK available for public testing.
-
-**Android Build:**
-
-https://expo.dev/accounts/chidi064/projects/QuietHaven-Mobile/builds/fab9b65b-2356-412c-9eec-4f46462c4bf1
-
-## iOS
-
-Early public testing has been distributed through Expo Go.
-
-**Expo Preview:**
-
-https://expo.dev/preview/update?message=QuietHaven+first+public+test&updateRuntimeVersion=1.0.0&createdAt=2026-06-26T01%3A22%3A42.203Z&slug=exp&projectId=1b269b1e-3472-4df0-86a1-7e76a8bc83a0&group=c2cb032f-b73e-4fe2-93bc-a8efbd9b1dbe
-
-> QuietHaven is currently in public beta and is not yet distributed through the Apple App Store.
+```bash
+node scripts/check-locations.mjs     # Validate IDs, slugs, coordinates, hours, parentSlugs
+node scripts/geocode-locations.mjs   # Populate data/coordinates.ts via US Census / Nominatim
+node scripts/audit-gaps.mjs          # Summarize remaining unknown amenities and policies
+node scripts/audit-notes.mjs         # Inspect location notes vs. amenity values
+node scripts/audit-recent.mjs        # Check recent additions (id >= 71) for missing amenities
+npm run preview                      # Export static web build and preview locally with Wrangler
+npm run deploy                       # Export static web build, inject analytics, deploy via Wrangler
+```
 
 ---
 
-# 🛠️ Tech Stack
+## Tech Stack
 
-* React Native 0.88
-* Expo SDK 58
-* Expo Router
-* TypeScript
-
----
-
-# 🔮 Future Direction
-
-Future versions of QuietHaven could explore:
-
-* ⭐ Study-environment ratings
-* 🔊 Noise-level information
-* 👥 Crowding information
-* ⏰ Time-of-day trends
-* 📊 Productivity-based feedback
-* 👤 Community contributions
-* 🔄 More scalable location-data management
-
-These features are **not part of the current MVP**. They represent directions informed by public testing and user feedback.
-
----
-
-Built with ❤️ for students.
-
+- **React Native** `0.88` & **React** `19`
+- **Expo SDK** `58` & **Expo Router**
+- **TypeScript**
+- **Supabase** (anonymous auth, 3-hour expiring condition reports, anonymous event counts)
+- **Cloudflare** (Workers Static Assets / Pages hosting via Wrangler + Cloudflare Web Analytics)

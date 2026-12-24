@@ -253,3 +253,10 @@ Checked every coffee shop's official site for seating types. Only four confirm a
 - Arwa Yemeni Coffee - Richardson: outdoor courtyard.
 
 The other shops publish address and hours but no interior detail, which is why the report sheet is getting an optional seating-type field.
+
+
+## 2026-12-24: Hurst, Euless, and Dallas College wintermester
+
+- **Hurst Public Library** (`901 Precinct Line Rd, Hurst, TX 76053`) added from official City of Hurst pages (`hursttx.gov`): Mon/Wed/Fri/Sat 10 AM–6 PM, Tue/Thu 10 AM–8 PM, Sun closed; Wi-Fi, public computers, Group Study Room (up to 12; free walk-in or $5/4-hr reservation), and south-side public parking confirmed.
+- **Mary Lib Saleh Euless Public Library** (`201 N. Ector Dr, Euless, TX 76039`) added from official City of Euless pages (`eulesstx.gov` and `librarycalendar.com`): Mon–Tue 9 AM–6 PM, Wed–Thu 9 AM–8 PM, Fri–Sat 9 AM–5 PM, Sun 1–5 PM (closed Dec 24–25 for Christmas); Wi-Fi, plenty of outlets, workspace/lounge/reading nooks seating, 5 study rooms + 5 study pods, and public computers confirmed.
+- **Dallas College (all 7 campus libraries)** updated with date-bounded `temporarySchedules` and `temporaryNote`: closed for winter break Dec 24–Jan 3, Mon–Fri 8 AM–5 PM (closed weekends) during wintermester Jan 4–18, returning to regular semester hours when Spring 2027 begins Jan 19.

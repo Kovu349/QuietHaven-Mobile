@@ -1,4 +1,24 @@
-import type { WeeklyHours } from '../data/types';
+import type { Location, WeeklyHours } from '../data/types';
+
+/** Local calendar date as YYYY-MM-DD. */
+export function localIsoDate(now: Date = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/** Returns any active date-bounded schedule override, falling back to regular hours. */
+export function activeHours(location: Location, now: Date = new Date()): WeeklyHours {
+  const schedules = location.temporarySchedules;
+  if (!schedules?.length) return location.hours;
+
+  const today = localIsoDate(now);
+  const match = schedules.find(
+    (entry) => entry.from <= today && today <= entry.until
+  );
+  return match ? match.hours : location.hours;
+}
 
 const monthNames = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
 
     "ios": {
-      "bundleIdentifier": "com.kovu349.quiethaven",
+      "bundleIdentifier": "com.quiethaven.app",
       "supportsTablet": true,
       "icon": "./assets/images/icon-1024.png"
     },
@@ -20,7 +20,7 @@
         "foregroundImage": "./assets/images/leaf.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.kovu349.quiethaven"
+      "package": "com.quiethaven.app"
     },
 
     "web": {

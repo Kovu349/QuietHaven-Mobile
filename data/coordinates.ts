@@ -83,4 +83,6 @@ export const coordinates: Record<
   'grand-prairie-main-library': { latitude: 32.73754, longitude: -97.0174 },
   'mansfield-public-library': { latitude: 32.56571, longitude: -97.12328 },
   'duncanville-public-library': { latitude: 32.64859, longitude: -96.90747 },
+  'hurst-public-library': { latitude: 32.82562, longitude: -97.18651 },
+  'euless-public-library': { latitude: 32.83809, longitude: -97.09081 },
 };

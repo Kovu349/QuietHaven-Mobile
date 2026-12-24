@@ -145,6 +145,17 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
       'Glass study/conference rooms can be reserved at the desk for quiet study or small meetings; keep the doors closed.',
     food: 'No food or drink rules (per staff).',
   },
+  Hurst: {
+    card: 'Free for all Texas residents (start online and bring ID and proof of address to pick up). Out-of-state residents get a temporary Internet-only card.',
+    rooms:
+      'One Group Study Room (up to 12 people) is free on a walk-in basis or $5 per 4-hour block to reserve in person. Larger meeting/program rooms $20–60/hour.',
+    food: 'Non-alcoholic refreshments and light catered meals are allowed in rented meeting rooms; general library food and drink rules are not published.',
+  },
+  Euless: {
+    card: 'Free for Euless, Bedford and Hurst residents, HEB ISD / Euless K-12 students and staff, and TexShare cardholders; $40/year for others. Free Computer Use Only card needs no residency.',
+    rooms:
+      'Five study rooms and five study pods (max 2 hours/day), reservable online by Euless cardholders age 16+.',
+  },
 };
 
 // College libraries: keyed by the main library's slug (a grouped branch uses
@@ -154,7 +165,7 @@ export const academicPolicies: Record<string, LibraryPolicy> = {
     card: 'Open to the public, including El Centro per phone (its website says El Centro is excluded). Borrowing needs a TexShare card (2 items).',
     rooms: 'Study rooms are for students only, with a student ID and 2-hour limit.',
     access:
-      'No ID at entry. Guest Wi-Fi available. Printing needs a Dallas College ID, so visitors cannot print. Winter break: closed 5 PM Dec 24-Jan 1, reopens Jan 4.',
+      'No ID at entry. Guest Wi-Fi available. Printing needs a Dallas College ID, so visitors cannot print. Winter break: closed Dec 24–Jan 3, reopens Jan 4 on Mon–Fri 8–5 wintermester hours; regular semester hours resume Jan 19.',
     food: 'Snacks and sealed drinks in common areas and group study rooms; no full meals. Not near shelves or in the testing center.',
   },
   'collin-college-plano-library': {

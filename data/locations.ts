@@ -1,6 +1,43 @@
 import { coordinates } from './coordinates.ts';
 import { amenityPatches } from './amenityPatches.ts';
-import type { Location } from './types';
+import type { Location, TemporarySchedule } from './types';
+
+// Shared break and wintermester overrides for all seven Dallas College
+// campuses: closed Dec 24–Jan 3, Mon–Fri 8–5 during wintermester (Jan 4–18),
+// returning to regular semester hours when spring starts Jan 19.
+const dallasCollegeWinterNotice = {
+  temporarySchedules: [
+    {
+      from: '2026-12-24',
+      until: '2027-01-03',
+      hours: {
+        monday: 'Closed',
+        tuesday: 'Closed',
+        wednesday: 'Closed',
+        thursday: 'Closed',
+        friday: 'Closed',
+        saturday: 'Closed',
+        sunday: 'Closed',
+      },
+    },
+    {
+      from: '2027-01-04',
+      until: '2027-01-18',
+      hours: {
+        monday: '8:00 AM–5:00 PM',
+        tuesday: '8:00 AM–5:00 PM',
+        wednesday: '8:00 AM–5:00 PM',
+        thursday: '8:00 AM–5:00 PM',
+        friday: '8:00 AM–5:00 PM',
+        saturday: 'Closed',
+        sunday: 'Closed',
+      },
+    },
+  ] satisfies TemporarySchedule[],
+  temporaryNote:
+    'Closed for winter break until Jan 4. Wintermester hours (Jan 4–18): Mon–Fri 8:00 AM–5:00 PM, closed weekends. Regular hours resume when spring semester starts Jan 19.',
+  temporaryNoteUntil: '2027-01-18',
+};
 
 // Identity and weekly hours were checked against official sources on
 // 2026-12-14. See docs/verification/2026-12-14-location-audit.md for sources
@@ -1536,8 +1573,9 @@ const baseLocations: Location[] = [
     notes:
       'Library is in Lavaca Hall, Room L100. Study rooms are first-come, first-served, and only for enrolled Dallas College students with a student ID.',
     hoursNote:
-      'Regular fall/spring semester hours. Summer and mini-mesters are Mon–Fri 8–5, closed weekends.',
-    lastVerified: '2026-12-14',
+      'Regular fall/spring semester hours. Summer and mini-mesters (including wintermester) are Mon–Fri 8–5, closed weekends.',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/libraries',
@@ -1571,7 +1609,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building L, Room L200.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -1606,7 +1645,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building C, Room C104.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -1641,7 +1681,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building L, Room L200.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -1676,7 +1717,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building B, Room B200.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -1711,7 +1753,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building W, Room W163.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -1746,7 +1789,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Dallas College library in Building L, Room L206.',
-    lastVerified: '2026-12-16',
+    ...dallasCollegeWinterNotice,
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
@@ -2484,8 +2528,8 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true, outlets: true, restrooms: null, seating: true,
-      studyRooms: null, parking: null, computers: true,
+      wifi: true, outlets: true, restrooms: true, seating: true,
+      studyRooms: null, parking: true, computers: true,
     },
     noiseLevel: null,
     lastVerified: '2026-12-22',
@@ -2639,6 +2683,78 @@ const baseLocations: Location[] = [
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.duncanvilletx.gov/552/Code-of-Conduct',
+  },
+  {
+    id: '83',
+    slug: 'hurst-public-library',
+    name: 'Hurst Public Library',
+    category: 'Library',
+    address: '901 Precinct Line Rd, Hurst, TX 76053',
+    latitude: null,
+    longitude: null,
+    website: 'https://www.hursttx.gov/about-us/departments/library',
+    hours: {
+      monday: '10:00 AM–6:00 PM',
+      tuesday: '10:00 AM–8:00 PM',
+      wednesday: '10:00 AM–6:00 PM',
+      thursday: '10:00 AM–8:00 PM',
+      friday: '10:00 AM–6:00 PM',
+      saturday: '10:00 AM–6:00 PM',
+      sunday: 'Closed',
+    },
+    amenities: {
+      wifi: true,
+      outlets: null,
+      restrooms: null,
+      seating: null,
+      studyRooms: true,
+      parking: true,
+      computers: true,
+    },
+    noiseLevel: null,
+    notes:
+      'Public parking is on the south side of the building via Pipeline Road. Group Study Room (up to 12) is free walk-in or $5 per 4-hour reservation.',
+    lastVerified: '2026-12-24',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl: 'https://www.hursttx.gov/about-us/departments/library',
+  },
+  {
+    id: '84',
+    slug: 'euless-public-library',
+    name: 'Mary Lib Saleh Euless Public Library',
+    category: 'Library',
+    address: '201 N. Ector Dr, Euless, TX 76039',
+    latitude: null,
+    longitude: null,
+    website: 'https://www.eulesstx.gov/departments/library',
+    hours: {
+      monday: '9:00 AM–6:00 PM',
+      tuesday: '9:00 AM–6:00 PM',
+      wednesday: '9:00 AM–8:00 PM',
+      thursday: '9:00 AM–8:00 PM',
+      friday: '9:00 AM–5:00 PM',
+      saturday: '9:00 AM–5:00 PM',
+      sunday: '1:00 PM–5:00 PM',
+    },
+    amenities: {
+      wifi: true,
+      outlets: true,
+      restrooms: null,
+      seating: true,
+      studyRooms: true,
+      parking: null,
+      computers: true,
+    },
+    noiseLevel: null,
+    notes:
+      'Features a Workspace, lounge, reading nooks, plenty of outlets, five study rooms, and five study pods.',
+    temporaryNote: 'Closed Dec 24–25 for Christmas.',
+    temporaryNoteUntil: '2026-12-26',
+    lastVerified: '2026-12-24',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl: 'https://www.eulesstx.gov/departments/library',
   },
 ];
 

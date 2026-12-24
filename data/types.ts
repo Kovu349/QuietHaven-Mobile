@@ -30,6 +30,14 @@ export type WeeklyHours = {
   sunday: string | null;
 } | null;
 
+export type TemporarySchedule = {
+  /** Inclusive ISO date (YYYY-MM-DD). */
+  from: string;
+  /** Inclusive ISO date (YYYY-MM-DD). */
+  until: string;
+  hours: WeeklyHours;
+};
+
 export type Location = {
   id: string;
   slug: string;
@@ -40,6 +48,8 @@ export type Location = {
   longitude: number | null;
   website: string;
   hours: WeeklyHours;
+  /** Optional date-bounded overrides (e.g., break closures or wintermester). */
+  temporarySchedules?: TemporarySchedule[];
   amenities: {
     wifi: AmenityValue;
     outlets: AmenityValue;
