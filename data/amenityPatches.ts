@@ -29,15 +29,72 @@ export const amenityPatches: Record<
   },
 
   // Community listings that at least two independent sources agree on.
-  'dallas-audelia-road-library': { wifi: true },
-  'dallas-preston-royal-library': { wifi: true, parking: true },
-  'dallas-renner-frankford-library': { wifi: true },
-  'dallas-vickery-park-library': { wifi: true, parking: true },
-  'dallas-forest-green-library': { wifi: true },
-  'dallas-hampton-illinois-library': { wifi: true },
-  'dallas-lochwood-library': { wifi: true },
-  'dallas-mountain-creek-library': { wifi: true },
-  'dallas-prairie-creek-library': { wifi: true },
+  // Dallas branches (researched Dec 2026): study rooms are named on the
+  // official branch pages; computers come from the official system-wide
+  // FAQ ("public computer at any Dallas Public Library location").
+  // Single-listing or conflicted items (most parking/seating/restrooms,
+  // and outlets almost everywhere) stay unknown.
+  'dallas-central-library': { wifi: true },
+  'dallas-audelia-road-library': { wifi: true, parking: true },
+  'dallas-lakewood-library': { wifi: true, computers: true },
+  'dallas-preston-royal-library': {
+    wifi: true,
+    parking: true,
+    computers: true,
+  },
+  'dallas-renner-frankford-library': {
+    wifi: true,
+    studyRooms: true,
+    computers: true,
+  },
+  'dallas-timberglen-library': {
+    wifi: true,
+    studyRooms: true,
+    computers: true,
+  },
+  'dallas-vickery-park-library': {
+    wifi: true,
+    parking: true,
+    studyRooms: true,
+    computers: true,
+  },
+  // Forest Green outlets are confirmed in the private/study rooms only
+  // (two 2026 reviewers), not proven at general tables.
+  'dallas-forest-green-library': {
+    wifi: true,
+    outlets: true,
+    studyRooms: true,
+  },
+  'dallas-hampton-illinois-library': {
+    wifi: true,
+    studyRooms: true,
+    computers: true,
+  },
+  // Kleberg-Rylie is at the interim Recreation Center site (1515 Edd Rd);
+  // these values are for that interim location.
+  'dallas-kleberg-rylie-library': {
+    computers: true,
+    seating: true,
+    studyRooms: true,
+    parking: true,
+  },
+  'dallas-lochwood-library': {
+    wifi: true,
+    studyRooms: true,
+    parking: true,
+    computers: true,
+  },
+  'dallas-mountain-creek-library': {
+    wifi: true,
+    restrooms: true,
+    studyRooms: true,
+    computers: true,
+  },
+  'dallas-prairie-creek-library': {
+    wifi: true,
+    studyRooms: true,
+    computers: true,
+  },
 
   // Phone-confirmed (Dec 2026): outlets for students at Dallas College.
   'dallas-college-richland-library': { outlets: true },
@@ -69,18 +126,40 @@ export const amenityPatches: Record<
   'azle-memorial-library': { studyRooms: true },
   'duncanville-public-library': { studyRooms: true },
 
+  // Plano branches: outlets at study carrels/tables. Harrington and Parr
+  // are High confidence (press + the library's own carrel video filmed at
+  // Parr); Davis and Schimelpfenig rest on the library's own statement
+  // that all five locations have powered carrels (Medium). Haggard's
+  // outlets were phone-confirmed separately in the curated record.
+  'plano-davis-library': { outlets: true },
+  'plano-harrington-library': { outlets: true },
+  'plano-parr-library': { outlets: true },
+  'plano-schimelpfenig-library': { outlets: true },
+
   // Coffee shops: free Wi-Fi across these chains; outlets confirmed at
-  // White Rock and Cafe Brazil. La La Land outlets stay unknown (scarce).
+  // White Rock and Cafe Brazil. La La Land outlets stay unknown at every
+  // store (Oak Lawn reports conflict; the rest are simply unstated).
+  // The Richardson La La Land was removed: walk-up/drive-thru with a
+  // covered patio only and no public interior (state filing).
   'white-rock-coffee-lakewood': { wifi: true, outlets: true },
   'white-rock-coffee-lake-highlands': { wifi: true, outlets: true },
   'white-rock-coffee-preston-hollow': { wifi: true, outlets: true },
   'white-rock-coffee-university-park': { wifi: true, outlets: true },
   'cafe-brazil-richardson': { wifi: true, outlets: true },
   'cafe-brazil-university-park': { wifi: true, outlets: true },
-  'lalaland-oak-lawn': { wifi: true },
-  'lalaland-richardson': { wifi: true },
-  'lalaland-plano': { wifi: true },
-  'lalaland-frisco': { wifi: true },
-  'lalaland-addison': { wifi: true },
-  'lalaland-lovers-lane': { wifi: true },
+  'lalaland-oak-lawn': {
+    wifi: true,
+    restrooms: true,
+    seating: true,
+    parking: true,
+  },
+  'lalaland-plano': { wifi: true, seating: true },
+  'lalaland-frisco': { wifi: true, restrooms: true, seating: true },
+  'lalaland-addison': {
+    wifi: true,
+    restrooms: true,
+    seating: true,
+    parking: true,
+  },
+  'lalaland-lovers-lane': { wifi: true, seating: true },
 };

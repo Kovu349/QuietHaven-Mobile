@@ -40,7 +40,6 @@ export const coordinates: Record<
   'mudleaf-coffee': { latitude: 33.03919, longitude: -96.75315 },
   'white-rock-coffee-lakewood': { latitude: 32.81263, longitude: -96.75467 },
   'lalaland-oak-lawn': { latitude: 32.81032, longitude: -96.80733 },
-  'lalaland-richardson': { latitude: 32.97558, longitude: -96.7206 },
   'lalaland-plano': { latitude: 33.03002, longitude: -96.79503 },
   'lalaland-frisco': { latitude: 33.17393, longitude: -96.84646 },
   'lalaland-addison': { latitude: 32.95256, longitude: -96.81731 },
