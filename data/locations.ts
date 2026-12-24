@@ -1852,10 +1852,10 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Specialized library at the Callier Center for Communication Disorders, near downtown Dallas.',
+      'Closed to the public. Access-controlled Callier Center library for UTD Communication Disorders students and faculty, near downtown Dallas.',
     hoursNote:
       'Closed 1:30–2:00 PM daily. Winter break: closed Dec 21–Jan 3.',
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-23',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -2489,8 +2489,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'City pages disagree on hours (one shows Mon-Thu 10-9, Sun 1-5) - call 972-304-3655.',
-    lastVerified: '2026-12-22',
+      'The drive-thru window closes at 7 PM Mon–Thu; the library itself is open until 8 PM.',
+    lastVerified: '2026-12-23',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     temporaryNote:
@@ -2638,10 +2638,11 @@ const baseLocations: Location[] = [
       studyRooms: true, parking: true, computers: true,
     },
     noiseLevel: null,
-    notes: 'City pages disagree on hours - call 817-728-3690 before you go.',
-    lastVerified: '2026-12-22',
+    lastVerified: '2026-12-23',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
+    temporaryNote: 'Holidays: closed Dec 24-27 and Dec 31-Jan 1.',
+    temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://www.mansfieldtexas.gov/1024/Hours-Location-and-Contact-Information',
   },
   {
@@ -2667,11 +2668,10 @@ const baseLocations: Location[] = [
       studyRooms: null, parking: true, computers: true,
     },
     noiseLevel: null,
-    notes: 'No food or drink allowed inside (per entrance signage).',
-    lastVerified: '2026-12-22',
+    lastVerified: '2026-12-23',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
-    sourceUrl: 'https://www.duncanvilletx.gov/residents/education/duncanville_public_library',
+    sourceUrl: 'https://www.duncanvilletx.gov/552/Code-of-Conduct',
   },
 ];
 

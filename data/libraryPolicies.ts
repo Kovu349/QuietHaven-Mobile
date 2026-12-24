@@ -48,11 +48,13 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Free for Collin County residents. Out-of-county $10/year for physical items.',
     rooms:
       'Study rooms need a library account, 2 hours a day. Meeting rooms are for nonprofits and local groups.',
+    food: 'Covered drinks and light snacks are fine in seating areas; no food or drink near public computers.',
   },
   Denton: {
     card: 'Free for Denton residents. Nonresidents $50/year, or $25 for six months; Corinth residents $25/year.',
     rooms:
-      'Meeting rooms are reservable by community groups; card rules and fees are not published. Study-room rules: ?',
+      'Study rooms are public, first-come with no advance reservations; check in at the Service Desk, 2 hours when others are waiting. Meeting rooms are reservable by community groups; card rules and fees are not published.',
+    food: 'Snack-sized prepackaged food and drinks with lids or screw-top bottles are fine; no messy, greasy or strong-smelling food, and no food in the makerspace.',
   },
   Irving: {
     card: 'Free for Irving residents. Nonresidents $40/year; Irving ISD and city employees are exempt. TexShare visitors can check out 5 items.',
@@ -80,10 +82,14 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   },
   Azle: {
     card: 'Free card, no fee - you do not need to live in Azle, about an hour away counts.',
+    rooms:
+      'Study rooms are first-come, or reservable at the desk, for private study or small meetings. No commercial or paid use.',
     food: 'Drinks with a lid and light snacks are fine; no full meals.',
   },
   Bedford: {
     card: 'Free for Bedford, Hurst, Euless, Colleyville and North Richland Hills residents; $50/year for others.',
+    rooms:
+      'Three study rooms (2, 4 and 6 people) bookable on LibCal by adult cardholders in good standing, up to 1 week ahead: 3 hours a day, 9 hours a week max.',
     food: 'Water bottles in designated areas; all food and other drinks only in the lobby or patio. No group meals or alcohol.',
   },
   DeSoto: {
@@ -94,11 +100,14 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   },
   'Grand Prairie': {
     card: 'Free cards for any US resident with government ID. Non-Grand Prairie residents cannot check out some extras (MiFis, kits, Hoopla).',
+    rooms: 'Main Library has 7 reservable small study rooms.',
+    food: 'Covered drinks and light snacks are fine away from public computers.',
   },
   Mansfield: {
     card: 'Free for anyone 17+ with ID. Non-residents get a Mansfield card with restricted access to partner libraries; separate Arlington and Kennedale non-resident cards exist.',
     rooms:
       'Two 1-person study booths, two small rooms (up to 3) and a conference room (up to 8).',
+    food: 'Covered drinks and small snacks are fine in seating areas; no food or drink around public computers.',
   },
   Benbrook: {
     card: 'Free for Benbrook residents (76126). Non-residents can get a card, and MetroShare partner cards work here. Fort Worth residents need a TexShare card.',
@@ -110,9 +119,13 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
     card: 'Free for Texas residents with proof of address (ID or recent bill within 6 months). Out-of-state fees: ?',
     rooms:
       'Book with your library card on MyLIBRO (or ask staff), up to 2 weeks ahead: 8 rooms for 5-8 people. No fee listed; limits vary from 1 to 2 hours.',
+    food: 'Covered drinks and light snacks are fine in seating areas away from computers; there is also an on-site cafe.',
   },
   Duncanville: {
     card: 'Free for Duncanville, Cedar Hill, DeSoto and Lancaster residents and TexShare holders; $35/year for others (first card per household).',
+    rooms:
+      'One small reservable study room (up to 5 people, 3 hours a day; book same-day or next-day) plus a shared room (up to 17) that cannot be reserved.',
+    food: 'Covered drinks and small snacks are allowed throughout the library; clean up any mess. Other food and open drinks only in designated areas.',
   },
   Keller: {
     card: 'Non-resident card $25/family/year ($12.50 for seniors 62+). MetroShare partner cards work free; TexShare gets a limited-access card.',
@@ -122,10 +135,14 @@ export const libraryPolicies: Record<string, LibraryPolicy> = {
   },
   Watauga: {
     card: 'Non-resident card $25/year, usable at all MetroShare libraries. Free for MetroShare partner cities and Bedford, Hurst and North Richland Hills.',
+    rooms:
+      'Six study rooms (four 2-person, two 4-6 person), first-come at the Reference Desk for 3-hour sessions; check out a key ($5 if lost).',
     food: 'Covered drinks and packaged snacks are fine, including in study rooms. No alcohol or tobacco.',
   },
   'Lake Worth': {
     card: "Free for Lake Worth residents with a driver's license. Non-resident cards: staff said they are not issued.",
+    rooms:
+      'Glass study/conference rooms can be reserved at the desk for quiet study or small meetings; keep the doors closed.',
     food: 'No food or drink rules (per staff).',
   },
 };
