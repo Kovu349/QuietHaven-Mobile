@@ -9,7 +9,9 @@
     "userInterfaceStyle": "automatic",
 
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.kovu349.quiethaven",
+      "supportsTablet": true,
+      "icon": "./assets/images/icon-1024.png"
     },
 
     "android": {
