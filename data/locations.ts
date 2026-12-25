@@ -2773,11 +2773,63 @@ const baseLocations: Location[] = [
   },
 ];
 
+// Dallas Public Library's official 2026-27 holiday list
+// (dallaslibrary.org/about/holidays-and-closings): all locations closed
+// Dec 24-25, close at 5 PM on Dec 31, closed Jan 1. Applied to every
+// Dallas branch so the open/closed badge matches, not just a note.
+const DALLAS_PUBLIC_SLUGS = new Set([
+  'dallas-central-library',
+  'dallas-audelia-road-library',
+  'dallas-lakewood-library',
+  'dallas-preston-royal-library',
+  'dallas-renner-frankford-library',
+  'dallas-timberglen-library',
+  'dallas-vickery-park-library',
+  'dallas-forest-green-library',
+  'dallas-hampton-illinois-library',
+  'dallas-kleberg-rylie-library',
+  'dallas-lochwood-library',
+  'dallas-mountain-creek-library',
+  'dallas-polk-wisdom-library',
+  'dallas-prairie-creek-library',
+]);
+
+function dallasHolidayOverride(location: Location) {
+  if (!DALLAS_PUBLIC_SLUGS.has(location.slug)) return {};
+  const allClosed = {
+    monday: 'Closed',
+    tuesday: 'Closed',
+    wednesday: 'Closed',
+    thursday: 'Closed',
+    friday: 'Closed',
+    saturday: 'Closed',
+    sunday: 'Closed',
+  } as const;
+  // Dec 31 is a Thursday: keep the regular opening, close at 5 PM.
+  const thursday = location.hours?.thursday;
+  const thursdayOpen =
+    thursday && thursday !== 'Closed' ? thursday.split('–')[0] : '9:00 AM';
+  return {
+    temporarySchedules: [
+      { from: '2026-12-24', until: '2026-12-25', hours: allClosed },
+      {
+        from: '2026-12-31',
+        until: '2027-01-01',
+        hours: { ...allClosed, thursday: `${thursdayOpen}–5:00 PM` },
+      },
+    ] satisfies TemporarySchedule[],
+    temporaryNote:
+      'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.',
+    temporaryNoteUntil: '2027-01-02',
+  };
+}
+
 // Coordinates live in a separate generated file so the curated records stay
 // readable. A location without coordinates simply keeps latitude/longitude null.
 export const locations: Location[] = baseLocations.map((location) => ({
   ...location,
   ...(coordinates[location.slug] ?? {}),
+  ...dallasHolidayOverride(location),
   amenities: {
     ...location.amenities,
     ...(amenityPatches[location.slug] ?? {}),
