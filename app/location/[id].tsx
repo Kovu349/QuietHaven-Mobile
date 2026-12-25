@@ -17,6 +17,7 @@ import { AmenityChip } from '../../components/AmenityChip';
 import { Icon, type IconName } from '../../components/Icon';
 import { ListingReportSheet } from '../../components/ListingReportSheet';
 import { Sheet } from '../../components/Sheet';
+import { WriteReviewSheet } from '../../components/WriteReviewSheet';
 import { Amenities } from '../../constants/Amenities';
 import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
@@ -42,6 +43,11 @@ import {
   submitConditionReport,
   type LocationConditions,
 } from '../../lib/reports';
+import {
+  deleteMyReview,
+  fetchReviews,
+  type Review,
+} from '../../lib/reviews';
 
 // Lets the static web export render every location page, so /location/1
 // works on the deployed site as well as in the native app.
@@ -101,6 +107,15 @@ export default function LocationDetailsScreen() {
   const [conditionsRefresh, setConditionsRefresh] = useState(0);
   const [myReportId, setMyReportId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [reviewSheetVisible, setReviewSheetVisible] = useState(false);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsRefresh, setReviewsRefresh] = useState(0);
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [reviewToReport, setReviewToReport] = useState<Review | null>(null);
+  const [reviewDeleteError, setReviewDeleteError] = useState<string | null>(
+    null,
+  );
+  const [reviewThanks, setReviewThanks] = useState(false);
 
   const location = locations.find((item) => item.id === id);
 
@@ -125,10 +140,18 @@ export default function LocationDetailsScreen() {
         if (active) setMyReportId(null);
       });
 
+    fetchReviews(location.slug)
+      .then(({ reviews: fetched }) => {
+        if (active) setReviews(fetched);
+      })
+      .catch(() => {
+        if (active) setReviews([]);
+      });
+
     return () => {
       active = false;
     };
-  }, [location, conditionsRefresh]);
+  }, [location, conditionsRefresh, reviewsRefresh]);
 
   // Count location views (anonymous, no personal data).
   useEffect(() => {
@@ -204,6 +227,25 @@ export default function LocationDetailsScreen() {
       ? location.temporaryNote
       : null;
 
+  const approvedReviews = reviews.filter(
+    (review) => review.status === 'approved',
+  );
+  const averageRating =
+    approvedReviews.length > 0
+      ? approvedReviews.reduce((sum, review) => sum + review.rating, 0) /
+        approvedReviews.length
+      : null;
+  // Approved reviews for everyone; your own pending ones stay visible
+  // to you with a badge. Rejected reviews are hidden even from authors.
+  const displayableReviews = reviews.filter(
+    (review) =>
+      review.status === 'approved' ||
+      (review.status === 'pending' && review.is_own),
+  );
+  const visibleReviews = showAllReviews
+    ? displayableReviews
+    : displayableReviews.slice(0, 3);
+
   const shareLocation = async () => {
     try {
       await Share.share({
@@ -225,6 +267,17 @@ export default function LocationDetailsScreen() {
       setConditionsRefresh((value) => value + 1);
     } catch {
       setDeleteError('Could not delete the report. Try again.');
+    }
+  };
+
+  const deleteReview = async (reviewId: string) => {
+    setReviewDeleteError(null);
+
+    try {
+      await deleteMyReview(reviewId);
+      setReviewsRefresh((value) => value + 1);
+    } catch {
+      setReviewDeleteError('Could not delete the review. Try again.');
     }
   };
 
@@ -683,6 +736,246 @@ export default function LocationDetailsScreen() {
         </View>
       </View>
 
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>
+            Reviews
+          </Text>
+          <Text style={[styles.sectionCount, { color: theme.subtext }]}>
+            {averageRating !== null
+              ? `${averageRating.toFixed(1)} · ${approvedReviews.length} ${
+                  approvedReviews.length === 1 ? 'review' : 'reviews'
+                }`
+              : 'Visitor reviews'}
+          </Text>
+        </View>
+        <View
+          style={[
+            styles.conditionCard,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            },
+          ]}
+        >
+          {reviewThanks && (
+            <Text style={[styles.reviewThanks, { color: theme.brand }]}>
+              Thanks! Your review will appear after a quick check.
+            </Text>
+          )}
+          {displayableReviews.length === 0 ? (
+            <View style={styles.conditionEmpty}>
+              <Icon name="star" size={18} color={theme.subtext} />
+              <Text
+                style={[
+                  styles.conditionEmptyText,
+                  { color: theme.subtext },
+                ]}
+              >
+                No reviews yet — be the first to share what it&apos;s like to
+                study here.
+              </Text>
+            </View>
+          ) : (
+            <>
+              {averageRating !== null && (
+                <View style={styles.reviewSummary}>
+                  <View style={styles.reviewStars}>
+                    {[1, 2, 3, 4, 5].map((value) => (
+                      <Icon
+                        key={value}
+                        name={
+                          value <= Math.round(averageRating)
+                            ? 'starFilled'
+                            : 'star'
+                        }
+                        size={16}
+                        color={
+                          value <= Math.round(averageRating)
+                            ? theme.amber
+                            : theme.subtext
+                        }
+                      />
+                    ))}
+                  </View>
+                  <Text
+                    style={[styles.reviewSummaryText, { color: theme.text }]}
+                  >
+                    {averageRating.toFixed(1)} · {approvedReviews.length}{' '}
+                    {approvedReviews.length === 1 ? 'review' : 'reviews'}
+                  </Text>
+                </View>
+              )}
+              {visibleReviews.map((review, index) => {
+                const isOwn = review.is_own;
+                return (
+                  <View
+                    key={review.id}
+                    style={[
+                      styles.reviewRow,
+                      index > 0 && styles.reviewRowDivider,
+                    ]}
+                  >
+                    <View style={styles.reviewRowHeader}>
+                      <View style={styles.reviewStars}>
+                        {[1, 2, 3, 4, 5].map((value) => (
+                          <Icon
+                            key={value}
+                            name={
+                              value <= review.rating ? 'starFilled' : 'star'
+                            }
+                            size={13}
+                            color={
+                              value <= review.rating
+                                ? theme.amber
+                                : theme.subtext
+                            }
+                          />
+                        ))}
+                      </View>
+                      <Text
+                        style={[styles.reviewMeta, { color: theme.subtext }]}
+                      >
+                        QuietHaven visitor ·{' '}
+                        {formatRelativeTime(review.created_at)}
+                      </Text>
+                      {review.status === 'pending' && (
+                        <View
+                          style={[
+                            styles.reviewPendingChip,
+                            { backgroundColor: theme.brandSoft },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.reviewPendingText,
+                              { color: theme.chipText },
+                            ]}
+                          >
+                            Pending approval
+                          </Text>
+                        </View>
+                      )}
+                    </View>
+                    {review.body ? (
+                      <Text
+                        style={[styles.reviewBody, { color: theme.text }]}
+                      >
+                        {review.body}
+                      </Text>
+                    ) : null}
+                    {review.chips.length > 0 && (
+                      <View style={styles.reviewChips}>
+                        {review.chips.map((chip) => (
+                          <View
+                            key={chip}
+                            style={[
+                              styles.reviewChip,
+                              { backgroundColor: theme.brandSoft },
+                            ]}
+                          >
+                            <Icon
+                              name="check"
+                              size={11}
+                              color={theme.chipText}
+                            />
+                            <Text
+                              style={[
+                                styles.reviewChipText,
+                                { color: theme.chipText },
+                              ]}
+                            >
+                              {chip}
+                            </Text>
+                          </View>
+                        ))}
+                      </View>
+                    )}
+                    <View style={styles.reviewActions}>
+                      {isOwn ? (
+                        <TouchableOpacity
+                          accessibilityRole="button"
+                          accessibilityLabel="Delete my review"
+                          onPress={() => deleteReview(review.id)}
+                          style={styles.reviewAction}
+                        >
+                          <Icon name="trash" size={13} color={theme.danger} />
+                          <Text
+                            style={[
+                              styles.reviewActionText,
+                              { color: theme.danger },
+                            ]}
+                          >
+                            Delete
+                          </Text>
+                        </TouchableOpacity>
+                      ) : (
+                        <TouchableOpacity
+                          accessibilityRole="button"
+                          accessibilityLabel="Report this review"
+                          onPress={() => setReviewToReport(review)}
+                          style={styles.reviewAction}
+                        >
+                          <Icon
+                            name="flag"
+                            size={13}
+                            color={theme.subtext}
+                          />
+                          <Text
+                            style={[
+                              styles.reviewActionText,
+                              { color: theme.subtext },
+                            ]}
+                          >
+                            Report
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
+                  </View>
+                );
+              })}
+              {displayableReviews.length > 3 && (
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  onPress={() => setShowAllReviews((value) => !value)}
+                  style={styles.reviewShowAll}
+                >
+                  <Text
+                    style={[styles.reviewShowAllText, { color: theme.brand }]}
+                  >
+                    {showAllReviews
+                      ? 'Show fewer reviews'
+                      : `See all ${displayableReviews.length} reviews`}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </>
+          )}
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={[styles.ghostButton, { borderColor: theme.border }]}
+            onPress={() => setReviewSheetVisible(true)}
+          >
+            <Icon name="plus" size={14} color={theme.brand} />
+            <Text style={[styles.ghostButtonText, { color: theme.brand }]}>
+              Write a review
+            </Text>
+          </TouchableOpacity>
+          {reviewDeleteError && (
+            <Text
+              style={[
+                styles.deleteReportText,
+                styles.deleteReportError,
+                { color: theme.amber },
+              ]}
+            >
+              {reviewDeleteError}
+            </Text>
+          )}
+        </View>
+      </View>
+
       {childLibraries.length > 0 && (
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: theme.text }]}>
@@ -848,6 +1141,43 @@ export default function LocationDetailsScreen() {
         subject={`QuietHaven community report: ${location.name}`}
         intro="Does something in the community reports look offensive, spammy or wrong? Tell us and we review every report."
         placeholder="e.g. An offensive note, spam, or a report that looks wrong."
+      />
+      <WriteReviewSheet
+        visible={reviewSheetVisible}
+        onClose={() => setReviewSheetVisible(false)}
+        locationName={location.name}
+        locationSlug={location.slug}
+        onSubmitted={() => {
+          setReviewThanks(true);
+          setShowAllReviews(true);
+          setReviewsRefresh((value) => value + 1);
+        }}
+      />
+      <ListingReportSheet
+        visible={reviewToReport !== null}
+        onClose={() => setReviewToReport(null)}
+        locationName={location.name}
+        address={location.address}
+        extraLines={
+          reviewToReport
+            ? [
+                `Review ID: ${reviewToReport.id}`,
+                `Rating: ${reviewToReport.rating} stars`,
+              ]
+            : undefined
+        }
+        title="Report a review"
+        subject={`QuietHaven review report: ${location.name}`}
+        intro={
+          reviewToReport
+            ? `Review (${reviewToReport.rating} stars, ${formatRelativeTime(
+                reviewToReport.created_at,
+              )}): "${
+                reviewToReport.body ?? '(no written text)'
+              }" — tell us why this review should be looked at.`
+            : undefined
+        }
+        placeholder="e.g. Offensive, spammy, or clearly not about this place."
       />
     </ScrollView>
   );
@@ -1742,5 +2072,100 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: 'center',
     marginTop: 10,
+  },
+  reviewThanks: {
+    fontFamily: Fonts.semibold,
+    fontSize: 12.7,
+    marginBottom: 10,
+  },
+  reviewSummary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  reviewStars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 1,
+  },
+  reviewSummaryText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 13.8,
+  },
+  reviewRow: {
+    paddingTop: 12,
+  },
+  reviewRowDivider: {
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(0, 0, 0, 0.08)',
+    marginTop: 12,
+  },
+  reviewRowHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 7,
+  },
+  reviewMeta: {
+    fontFamily: Fonts.body,
+    fontSize: 11,
+  },
+  reviewPendingChip: {
+    borderRadius: 999,
+    paddingVertical: 3,
+    paddingHorizontal: 8,
+  },
+  reviewPendingText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 10.5,
+  },
+  reviewBody: {
+    fontFamily: Fonts.body,
+    fontSize: 13.8,
+    lineHeight: 19.5,
+    marginTop: 7,
+  },
+  reviewChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 8,
+  },
+  reviewChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderRadius: 999,
+    paddingVertical: 4,
+    paddingHorizontal: 9,
+  },
+  reviewChipText: {
+    fontFamily: Fonts.body,
+    fontSize: 11,
+  },
+  reviewActions: {
+    flexDirection: 'row',
+    marginTop: 8,
+  },
+  reviewAction: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingVertical: 4,
+    paddingRight: 8,
+  },
+  reviewActionText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 11.6,
+  },
+  reviewShowAll: {
+    alignSelf: 'center',
+    marginTop: 12,
+    paddingVertical: 4,
+  },
+  reviewShowAllText: {
+    fontFamily: Fonts.semibold,
+    fontSize: 12.7,
   },
 });

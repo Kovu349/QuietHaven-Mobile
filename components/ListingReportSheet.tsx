@@ -19,6 +19,8 @@ type ListingReportSheetProps = {
   /** Set when reporting one specific listing; omitted in Settings. */
   locationName?: string;
   address?: string;
+  /** Extra context lines included in the email body (e.g. review ID). */
+  extraLines?: string[];
   /** Overrides so the same sheet can collect other kinds of report. */
   title?: string;
   subject?: string;
@@ -35,6 +37,7 @@ export function ListingReportSheet({
   onClose,
   locationName,
   address,
+  extraLines,
   title = 'Report a wrong listing',
   subject,
   intro,
@@ -62,6 +65,7 @@ export function ListingReportSheet({
     const lines = [
       locationName ? `Listing: ${locationName}` : 'Which listing is wrong?',
       ...(address ? [`Address: ${address}`] : []),
+      ...(extraLines ?? []),
       '',
       text.trim(),
     ];

@@ -15,7 +15,7 @@ export const privacyPolicy: PolicySection[] = [
     text: 'Location (optional): when you tap Near me, your device location is used to sort places by distance. It is used on your device only - never stored or sent to us.',
   },
   {
-    text: 'Community reports: when you send a report (noise, crowd, seating, amenities and an optional note), it is stored in our database with an anonymous session id and shown to other users for 3 hours. You can delete your own report in the app. Notes are limited to 500 characters.',
+    text: 'Community reports: when you send a report (noise, crowd, seating, amenities and an optional note), it is stored in our database with an anonymous session id and shown to other users for 3 hours. You can delete your own report in the app. Notes are limited to 500 characters. Reviews: when you submit a review (star rating, optional short text and highlights), it is stored with your anonymous session id and stays hidden until we approve it, then it is shown to other users. You can delete your own review in the app. Review text is limited to 280 characters.',
   },
   {
     text: 'Saved places: stored only on your device.',
@@ -32,7 +32,7 @@ export const privacyPolicy: PolicySection[] = [
   },
   { heading: 'Retention', text: '' },
   {
-    text: 'Reports expire after 3 hours and can be deleted by their author. Anonymous event counts are kept until the developer deletes them.',
+    text: 'Condition reports expire after 3 hours and can be deleted by their author. Reviews stay until their author deletes them or we remove them during moderation. Anonymous event counts are kept until the developer deletes them.',
   },
   { heading: 'Children', text: '' },
   { text: 'QuietHaven is not directed at children under 13.' },
@@ -48,7 +48,7 @@ export const termsOfUse: PolicySection[] = [
     text: 'QuietHaven is free and provided as is, without warranties. Hours and amenities can be wrong or out of date - always double-check before you travel.',
   },
   {
-    text: 'Community reports must be honest and respectful. No spam, harassment, hate or illegal content. We may hide or delete reports that break this rule, and may block repeat offenders.',
+    text: 'Community reports and reviews must be honest and respectful. No spam, harassment, hate or illegal content. Reviews are checked before they become public. We may hide or delete reports and reviews that break this rule, and may block repeat offenders.',
   },
   {
     text: 'Submitted reports are visible to other QuietHaven users for 3 hours. Only report what you can see, and do not include personal information in a note.',

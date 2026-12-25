@@ -30,7 +30,7 @@ export type LocationConditions = {
 const notConfigured = () =>
   new Error('Community reports are not configured yet.');
 
-async function getSignedInClient() {
+export async function getSignedInClient() {
   const supabase = getSupabase();
   if (!supabase) throw notConfigured();
 
