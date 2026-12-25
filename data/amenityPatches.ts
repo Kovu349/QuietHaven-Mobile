@@ -18,8 +18,21 @@ export const amenityPatches: Record<
     studyRooms: true,
     computers: true,
   },
-  'denton-emily-fowler-library': { wifi: true, outlets: true, computers: true },
-  'denton-south-branch-library': { wifi: true, outlets: true, computers: true },
+  'denton-emily-fowler-library': {
+    wifi: true,
+    outlets: true,
+    parking: true, // cityofdenton.com documents library parking lots (including parking-lot Wi-Fi)
+    computers: true,
+  },
+  'denton-south-branch-library': {
+    wifi: true,
+    outlets: true,
+    parking: true, // cityofdenton.com documents library parking lots (including parking-lot Wi-Fi)
+    computers: true,
+  },
+  'denton-north-branch-library': {
+    parking: true, // cityofdenton.com documents library parking lots (including parking-lot Wi-Fi)
+  },
   'south-irving-library': {
     wifi: true,
     outlets: true,
@@ -36,7 +49,11 @@ export const amenityPatches: Record<
   // and outlets almost everywhere) stay unknown.
   'dallas-central-library': { wifi: true },
   'dallas-audelia-road-library': { wifi: true, parking: true },
-  'dallas-lakewood-library': { wifi: true, computers: true },
+  'dallas-lakewood-library': {
+    wifi: true,
+    restrooms: true, // 2024 bond ADA restroom renovation (advocatemag.com / District 14 office, target Apr 2026)
+    computers: true,
+  },
   'dallas-preston-royal-library': {
     wifi: true,
     parking: true,
@@ -97,13 +114,20 @@ export const amenityPatches: Record<
   },
 
   // Phone-confirmed (Dec 2026): outlets for students at Dallas College.
+  // Restrooms (Dec 2026): official dallascollege.edu campus maps,
+  // family/lactation listings, and SB 8 multi-occupant restroom notice
+  // cover all seven main campuses (campus buildings serving each library).
   'dallas-college-richland-library': { outlets: true },
-  'dallas-college-brookhaven-library': { outlets: true },
-  'dallas-college-cedar-valley-library': { outlets: true },
-  'dallas-college-eastfield-library': { outlets: true },
-  'dallas-college-el-centro-library': { outlets: true },
-  'dallas-college-mountain-view-library': { outlets: true },
-  'dallas-college-north-lake-library': { outlets: true },
+  'dallas-college-brookhaven-library': { outlets: true, restrooms: true },
+  'dallas-college-cedar-valley-library': { outlets: true, restrooms: true },
+  'dallas-college-eastfield-library': { outlets: true, restrooms: true },
+  'dallas-college-el-centro-library': { outlets: true, restrooms: true },
+  'dallas-college-mountain-view-library': { outlets: true, restrooms: true },
+  'dallas-college-north-lake-library': { outlets: true, restrooms: true },
+  // Parking (Dec 2026): official utdallas.edu documents visitor + green permit parking.
+  'ut-dallas-callier-library': { parking: true },
+  // Parking (Dec 2026): official tccd.edu documents Trinity River campus parking (permit required).
+  'tcc-trinity-river-library': { parking: true },
 
   // Researched Dec 2026 (official pages / venue listings).
   'carrollton-hebron-josey-library': {
@@ -116,7 +140,19 @@ export const amenityPatches: Record<
     outlets: true,
     studyRooms: true,
   },
-  'frisco-public-library': { outlets: true },
+  'frisco-public-library': {
+    outlets: true,
+    restrooms: true, // Confirmed across atly.com and wanderlog.com visitor reviews (Dec 2026)
+  },
+  'rowlett-public-library': {
+    parking: true, // Official rowletttx.gov downtown parking map + eventeny.com (Dec 2026)
+  },
+  'mckinney-hall-library': {
+    parking: true, // Official mckinneytexas.org north-side lot + downtownmckinney.com (Dec 2026)
+  },
+  'mckinney-gay-library': {
+    parking: true, // Official mckinneytexas.org dedicated on-site lot (Dec 2026)
+  },
   'grand-prairie-main-library': {
     outlets: true,
     studyRooms: true,
@@ -129,6 +165,19 @@ export const amenityPatches: Record<
   'azle-memorial-library': {
     restrooms: true,
     studyRooms: true,
+    parking: true,
+  },
+  // Hurst and Euless: confirmed firsthand by Reddit user deb_83
+  // (Dec 2026). Hurst has plenty of outlets, 2 restrooms (2 regular
+  // stalls + 1 accessible stall), and seating. Euless has restrooms
+  // (stalls not inspected) and plenty of parking.
+  'hurst-public-library': {
+    outlets: true,
+    restrooms: true,
+    seating: true,
+  },
+  'euless-public-library': {
+    restrooms: true,
     parking: true,
   },
   // Restrooms: official Library Policies (adopted Dec 2025, current)

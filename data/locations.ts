@@ -2771,6 +2771,41 @@ const baseLocations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.eulesstx.gov/departments/library',
   },
+  {
+    id: '85',
+    slug: 'rootbound-kava-richland-hills',
+    name: 'Rootbound Kava',
+    category: 'Coffee Shop',
+    address: '7264 Glenview Dr, Richland Hills, TX 76180',
+    latitude: null,
+    longitude: null,
+    website: 'https://panthercityclubhouse.com',
+    hours: {
+      monday: '12:00 PM–2:00 AM',
+      tuesday: '12:00 PM–2:00 AM',
+      wednesday: '12:00 PM–2:00 AM',
+      thursday: '12:00 PM–2:00 AM',
+      friday: '12:00 PM–2:00 AM',
+      saturday: '12:00 PM–2:00 AM',
+      sunday: '12:00 PM–2:00 AM',
+    },
+    amenities: {
+      wifi: true,
+      outlets: null,
+      restrooms: null,
+      seating: true,
+      studyRooms: null,
+      parking: null,
+      computers: null,
+    },
+    noiseLevel: null,
+    notes:
+      'Alcohol-free kava bar inside Panther City Clubhouse. A Reddit visitor (Dec 2026) reports a designated quiet room; the clubhouse also features a shared Work Room (private reservations available) and cozy reading corners. General daily hours are 12 PM–2 AM; check ahead for events or holiday changes.',
+    lastVerified: '2026-12-25',
+    verifiedBy: 'quiethaven',
+    verifiedFields: ['identity', 'hours'],
+    sourceUrl: 'https://panthercityclubhouse.com',
+  },
 ];
 
 // Dallas Public Library's official 2026-27 holiday list

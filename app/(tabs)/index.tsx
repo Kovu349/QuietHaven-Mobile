@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
+import { FindMySpace } from '../../components/FindMySpace';
 import { Icon, type IconName } from '../../components/Icon';
 import { LocationCard } from '../../components/LocationCard';
 import { Fonts } from '../../constants/Typography';
@@ -82,6 +83,7 @@ const activities: Activity[] = [
 export default function DiscoverScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const [mode, setMode] = useState<'browse' | 'find'>('browse');
   const [search, setSearch] = useState('');
   const [activeActivity, setActiveActivity] = useState('all');
   const [nearMe, setNearMe] = useState(false);
@@ -202,25 +204,92 @@ export default function DiscoverScreen() {
       <View style={styles.titleRow}>
         <View style={styles.titleText}>
           <Text style={[styles.heading, { color: theme.text }]}>
-            Discover
+            {mode === 'browse' ? 'Discover' : 'Find my space'}
           </Text>
           <Text
             style={[styles.introduction, { color: theme.subtext }]}
           >
-            Find a space that fits what you&apos;re doing.
+            {mode === 'browse'
+              ? "Find a space that fits what you're doing."
+              : 'One session in DFW — confirmed details only.'}
           </Text>
         </View>
       </View>
 
       <View
         style={[
-          styles.searchContainer,
+          styles.modeToggle,
           {
             backgroundColor: theme.card,
             borderColor: theme.border,
           },
         ]}
       >
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityState={{ selected: mode === 'browse' }}
+          onPress={() => setMode('browse')}
+          style={[
+            styles.modeBtn,
+            mode === 'browse' && { backgroundColor: theme.brand },
+          ]}
+        >
+          <Icon
+            name="search"
+            size={13}
+            color={mode === 'browse' ? theme.onBrand : theme.subtext}
+          />
+          <Text
+            style={[
+              styles.modeBtnText,
+              {
+                color: mode === 'browse' ? theme.onBrand : theme.subtext,
+              },
+            ]}
+          >
+            Browse
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityState={{ selected: mode === 'find' }}
+          onPress={() => setMode('find')}
+          style={[
+            styles.modeBtn,
+            mode === 'find' && { backgroundColor: theme.brand },
+          ]}
+        >
+          <Icon
+            name="compass"
+            size={13}
+            color={mode === 'find' ? theme.onBrand : theme.subtext}
+          />
+          <Text
+            style={[
+              styles.modeBtnText,
+              {
+                color: mode === 'find' ? theme.onBrand : theme.subtext,
+              },
+            ]}
+          >
+            Find my space
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {mode === 'find' ? (
+        <FindMySpace />
+      ) : (
+        <>
+          <View
+            style={[
+              styles.searchContainer,
+              {
+                backgroundColor: theme.card,
+                borderColor: theme.border,
+              },
+            ]}
+          >
         <Icon name="search" size={20} color={theme.subtext} />
         <TextInput
           placeholder="Search places, cities, or addresses"
@@ -359,6 +428,8 @@ export default function DiscoverScreen() {
           </TouchableOpacity>
         </View>
       )}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -391,7 +462,28 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.body,
     fontSize: 14.9,
     lineHeight: 21.6,
-    marginBottom: 17,
+    marginBottom: 14,
+  },
+  modeToggle: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderRadius: 999,
+    padding: 3,
+    marginBottom: 14,
+  },
+  modeBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    borderRadius: 999,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+  },
+  modeBtnText: {
+    fontFamily: Fonts.bold,
+    fontSize: 12.8,
   },
   searchContainer: {
     flexDirection: 'row',

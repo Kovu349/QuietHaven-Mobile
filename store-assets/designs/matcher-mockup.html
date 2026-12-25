@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · Find my space concept mockup v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+   * "Find my space" session-matcher concept mockup (static, for visual review only).
+   * Tokens mirror constants/Colors.ts (light) and constants/Typography.ts:
+   * Haven Teal #2F6F5E, Deep Ink #202A2E, Slate #5E686E, Mist #EFEFEC,
+   * Sage #DCE8E2, border #E3E4DF, Amber #B4741A, chip text #24584A.
+   * Phone content is 390 x 844 (iPhone 12), as in the store designs.
+   * Venue names, addresses, hours and checks below are fictional samples.
+   * No numeric scores are shown anywhere.
+   * v2: Browse/Find mode switch on Discover, all seven amenities, custom
+   * duration stepper + typed hours, typed budget range — and plain
+   * LocationCard-style results (no "Why this matches" block).
+   */
+  :root {
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --faint: #7C868A;
+    --mist: #EFEFEC;
+    --card: #FFFFFF;
+    --teal: #2F6F5E;
+    --teal-deep: #24584A;
+    --sage: #DCE8E2;
+    --line: #E3E4DF;
+    --amber: #B4741A;
+    --amber-soft: #FBF3E0;
+    --unknown-bg: #F1F1ED;
+    --unknown-line: #C4C9C7;
+  }
+
+  * { box-sizing: border-box; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; }
+
+  body {
+    margin: 0;
+    padding: 52px 44px 48px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 620px at 12% -6%, rgba(255, 255, 255, .85), transparent 60%),
+      radial-gradient(900px 700px at 92% 8%, rgba(220, 232, 226, .9), transparent 62%),
+      linear-gradient(180deg, #EFF0EA 0%, #E4E9E1 100%);
+  }
+
+  /* ---------- Page header ---------- */
+  .page-head {
+    width: min(1360px, 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 46px;
+  }
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .page-head h1 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    line-height: 1.05;
+    margin-top: 10px;
+  }
+  .page-head .sub {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin-top: 12px;
+    max-width: 660px;
+  }
+  .sample-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    margin-bottom: 6px;
+  }
+  .sample-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+  /* ---------- Board of phones ---------- */
+  .board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px 48px;
+    width: min(1420px, 100%);
+  }
+  .screen-col { width: 390px; flex: none; }
+
+  .screen-label { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .step {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    color: var(--teal);
+    background: var(--sage);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .screen-label h2 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+  .screen-caption {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin-top: 18px;
+    padding: 0 2px;
+    max-width: 378px;
+  }
+
+  /* ---------- Phone frame (390 x 844 content) ---------- */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--mist);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 10px #101614, 0 24px 60px rgba(32, 42, 46, .20);
+  }
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 26px;
+    background: #101614;
+    border-radius: 0 0 18px 18px;
+    z-index: 6;
+  }
+  .home-indicator {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 134px; height: 5px;
+    border-radius: 999px;
+    background: rgba(32, 42, 46, .32);
+    z-index: 7;
+  }
+  .ic { flex: none; display: block; }
+
+  /* ---------- Shared screen chrome ---------- */
+  .screen {
+    height: 100%;
+    padding: 0 20px 22px;
+    background: var(--mist);
+    display: flex;
+    flex-direction: column;
+  }
+  .statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px 2px 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+
+  .back-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 8px; }
+  .round-btn {
+    width: 40px; height: 40px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+  .edit-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; font-weight: 700; color: var(--teal);
+    background: none; border: 0; padding: 6px 2px; cursor: pointer;
+  }
+
+  .screen-title {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+    line-height: 1.06;
+  }
+  .screen-title.small { font-size: 25px; }
+  .screen-intro { font-size: 13.5px; line-height: 18px; color: var(--slate); margin-top: 4px; }
+  .screen-intro b { color: var(--teal-deep); font-weight: 600; }
+
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin: 11px 0 6px;
+  }
+  .section-head.first { margin-top: 12px; }
+  .section-label {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 15.5px; font-weight: 700; letter-spacing: -.2px; color: var(--ink);
+  }
+  .section-hint { font-size: 11.5px; font-weight: 500; color: var(--slate); }
+
+  /* ---------- Screen 1 · mode toggle, activities, duration, budget, amenities ---------- */
+  .mode-toggle {
+    display: flex;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    margin-top: 8px;
+  }
+  .mode-toggle button {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: none; border: 0;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12.7px; font-weight: 700; color: var(--slate);
+    cursor: pointer;
+  }
+  .mode-toggle button.on { background: var(--teal); color: #fff; }
+  .mode-toggle button .ic { color: currentColor; }
+
+  .activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .activity-card {
+    display: flex; align-items: center; gap: 8px;
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 7px 9px;
+    min-height: 44px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .activity-card .tile {
+    width: 30px; height: 30px; flex: none;
+    border-radius: 10px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+  }
+  .activity-card .label { font-size: 12.7px; font-weight: 700; line-height: 15.5px; }
+  .activity-card .desc { font-size: 10.5px; line-height: 13px; color: var(--slate); margin-top: 1px; white-space: nowrap; }
+  .activity-card .pick-dot {
+    position: absolute; top: 8px; right: 8px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    display: none; place-items: center;
+  }
+  .activity-card.on { border: 1.5px solid var(--teal); background: #F4F8F5; padding: 6.5px 8.5px; }
+  .activity-card.on .tile { background: var(--teal); color: #fff; }
+  .activity-card.on .pick-dot { display: grid; }
+
+  .segmented { display: flex; gap: 8px; }
+  .segment {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 8px;
+    font-size: 12.7px; font-weight: 600; color: var(--slate);
+    cursor: pointer;
+  }
+  .segment.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .segment .ic { color: currentColor; }
+
+  /* Duration: hours + minutes inputs, or "Until close" */
+  .duration-row { display: flex; align-items: center; gap: 8px; }
+  .duration-field {
+    flex: 1;
+    height: 40px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 10px;
+    min-width: 0;
+  }
+  .duration-field:focus-within { border: 1.5px solid var(--teal); background: #F4F8F5; }
+  .duration-field input {
+    width: 34px;
+    border: 0; outline: none; background: none;
+    font-size: 15px; font-weight: 700; color: var(--ink);
+    text-align: center;
+    padding: 0;
+    min-width: 0;
+  }
+  .duration-field span { font-size: 12px; font-weight: 600; color: var(--slate); }
+  .duration-fields { display: flex; align-items: center; gap: 6px; flex: 1.35; min-width: 0; transition: opacity .15s; }
+  .duration-fields.is-disabled { opacity: .45; }
+  .until-chip {
+    flex: 1;
+    height: 40px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 12.5px; font-weight: 600; color: var(--slate);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .until-chip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .until-chip .ic { color: currentColor; }
+
+  /* Budget: Free vs Pick a price range */
+  .budget-mode { display: flex; gap: 8px; }
+  .budget-chip {
+    flex: 1;
+    height: 38px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 12.5px; font-weight: 600; color: var(--slate);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .budget-chip.wide-chip { flex: 1.5; }
+  .budget-chip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .budget-chip .ic { color: currentColor; }
+  .budget-chip .check-icon { display: none; }
+  .budget-chip.on .check-icon { display: inline-flex; }
+  .budget-range { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+  .budget-range.is-hidden { display: none; }
+  .money-field {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px 11px 7px;
+    min-width: 0;
+  }
+  .money-field:focus-within { border: 1.5px solid var(--teal); background: #F4F8F5; padding: 5.5px 10.5px 6.5px; }
+  .money-field .money-label {
+    display: flex; align-items: center; gap: 3px;
+    font-size: 9px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .money-field .money-row { display: flex; align-items: baseline; gap: 3px; margin-top: 2px; }
+  .money-field .money-sign { font-size: 14px; font-weight: 700; color: var(--slate); }
+  .money-field input {
+    border: 0; outline: none; background: none;
+    width: 100%; min-width: 0;
+    font-size: 16px; font-weight: 700; color: var(--ink);
+    padding: 0;
+  }
+  .budget-dash { display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--slate); flex: none; }
+  .budget-caption { font-size: 11px; line-height: 15px; color: var(--slate); margin-top: 7px; }
+
+  .musthave-rows { display: flex; flex-direction: column; gap: 6px; }
+  .musthave-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .musthave-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .musthave {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 6px;
+    font-size: 11.8px; font-weight: 600; color: var(--slate);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .musthave .ic { color: var(--teal); }
+  .musthave.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .musthave.on .ic { color: #fff; }
+  .musthave .plus-icon { display: inline-flex; }
+  .musthave.on .plus-icon { display: none; }
+  .musthave .check-icon { display: none; }
+  .musthave.on .check-icon { display: inline-flex; }
+
+  .micro-note {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 11.3px; line-height: 15px; color: var(--slate);
+    margin-top: 8px;
+  }
+  .micro-note .ic { margin-top: 1px; color: var(--slate); }
+
+  .primary-btn {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    background: var(--teal); color: #fff;
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 14.5px; font-weight: 700;
+    cursor: pointer;
+  }
+  .primary-btn .ic { color: #fff; }
+  .btn-note { text-align: center; font-size: 11.6px; line-height: 16px; color: var(--slate); margin-top: 10px; }
+
+  /* ---------- Summary strip (screens 2 & 3) ---------- */
+  .summary-strip {
+    display: flex; align-items: flex-start; gap: 9px;
+    background: var(--sage);
+    border-radius: 12px;
+    padding: 8px 11px;
+    margin-top: 9px;
+  }
+  .summary-strip .ic { color: var(--teal); margin-top: 1px; }
+  .summary-strip .summary-main { font-size: 13.3px; font-weight: 700; color: var(--teal-deep); line-height: 17px; }
+  .summary-strip .summary-sub { font-size: 11.8px; line-height: 16px; color: var(--teal-deep); opacity: .82; margin-top: 1px; }
+
+  .matches-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 10px 0 7px;
+  }
+  .matches-title {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 17.5px; font-weight: 700; letter-spacing: -.2px;
+  }
+  .matches-count { font-size: 11.6px; font-weight: 500; color: var(--slate); margin-left: 7px; font-family: Inter, sans-serif; }
+
+  /* ---------- Location cards (mirrors components/LocationCard.tsx) ---------- */
+  .loc-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 14px 9px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(32, 42, 46, .04);
+  }
+  .loc-head { display: flex; align-items: flex-start; gap: 11px; }
+  .loc-tile {
+    width: 38px; height: 38px; flex: none;
+    border-radius: 12px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+  }
+  .loc-title-wrap { flex: 1; min-width: 0; }
+  .loc-name { font-size: 15.5px; font-weight: 700; line-height: 19px; }
+  .loc-category { font-size: 12px; line-height: 16px; color: var(--slate); margin-top: 1px; }
+  .loc-chev { color: var(--slate); margin-top: 10px; }
+  .loc-addr {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12.3px; color: var(--slate);
+    margin-top: 8px;
+  }
+  .loc-addr .dist { margin-left: auto; font-weight: 600; color: var(--teal-deep); display: inline-flex; align-items: center; gap: 3px; }
+
+  .status-row { margin-top: 8px; }
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sage);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 10.8px; font-weight: 600; color: var(--teal-deep);
+  }
+  .open-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: none; }
+
+  .amen-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .amen-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--sage);
+    color: var(--teal-deep);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.6px; font-weight: 600; line-height: 14px;
+  }
+  .amen-chip .ic { color: var(--teal); }
+  .amen-chip.unknown {
+    background: var(--unknown-bg);
+    border: 1px dashed var(--unknown-line);
+    color: var(--slate);
+    padding: 4px 7px;
+  }
+  .amen-chip.unknown .ic { color: var(--slate); }
+  .amen-chip.unknown .q-badge {
+    width: 14px; height: 14px; flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--unknown-line);
+    background: var(--card);
+    color: var(--slate);
+    font-size: 10px; font-weight: 700; line-height: 12px;
+    display: grid; place-items: center;
+  }
+  .amen-chip.more {
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--slate);
+    padding: 4px 7px;
+  }
+
+  .trust-row {
+    display: flex; align-items: center; gap: 5px;
+    border-top: 1px dashed var(--line);
+    padding-top: 8px;
+    margin-top: 10px;
+    font-size: 11.6px; font-weight: 600; color: var(--teal);
+  }
+  .trust-row .ic { color: var(--teal); }
+  .trust-row.amber { color: var(--amber); }
+  .trust-row.amber .ic { color: var(--amber); }
+  .trust-row .sample-tag {
+    margin-left: auto;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .3px;
+    color: var(--amber); background: var(--amber-soft);
+    border-radius: 6px; padding: 2px 6px;
+  }
+
+  .hidden-strip {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px dashed var(--unknown-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .55);
+    padding: 9px 12px;
+    margin-top: 1px;
+  }
+  .hidden-strip .ic { color: var(--slate); }
+  .hidden-strip p { flex: 1; font-size: 12.3px; line-height: 17px; color: var(--slate); }
+  .hidden-strip p b { color: var(--ink); font-weight: 700; }
+  .text-btn {
+    flex: none;
+    background: none; border: 0;
+    font-size: 12.7px; font-weight: 700; color: var(--teal);
+    padding: 4px 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 2px;
+  }
+
+  /* ---------- Screen 3 · empty / low-match ---------- */
+  .empty-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px 14px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .empty-icon {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+    margin: 0 auto 10px;
+  }
+  .empty-title { font-size: 15.4px; font-weight: 700; }
+  .empty-text { font-size: 12.7px; line-height: 18.7px; color: var(--slate); margin-top: 6px; }
+  .empty-text b { color: var(--ink); font-weight: 600; }
+
+  .suggest-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 13px;
+    margin-bottom: 7px;
+  }
+  .suggest-top { display: flex; align-items: flex-start; gap: 11px; }
+  .suggest-tile {
+    width: 36px; height: 36px; flex: none;
+    border-radius: 11px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+  }
+  .suggest-title { font-size: 13.8px; font-weight: 700; line-height: 18px; }
+  .suggest-text { font-size: 12.3px; line-height: 17px; color: var(--slate); margin-top: 2px; }
+  .suggest-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .relax-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.7px; font-weight: 700;
+    cursor: pointer;
+  }
+  .suggest-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--sage); color: var(--teal-deep);
+    border-radius: 8px; padding: 5px 8px;
+    font-size: 11.6px; font-weight: 600; line-height: 14px;
+  }
+  .suggest-chip .ic { color: var(--teal); }
+  .suggest-chip.off {
+    background: var(--unknown-bg);
+    border: 1px dashed var(--unknown-line);
+    color: var(--slate);
+    padding: 4px 7px;
+  }
+  .again-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 14px; font-weight: 600; color: var(--teal);
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .page-foot {
+    margin-top: 44px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--slate);
+    text-align: center;
+    max-width: 760px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon set: stroke paths mirror components/Icon.tsx (1.7 width, round caps). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.2a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></g></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5"/><path d="M15 2v5"/><path d="M6 7h12v3a6 6 0 0 1-12 0V7Z"/><path d="M12 16v6"/></g></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4H4v-4Z"/><path d="M6 17v3"/><path d="M18 17v3"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 1.5-4.5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 1.5L19 12"/><path d="M4 12h16v5H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.5A5.5 5.5 0 0 1 21 20"/></g></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5"/></g></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><circle cx="12" cy="17" r=".5"/></g></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z"/></g></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 3v18"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></g></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></g></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/><path d="M6 3v2"/><path d="M10 3v2"/><path d="M14 3v2"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-restroom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16H7z"/><circle cx="14" cy="12" r="1"/></g></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 7 3 3"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="page-head">
+  <div>
+    <span class="eyebrow">QuietHaven · Proposed feature · v2</span>
+    <h1>Find my space, without the guesswork</h1>
+    <p class="sub">v2: a Browse / Find my space mode switch on Discover, all seven amenities, custom duration and budget controls — and results that look like normal place cards. Unknowns stay flagged “?”, never invented.</p>
+  </div>
+  <span class="sample-pill"><span class="dot"></span>Concept mockup v2 — fictional sample places</span>
+</header>
+
+<main class="board">
+
+  <!-- ============ Screen 1 · Find my space setup ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">01</span><h2>Setup — mode switch (v2)</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="mode-toggle" data-group="mode" role="group" aria-label="Discover mode">
+          <button type="button" aria-pressed="false"><svg class="ic" width="13" height="13"><use href="#i-search"/></svg>Browse</button>
+          <button type="button" class="on" aria-pressed="true"><svg class="ic" width="13" height="13"><use href="#i-compass"/></svg>Find my space</button>
+        </div>
+
+        <h3 class="screen-title" style="margin-top:14px">Find my space</h3>
+        <p class="screen-intro">One session near Richardson — <b>confirmed details only</b>.</p>
+
+        <div class="section-head first">
+          <span class="section-label">What are you doing?</span>
+        </div>
+        <div class="activity-grid" data-group="activity">
+          <button type="button" class="activity-card on" aria-pressed="true">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-volume"/></svg></span>
+            <span><span class="label">Quiet study</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+          <button type="button" class="activity-card" aria-pressed="false">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-laptop"/></svg></span>
+            <span><span class="label">Remote work</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+          <button type="button" class="activity-card" aria-pressed="false">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-users"/></svg></span>
+            <span><span class="label">Group study</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+          <button type="button" class="activity-card" aria-pressed="false">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-video"/></svg></span>
+            <span><span class="label">Video calls</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+          <button type="button" class="activity-card" aria-pressed="false">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-book"/></svg></span>
+            <span><span class="label">Reading</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+          <button type="button" class="activity-card" aria-pressed="false">
+            <span class="tile"><svg class="ic" width="18" height="18"><use href="#i-coffee"/></svg></span>
+            <span><span class="label">Just relax</span></span>
+            <span class="pick-dot"><svg class="ic" width="11" height="11"><use href="#i-check"/></svg></span>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label">How long?</span>
+        </div>
+        <div class="duration-row">
+          <div class="duration-fields" id="duration-fields">
+            <label class="duration-field" aria-label="Hours">
+              <input id="duration-hours" type="number" min="0" max="24" value="2" inputmode="numeric">
+              <span>hr</span>
+            </label>
+            <label class="duration-field" aria-label="Minutes">
+              <input id="duration-minutes" type="number" min="0" max="59" value="30" inputmode="numeric">
+              <span>min</span>
+            </label>
+          </div>
+          <button type="button" class="until-chip" id="duration-until" aria-pressed="false">Until close</button>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label">Budget</span>
+          <span class="section-hint">Per visit</span>
+        </div>
+        <div class="budget-mode" data-group="budget" id="budget-mode">
+          <button type="button" class="budget-chip" data-mode="free" aria-pressed="false"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span>Free</button>
+          <button type="button" class="budget-chip wide-chip on" data-mode="range" aria-pressed="true"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span>Pick a price range</button>
+        </div>
+        <div class="budget-range" id="budget-range">
+          <div class="money-field">
+            <span class="money-label">Min $</span>
+            <span class="money-row"><span class="money-sign">$</span><input id="budget-min" type="number" min="0" value="0" aria-label="Minimum budget in dollars"></span>
+          </div>
+          <span class="budget-dash">—</span>
+          <div class="money-field">
+            <span class="money-label">Max $</span>
+            <span class="money-row"><span class="money-sign">$</span><input id="budget-max" type="number" min="0" value="5" aria-label="Maximum budget in dollars"></span>
+          </div>
+        </div>
+        <p class="budget-caption">Libraries and campuses are free to enter. Cafés may expect a purchase — shown as unknown when we haven’t confirmed it.</p>
+
+        <div class="section-head">
+          <span class="section-label">Must-have amenities</span>
+        </div>
+        <div class="musthave-rows" data-group="musthaves">
+          <div class="musthave-grid-3">
+            <button type="button" class="musthave on" aria-pressed="true"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-wifi"/></svg>Wi-Fi</button>
+            <button type="button" class="musthave on" aria-pressed="true"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-plug"/></svg>Outlets</button>
+            <button type="button" class="musthave on" aria-pressed="true"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-seat"/></svg>Seating</button>
+          </div>
+          <div class="musthave-grid-2">
+            <button type="button" class="musthave" aria-pressed="false"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-restroom"/></svg>Restrooms</button>
+            <button type="button" class="musthave" aria-pressed="false"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-car"/></svg>Parking</button>
+          </div>
+          <div class="musthave-grid-2">
+            <button type="button" class="musthave" aria-pressed="false"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-book"/></svg>Study rooms</button>
+            <button type="button" class="musthave" aria-pressed="false"><span class="check-icon"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg></span><span class="plus-icon"><svg class="ic" width="12" height="12"><use href="#i-plus"/></svg></span><svg class="ic" width="13" height="13"><use href="#i-laptop"/></svg>Computers</button>
+          </div>
+        </div>
+
+        <p class="micro-note"><svg class="ic" width="13" height="13"><use href="#i-help"/></svg><span>Places without confirmed details stay visible with a ?</span></p>
+
+        <button type="button" class="primary-btn"><svg class="ic" width="17" height="17"><use href="#i-compass"/></svg>Find my space</button>
+      </div>
+    </div>
+
+    <p class="screen-caption">v2: entry is a Browse / Find my space toggle on Discover — not a new tab. Balanced 2×3 activity grid, simplified duration (hours + minutes or Until close), Free or Pick a price range, and a neat 3–2–2 amenity layout.</p>
+  </section>
+
+  <!-- ============ Screen 2 · Tailored results ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">02</span><h2>Results — plain cards (v2)</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="back-row">
+          <span class="round-btn"><svg class="ic" width="20" height="20"><use href="#i-chevron-left"/></svg></span>
+          <button type="button" class="edit-link"><svg class="ic" width="15" height="15"><use href="#i-sliders"/></svg>Edit request</button>
+        </div>
+
+        <h3 class="screen-title small">Places that fit</h3>
+
+        <div class="summary-strip">
+          <svg class="ic" width="17" height="17"><use href="#i-compass"/></svg>
+          <div>
+            <p class="summary-main">Quiet study · 2h 30m · $0–$5 · Richardson</p>
+            <p class="summary-sub">Wi-Fi, outlets + seating must be confirmed.</p>
+          </div>
+        </div>
+
+        <div class="matches-row">
+          <span class="matches-title">Places that fit<span class="matches-count">3 places</span></span>
+        </div>
+
+        <!-- Result 1 -->
+        <article class="loc-card">
+          <div class="loc-head">
+            <span class="loc-tile"><svg class="ic" width="20" height="20"><use href="#i-library"/></svg></span>
+            <span class="loc-title-wrap">
+              <span class="loc-name" style="display:block">Example Central Library</span>
+              <span class="loc-category" style="display:block">Public library · Richardson</span>
+            </span>
+            <svg class="ic loc-chev" width="16" height="16"><use href="#i-chevron-right"/></svg>
+          </div>
+          <p class="loc-addr"><svg class="ic" width="13" height="13"><use href="#i-pin"/></svg><span>123 Sample Street</span><span class="dist"><svg class="ic" width="11" height="11"><use href="#i-pin"/></svg>0.8 mi</span></p>
+          <div class="status-row"><span class="open-badge"><span class="dot"></span>Open for your 2h 30m · until 9 PM</span></div>
+          <div class="amen-chips">
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-wifi"/></svg>Wi-Fi</span>
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Outlets</span>
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-seat"/></svg>Seating</span>
+            <span class="amen-chip more">+2 more</span>
+          </div>
+          <div class="trust-row"><svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>Checked Mar 12<span class="sample-tag">SAMPLE</span></div>
+        </article>
+
+        <!-- Result 2 -->
+        <article class="loc-card">
+          <div class="loc-head">
+            <span class="loc-tile"><svg class="ic" width="20" height="20"><use href="#i-cap"/></svg></span>
+            <span class="loc-title-wrap">
+              <span class="loc-name" style="display:block">Example Campus Library</span>
+              <span class="loc-category" style="display:block">Academic library · Richardson</span>
+            </span>
+            <svg class="ic loc-chev" width="16" height="16"><use href="#i-chevron-right"/></svg>
+          </div>
+          <p class="loc-addr"><svg class="ic" width="13" height="13"><use href="#i-pin"/></svg><span>45 Sample Avenue</span><span class="dist"><svg class="ic" width="11" height="11"><use href="#i-pin"/></svg>1.4 mi</span></p>
+          <div class="status-row"><span class="open-badge"><span class="dot"></span>Open for your 2h 30m · until 10 PM</span></div>
+          <div class="amen-chips">
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-wifi"/></svg>Wi-Fi</span>
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Outlets</span>
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-book"/></svg>Study rooms</span>
+            <span class="amen-chip more">+2 more</span>
+          </div>
+          <div class="trust-row"><svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>Checked Mar 8<span class="sample-tag">SAMPLE</span></div>
+        </article>
+
+        <!-- Result 3 · honest unknown -->
+        <article class="loc-card">
+          <div class="loc-head">
+            <span class="loc-tile"><svg class="ic" width="20" height="20"><use href="#i-book"/></svg></span>
+            <span class="loc-title-wrap">
+              <span class="loc-name" style="display:block">Example Study Space</span>
+              <span class="loc-category" style="display:block">Community space · Richardson</span>
+            </span>
+            <svg class="ic loc-chev" width="16" height="16"><use href="#i-chevron-right"/></svg>
+          </div>
+          <p class="loc-addr"><svg class="ic" width="13" height="13"><use href="#i-pin"/></svg><span>8 Example Lane</span><span class="dist"><svg class="ic" width="11" height="11"><use href="#i-pin"/></svg>2.1 mi</span></p>
+          <div class="status-row"><span class="open-badge"><span class="dot"></span>Open for your 2h 30m · until 8 PM</span></div>
+          <div class="amen-chips">
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-wifi"/></svg>Wi-Fi</span>
+            <span class="amen-chip"><svg class="ic" width="12" height="12"><use href="#i-seat"/></svg>Seating</span>
+            <span class="amen-chip unknown"><span class="q-badge">?</span><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Outlets unknown</span>
+          </div>
+          <div class="trust-row amber"><svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>Not recently verified<span class="sample-tag">SAMPLE</span></div>
+        </article>
+      </div>
+    </div>
+
+    <p class="screen-caption">v2: cards are ordinary LocationCards — no explanation block, no scores. Confirmed amenities are sage; the unknown one stays grey, dashed and “?”-flagged.</p>
+  </section>
+
+  <!-- ============ Screen 3 · No confirmed matches ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">03</span><h2>No confirmed matches (v2)</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+      <div class="screen">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="back-row">
+          <span class="round-btn"><svg class="ic" width="20" height="20"><use href="#i-chevron-left"/></svg></span>
+        </div>
+
+        <h3 class="screen-title small">No confirmed matches yet</h3>
+
+        <div class="summary-strip">
+          <svg class="ic" width="17" height="17"><use href="#i-compass"/></svg>
+          <div>
+            <p class="summary-main">Quiet study · 2h 30m · $0–$5 · Richardson</p>
+            <p class="summary-sub">Must-haves: Wi-Fi, Power outlets, Seating</p>
+          </div>
+        </div>
+
+        <div class="empty-card">
+          <span class="empty-icon"><svg class="ic" width="24" height="24"><use href="#i-search"/></svg></span>
+          <p class="empty-title">Nothing we checked fits — yet</p>
+          <p class="empty-text">Nearby places close too soon for 2h 30m, cost over $5, or <b>haven’t confirmed</b> your must-haves — we won’t guess.</p>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label">Try relaxing one thing</span>
+        </div>
+
+        <div class="suggest-card">
+          <div class="suggest-top">
+            <span class="suggest-tile"><svg class="ic" width="17" height="17"><use href="#i-plug"/></svg></span>
+            <div>
+              <p class="suggest-title">Turn off “Power outlets”</p>
+              <p class="suggest-text">Places without confirmed outlets can appear — clearly flagged with a “?”.</p>
+            </div>
+          </div>
+          <div class="suggest-actions">
+            <span class="suggest-chip"><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Power outlets</span>
+            <button type="button" class="relax-btn"><svg class="ic" width="12" height="12"><use href="#i-x"/></svg>Remove must-have</button>
+          </div>
+        </div>
+
+        <div class="suggest-card">
+          <div class="suggest-top">
+            <span class="suggest-tile"><svg class="ic" width="17" height="17"><use href="#i-clock"/></svg></span>
+            <div>
+              <p class="suggest-title">Shorten duration to 1 hour</p>
+              <p class="suggest-text">Places open for an hour would fit.</p>
+            </div>
+          </div>
+          <div class="suggest-actions">
+            <span class="suggest-chip off"><svg class="ic" width="12" height="12"><use href="#i-clock"/></svg>2h 30m</span>
+            <button type="button" class="relax-btn"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg>Use 1 hour instead</button>
+          </div>
+        </div>
+
+        <div class="suggest-card">
+          <div class="suggest-top">
+            <span class="suggest-tile" style="font-size:17px;font-weight:700">$</span>
+            <div>
+              <p class="suggest-title">Raise your max budget</p>
+              <p class="suggest-text">Places up to $10 may fit — a purchase may be expected, flagged when unknown.</p>
+            </div>
+          </div>
+          <div class="suggest-actions">
+            <span class="suggest-chip off">$0–$5</span>
+            <button type="button" class="relax-btn"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg>Up to $10 instead</button>
+          </div>
+        </div>
+
+        <p class="micro-note" style="margin-top:10px"><svg class="ic" width="13" height="13"><use href="#i-help"/></svg><span>Unknown ≠ confirmed — never invented.</span></p>
+
+        <div style="margin-top:auto">
+          <button type="button" class="again-btn"><svg class="ic" width="15" height="15"><use href="#i-sliders"/></svg>Edit my request</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="screen-caption">v2: relax suggestions now point at the new controls — turn off Power outlets, shorten the stepper to 1 hour, or raise the typed budget max.</p>
+  </section>
+
+</main>
+
+<p class="page-foot">Concept mockup v2 — all venue names (“Example …”), addresses, hours and check dates are fictional samples. No numeric match scores are used; results look like normal QuietHaven place cards, and unknown amenities are flagged with a “?” — never guessed.</p>
+
+<script>
+  // Tiny review interactions: toggles, duration stepper/typed input, budget presets/typed max.
+  document.querySelectorAll('[data-group]').forEach(function (group) {
+    var multi = group.getAttribute('data-group') === 'musthaves';
+    group.addEventListener('click', function (event) {
+      var btn = event.target.closest('button');
+      if (!btn) return;
+      if (multi) {
+        btn.classList.toggle('on');
+        btn.setAttribute('aria-pressed', btn.classList.contains('on'));
+      } else {
+        group.querySelectorAll('button').forEach(function (item) {
+          item.classList.remove('on');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('on');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+
+  // Duration: type hours + minutes, or toggle "Until close".
+  var durationFields = document.getElementById('duration-fields');
+  var durationHours = document.getElementById('duration-hours');
+  var durationMinutes = document.getElementById('duration-minutes');
+  var durationUntil = document.getElementById('duration-until');
+  function setUntilClose(on) {
+    durationUntil.classList.toggle('on', on);
+    durationUntil.setAttribute('aria-pressed', on);
+    durationFields.classList.toggle('is-disabled', on);
+  }
+  durationUntil.addEventListener('click', function () {
+    setUntilClose(!durationUntil.classList.contains('on'));
+  });
+  [durationHours, durationMinutes].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (durationUntil.classList.contains('on')) setUntilClose(false);
+    });
+  });
+
+  // Budget: "Free" hides the price inputs; "Pick a price range" reveals Min/Max.
+  var budgetMode = document.getElementById('budget-mode');
+  var budgetRange = document.getElementById('budget-range');
+  var budgetMin = document.getElementById('budget-min');
+  var budgetMax = document.getElementById('budget-max');
+  budgetMode.addEventListener('click', function (event) {
+    var btn = event.target.closest('button');
+    if (!btn) return;
+    var isFree = btn.getAttribute('data-mode') === 'free';
+    budgetRange.classList.toggle('is-hidden', isFree);
+    if (isFree) {
+      budgetMin.value = '0';
+      budgetMax.value = '0';
+    }
+  });
+</script>
+
+</body>
+</html>

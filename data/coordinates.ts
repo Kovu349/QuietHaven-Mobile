@@ -85,4 +85,5 @@ export const coordinates: Record<
   'duncanville-public-library': { latitude: 32.64859, longitude: -96.90747 },
   'hurst-public-library': { latitude: 32.82562, longitude: -97.18651 },
   'euless-public-library': { latitude: 32.83809, longitude: -97.09081 },
+  'rootbound-kava-richland-hills': { latitude: 32.82344, longitude: -97.225 },
 };
