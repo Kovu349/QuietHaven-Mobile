@@ -123,7 +123,14 @@ export const amenityPatches: Record<
     parking: true,
   },
   'lake-worth-public-library': { outlets: true },
-  'azle-memorial-library': { studyRooms: true },
+  // Restrooms/parking: confirmed firsthand by a local user who has
+  // parked there and used the restrooms (Reddit, Dec 2026). Not
+  // published on the city's pages.
+  'azle-memorial-library': {
+    restrooms: true,
+    studyRooms: true,
+    parking: true,
+  },
   // Restrooms: official Library Policies (adopted Dec 2025, current)
   // section 20.2 bars cameras in areas with a reasonable expectation of
   // privacy "such as restrooms", and Apple Maps lists Restrooms.
