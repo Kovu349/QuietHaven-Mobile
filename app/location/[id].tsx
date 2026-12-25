@@ -516,7 +516,18 @@ export default function LocationDetailsScreen() {
           Amenities
         </Text>
         <View style={styles.amenities}>
-          {Amenities.map(({ key, label, icon }) => (
+          {Amenities.filter(({ key }) => {
+            // Hide library-centric amenities on Coffee Shops unless actually present
+            // (e.g. 1418 Coffee's "1420", Mudleaf's "Mudroom", Rootbound's "Work Room").
+            if (
+              location.category === 'Coffee Shop' &&
+              (key === 'studyRooms' || key === 'computers') &&
+              location.amenities[key] !== true
+            ) {
+              return false;
+            }
+            return true;
+          }).map(({ key, label, icon }) => (
             <AmenityChip
               key={key}
               label={label}

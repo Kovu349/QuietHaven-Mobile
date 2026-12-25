@@ -1114,6 +1114,8 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
+    notes:
+      'Downtown Plano location includes the "1420" private meeting/study room behind the shop (seats up to 20; reserve ahead at 1418coffee.com).',
     lastVerified: '2026-12-14',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -1183,7 +1185,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'The Mudroom (14-foot table, bar seats, lounge) can be booked for study groups and small meetings.',
+      'The Mudroom (14-foot table, bar seats, lounge) is geared toward study groups, small meetings, and gatherings — book ahead at mudleafcoffee.com rather than expecting an open drop-in room.',
     lastVerified: '2026-12-14',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2794,17 +2796,17 @@ const baseLocations: Location[] = [
       outlets: null,
       restrooms: null,
       seating: true,
-      studyRooms: null,
+      studyRooms: true,
       parking: null,
-      computers: null,
+      computers: false,
     },
     noiseLevel: null,
     notes:
-      'Alcohol-free kava bar inside Panther City Clubhouse. A Reddit visitor (Dec 2026) reports a designated quiet room; the clubhouse also features a shared Work Room (private reservations available) and cozy reading corners. General daily hours are 12 PM–2 AM; check ahead for events or holiday changes.',
+      'Alcohol-free kava bar inside Panther City Clubhouse — no membership needed to visit or hang out in main clubhouse spaces. The Work Room is free drop-in for members, or $25/hr to reserve privately for non-members (BYO device; no public computers). General daily hours are 12 PM–2 AM; check ahead for events or holiday changes.',
     lastVerified: '2026-12-25',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
-    sourceUrl: 'https://panthercityclubhouse.com',
+    sourceUrl: 'https://panthercityclubhouse.com/what-is-pcch',
   },
 ];
 

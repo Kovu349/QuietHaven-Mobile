@@ -200,25 +200,90 @@ export const amenityPatches: Record<
   // store (Oak Lawn reports conflict; the rest are simply unstated).
   // The Richardson La La Land was removed: walk-up/drive-thru with a
   // covered patio only and no public interior (state filing).
-  'white-rock-coffee-lakewood': { wifi: true, outlets: true },
-  'white-rock-coffee-lake-highlands': { wifi: true, outlets: true },
-  'white-rock-coffee-preston-hollow': { wifi: true, outlets: true },
-  'white-rock-coffee-university-park': { wifi: true, outlets: true },
-  'cafe-brazil-richardson': { wifi: true, outlets: true },
-  'cafe-brazil-university-park': { wifi: true, outlets: true },
+  // Study rooms & computers audit (Dec 2026): BYO-device cafés do not
+  // provide public computers (computers: false). Only 1418 Coffee
+  // ("1420" rentable room, 1418coffee.com), Mudleaf Coffee ("The
+  // Mudroom", mudleafcoffee.com), and Rootbound Kava ("The Work Room",
+  // panthercityclubhouse.com/what-is-pcch) offer dedicated study/meeting
+  // rooms; the other listed cafés are open seating (studyRooms: false).
+  '1418-coffee': { studyRooms: true, computers: false },
+  'mudleaf-coffee': { studyRooms: true, computers: false },
+  'rosalind-coffee': { studyRooms: false, computers: false },
+  'slow-and-steady-coffee': { studyRooms: false, computers: false },
+  'well-grounded-coffee': { studyRooms: false, computers: false },
+  'sayfani-coffee-coppell': { studyRooms: false, computers: false },
+  'miao-carrollton': { studyRooms: false, computers: false },
+  'haraz-coffee-plano': { studyRooms: false, computers: false },
+  'arwa-coffee-richardson': { studyRooms: false, computers: false },
+  'white-rock-coffee-lakewood': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'white-rock-coffee-lake-highlands': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'white-rock-coffee-preston-hollow': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'white-rock-coffee-university-park': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'cafe-brazil-richardson': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'cafe-brazil-university-park': {
+    wifi: true,
+    outlets: true,
+    studyRooms: false,
+    computers: false,
+  },
   'lalaland-oak-lawn': {
     wifi: true,
     restrooms: true,
     seating: true,
     parking: true,
+    studyRooms: false,
+    computers: false,
   },
-  'lalaland-plano': { wifi: true, seating: true },
-  'lalaland-frisco': { wifi: true, restrooms: true, seating: true },
+  'lalaland-plano': {
+    wifi: true,
+    seating: true,
+    studyRooms: false,
+    computers: false,
+  },
+  'lalaland-frisco': {
+    wifi: true,
+    restrooms: true,
+    seating: true,
+    studyRooms: false,
+    computers: false,
+  },
   'lalaland-addison': {
     wifi: true,
     restrooms: true,
     seating: true,
     parking: true,
+    studyRooms: false,
+    computers: false,
   },
-  'lalaland-lovers-lane': { wifi: true, seating: true },
+  'lalaland-lovers-lane': {
+    wifi: true,
+    seating: true,
+    studyRooms: false,
+    computers: false,
+  },
 };
