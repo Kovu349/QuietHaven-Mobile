@@ -11,10 +11,9 @@ import { Fonts } from '../constants/Typography';
 import type { Location } from '../data/types';
 import { useTheme } from '../hooks/useTheme';
 import {
-  activeHours,
   cityFromAddress,
   formatCheckedDate,
-  openStatus,
+  openStatusForLocation,
 } from '../lib/format';
 import { AmenityChip } from './AmenityChip';
 import { Icon, type IconName } from './Icon';
@@ -44,7 +43,7 @@ export function LocationCard({
   const theme = useTheme();
   const city = cityFromAddress(location.address);
   const checked = location.lastVerified;
-  const status = openStatus(activeHours(location));
+  const status = openStatusForLocation(location);
 
   const shownAmenities = Amenities.filter(
     ({ key }) => location.amenities[key] === true

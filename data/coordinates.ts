@@ -23,7 +23,7 @@ export const coordinates: Record<
   'dallas-vickery-park-library': { latitude: 32.87125, longitude: -96.76174 },
   'dallas-forest-green-library': { latitude: 32.90642, longitude: -96.74806 },
   'dallas-hampton-illinois-library': { latitude: 32.71405, longitude: -96.85686 },
-  'dallas-kleberg-rylie-library': { latitude: 32.68641, longitude: -96.60013 },
+  'dallas-kleberg-rylie-library': { latitude: 32.68538, longitude: -96.60135 },
   'dallas-lochwood-library': { latitude: 32.84837, longitude: -96.68747 },
   'dallas-mountain-creek-library': { latitude: 32.6506, longitude: -96.96605 },
   'dallas-polk-wisdom-library': { latitude: 32.6615, longitude: -96.8416 },

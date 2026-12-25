@@ -19,7 +19,11 @@ import { Fonts } from '../../constants/Typography';
 import { locations } from '../../data/locations';
 import type { Location } from '../../data/types';
 import { useTheme } from '../../hooks/useTheme';
-import { distanceInMiles, formatDistance, openStatus } from '../../lib/format';
+import {
+  distanceInMiles,
+  formatDistance,
+  openStatusForLocation,
+} from '../../lib/format';
 import type { Coordinates } from '../../lib/format';
 import { logEvent } from '../../lib/events';
 
@@ -164,7 +168,7 @@ export default function DiscoverScreen() {
             longitude: location.longitude,
           })
         : null,
-    status: openStatus(location.hours),
+    status: openStatusForLocation(location),
   }));
 
   // If everything is closed, show what opens soonest first.

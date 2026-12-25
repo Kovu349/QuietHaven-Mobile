@@ -194,3 +194,47 @@ export function openStatus(
 
   return { open: false, label: 'Closed' };
 }
+
+/**
+ * Open status for a whole location, walking day by day through any
+ * temporary schedule overrides. Unlike openStatus(hours), the
+ * "opens next" search crosses override boundaries, so a place closed
+ * Dec 24-25 correctly says it opens Dec 26 - not next week.
+ */
+export function openStatusForLocation(
+  location: Location,
+  now: Date = new Date(),
+): OpenStatus | null {
+  const todayStatus = openStatus(activeHours(location, now), now);
+  if (!todayStatus || todayStatus.open) return todayStatus;
+  // Opens later today: that label is already correct.
+  if (todayStatus.label.startsWith('Closed · opens')) return todayStatus;
+
+  for (let offset = 1; offset <= 31; offset++) {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + offset,
+    );
+    const hours = activeHours(location, date);
+    if (!hours) continue;
+    const day = parseDay(hours[dayKeys[date.getDay()]]);
+    if (!day || day === 'closed') continue;
+
+    const opens = day === '24h' ? 0 : day.opens;
+    const opening = new Date(date);
+    opening.setHours(Math.floor(opens / 60), opens % 60, 0, 0);
+    const weekday = dayKeys[date.getDay()];
+    const when =
+      offset === 1
+        ? 'tomorrow'
+        : weekday.charAt(0).toUpperCase() + weekday.slice(1);
+    return {
+      open: false,
+      label: `Opens ${when} at ${minutesLabel(opens)}`,
+      opensInMinutes: Math.round((opening.getTime() - now.getTime()) / 60000),
+    };
+  }
+
+  return { open: false, label: 'Closed' };
+}

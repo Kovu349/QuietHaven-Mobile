@@ -700,18 +700,18 @@ const baseLocations: Location[] = [
     slug: 'dallas-kleberg-rylie-library',
     name: 'Kleberg-Rylie Branch Library',
     category: 'Library',
-    address: '1301 Edd Rd, Dallas, TX 75253',
+    address: '1515 Edd Rd, Dallas, TX 75253',
     latitude: null,
     longitude: null,
     website:
       'https://www.dallaslibrary.org/branches/kleberg-rylie-branch-library',
     hours: {
-      monday: '9:00 AM–5:00 PM',
-      tuesday: '9:00 AM–5:00 PM',
-      wednesday: '9:00 AM–8:00 PM',
-      thursday: '9:00 AM–8:00 PM',
-      friday: '9:00 AM–5:00 PM',
-      saturday: '9:00 AM–4:00 PM',
+      monday: '11:00 AM–8:00 PM',
+      tuesday: '11:00 AM–8:00 PM',
+      wednesday: '11:00 AM–8:00 PM',
+      thursday: '11:00 AM–8:00 PM',
+      friday: '2:00 PM–5:00 PM',
+      saturday: 'Closed',
       sunday: 'Closed',
     },
     amenities: {
@@ -720,8 +720,8 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Limited services at the Kleberg-Rylie Recreation Center (1515 Edd Rd) after water damage.',
-    lastVerified: '2026-12-16',
+      'Branch building (1301 Edd Rd) closed for water damage. Limited services at the Kleberg-Rylie Recreation Center (1515 Edd Rd): Mon-Thu 11 AM-8 PM, Fri 2-5 PM.',
+    lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -2929,6 +2929,21 @@ function holidayOverrideFor(location: Location) {
   }
   if (slug === 'richardson-public-library') {
     return make(christmasNewYear('5:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (slug === 'plano-haggard-library') {
+    // Closed from Jan 1 for roof/window replacement. Plano's official
+    // notice says work should be completed around late February -
+    // no exact reopening date announced, so this runs to Feb 28.
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: '9:00 AM–5:00 PM' }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: '9:00 AM–5:00 PM' }),
+        closedRange('2027-01-02', '2027-02-28'),
+      ],
+      'Closed Jan 1-late Feb 2027 for roof and window replacement (expected through late February).',
+      '2027-03-01',
+    );
   }
   if (['plano-haggard-library', 'plano-davis-library', 'plano-harrington-library', 'plano-parr-library', 'plano-schimelpfenig-library'].includes(slug)) {
     return make(

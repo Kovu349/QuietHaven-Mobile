@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietHaven · Reviews concept mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Reviews feature concept mockup (static, for visual review only).
+   * Tokens mirror constants/Colors.ts (light) and constants/Typography.ts:
+   * Haven Teal #2F6F5E, Deep Ink #202A2E, Slate #5E686E, Mist #EFEFEC,
+   * Sage #DCE8E2, border #E3E4DF, Amber #B4741A, chip text #24584A.
+   * Phone content is 390 x 844 (iPhone 12), as in the store designs.
+   * Venue, ratings, reviewers and review text below are fictional samples.
+   */
+  :root {
+    --ink: #202A2E;
+    --slate: #5E686E;
+    --faint: #7C868A;
+    --mist: #EFEFEC;
+    --card: #FFFFFF;
+    --teal: #2F6F5E;
+    --teal-deep: #24584A;
+    --sage: #DCE8E2;
+    --line: #E3E4DF;
+    --amber: #B4741A;
+    --star-off: #DEDBCC;
+  }
+
+  * { box-sizing: border-box; }
+  h1, h2, h3, p { margin: 0; }
+
+  body {
+    margin: 0;
+    padding: 52px 44px 48px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 620px at 12% -6%, rgba(255, 255, 255, .85), transparent 60%),
+      radial-gradient(900px 700px at 92% 8%, rgba(220, 232, 226, .9), transparent 62%),
+      linear-gradient(180deg, #EFF0EA 0%, #E4E9E1 100%);
+  }
+
+  /* ---------- Page header ---------- */
+  .page-head {
+    width: min(1360px, 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 46px;
+  }
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .page-head h1 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    line-height: 1.05;
+    margin-top: 10px;
+  }
+  .page-head .sub {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin-top: 12px;
+    max-width: 640px;
+  }
+  .sample-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    margin-bottom: 6px;
+  }
+  .sample-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+  /* ---------- Board of phones ---------- */
+  .board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px 48px;
+    width: min(1420px, 100%);
+  }
+  .screen-col { width: 390px; flex: none; }
+
+  .screen-label { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .step {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    color: var(--teal);
+    background: var(--sage);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .screen-label h2 {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+  .screen-caption {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin-top: 18px;
+    padding: 0 2px;
+    max-width: 378px;
+  }
+
+  /* ---------- Phone frame (390 x 844 content) ---------- */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--mist);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 10px #101614, 0 24px 60px rgba(32, 42, 46, .20);
+  }
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 26px;
+    background: #101614;
+    border-radius: 0 0 18px 18px;
+    z-index: 6;
+  }
+  .home-indicator {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 134px; height: 5px;
+    border-radius: 999px;
+    background: rgba(32, 42, 46, .32);
+    z-index: 7;
+  }
+  .ic { flex: none; display: block; }
+
+  /* ---------- Location detail (shared by the three screens) ---------- */
+  .detail {
+    height: 100%;
+    padding: 0 20px 24px;
+    background: var(--mist);
+  }
+  .statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px 2px 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+
+  .back-row { display: flex; justify-content: space-between; margin: 8px 0 10px; }
+  .round-btn {
+    width: 40px; height: 40px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+
+  .location-title {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    line-height: 1.08;
+    margin-top: 12px;
+  }
+  .location-meta { font-size: 13px; color: var(--slate); margin-top: 4px; }
+  .location-addr {
+    display: flex; align-items: flex-start; gap: 5px;
+    font-size: 13.5px; line-height: 19px; color: var(--slate);
+    margin-top: 6px;
+  }
+  .location-addr .ic { margin-top: 2px; color: var(--slate); }
+
+  .trust {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--sage);
+    color: var(--teal-deep);
+    border-radius: 11px;
+    font-size: 11.6px; font-weight: 600;
+    padding: 8px 11px;
+    margin-top: 10px;
+  }
+  .trust .ic { color: var(--teal); }
+  .verify {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 2px;
+    text-decoration: underline;
+    font-size: 11px;
+  }
+
+  .actions { display: flex; gap: 8px; margin-top: 11px; }
+  .btn {
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn--primary { flex: 1; background: var(--teal); color: #fff; }
+  .btn--secondary { background: var(--card); border: 1px solid var(--teal); color: var(--teal); }
+
+  .section-title {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 18.7px; font-weight: 700; letter-spacing: -.2px;
+    margin: 16px 0 9px;
+  }
+  .section-count { font-family: Inter, sans-serif; font-size: 11.6px; font-weight: 500; color: var(--slate); }
+
+  .amenities { display: flex; flex-wrap: wrap; gap: 6px; }
+  .amenity-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--sage);
+    color: var(--teal-deep);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.6px; font-weight: 600; line-height: 14px;
+  }
+  .amenity-chip .ic { color: var(--teal); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .cond-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cond-meta {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11.6px; line-height: 16px; color: var(--slate);
+    margin-top: 7px;
+  }
+
+  /* ---------- Stars ---------- */
+  .stars { display: inline-flex; gap: 1.5px; color: var(--amber); }
+  .stars .off { color: var(--star-off); }
+  .stars-avg { position: relative; display: inline-flex; }
+  .stars-avg .base { display: inline-flex; gap: 1.5px; color: var(--star-off); }
+  .stars-avg .fill {
+    position: absolute; top: 0; left: 0;
+    width: 92%; /* 4.6 of 5 */
+    overflow: hidden;
+    color: var(--amber);
+  }
+  .stars-avg .fill .row { display: inline-flex; gap: 1.5px; width: max-content; }
+
+  /* ---------- Reviews section ---------- */
+  .avg-summary { display: inline-flex; align-items: center; gap: 7px; font-family: Inter, sans-serif; }
+  .avg-text { font-size: 12px; font-weight: 500; color: var(--slate); white-space: nowrap; }
+  .avg-text b { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+  .review-card { margin-top: 8px; }
+  .review-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .review-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .review-date { font-size: 11px; font-weight: 400; color: var(--faint); }
+  .review-text { font-size: 13.5px; line-height: 18.5px; color: var(--ink); margin-top: 5px; }
+  .review-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .ghost-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 12px;
+    font-size: 14px; font-weight: 600;
+    color: var(--teal);
+  }
+  /* ---------- Empty state ---------- */
+  .empty-row { display: flex; align-items: center; gap: 10px; }
+  .empty-icon {
+    width: 34px; height: 34px; flex: none;
+    border-radius: 10px;
+    background: var(--sage);
+    color: var(--amber);
+    display: grid; place-items: center;
+  }
+  .empty-text { font-size: 13.8px; font-weight: 500; line-height: 19px; color: var(--slate); }
+
+  /* ---------- Report rows (end of the real page) ---------- */
+  .report-row {
+    display: flex; align-items: center; gap: 11px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+    font-size: 14px; font-weight: 600;
+    color: var(--ink);
+  }
+  .report-row.next { margin-top: 8px; }
+  .report-row .grow { flex: 1; }
+  .report-row .chev { color: var(--slate); }
+  .report-icon {
+    width: 32px; height: 32px; flex: none;
+    border-radius: 10px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+  }
+
+  /* ---------- Write-a-review sheet ---------- */
+  .sheet-overlay { position: absolute; inset: 0; background: rgba(20, 28, 26, .45); z-index: 3; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 10px 20px 30px;
+    z-index: 4;
+    box-shadow: 0 -18px 44px rgba(16, 22, 20, .22);
+  }
+  .grip { width: 38px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 14px; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sheet-title {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 20.9px; font-weight: 700; letter-spacing: -.3px;
+  }
+  .sheet-close { padding: 4px; color: var(--slate); margin-top: 1px; }
+  .sheet-sub { font-size: 12.7px; line-height: 18.7px; color: var(--slate); margin-top: 5px; }
+
+  .group { margin-top: 18px; }
+  .group-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .group-label {
+    font-size: 11.6px; font-weight: 600; letter-spacing: .4px;
+    text-transform: uppercase; color: var(--slate);
+  }
+  .group-hint { font-size: 10.5px; color: var(--slate); }
+  .group-hint.required { color: var(--amber); font-weight: 600; }
+
+  .picker { display: flex; align-items: center; gap: 6px; }
+  .picker .pick { color: var(--amber); }
+  .picker .pick.off { color: #E3E1D2; }
+  .picker-caption { margin-left: auto; text-align: right; }
+  .picker-caption b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .picker-caption span { font-size: 11px; color: var(--slate); }
+
+  .opt-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opt {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px; font-weight: 600;
+    color: var(--ink);
+  }
+  .opt.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .note-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--mist);
+    padding: 12px;
+    min-height: 92px;
+    display: flex; flex-direction: column;
+  }
+  .note-placeholder { font-size: 13.5px; line-height: 19px; color: var(--faint); }
+  .note-count { align-self: flex-end; margin-top: auto; padding-top: 10px; font-size: 11px; color: var(--faint); }
+
+  .posting { display: flex; align-items: center; gap: 9px; margin-top: 17px; }
+  .posting .avatar {
+    width: 30px; height: 30px; flex: none;
+    border-radius: 999px;
+    background: var(--sage);
+    color: var(--teal);
+    display: grid; place-items: center;
+  }
+  .posting p { font-size: 13px; color: var(--slate); }
+  .posting p b { font-weight: 600; color: var(--ink); }
+
+  .submit-btn {
+    margin-top: 19px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-size: 14.3px; font-weight: 700;
+  }
+  .sheet-note {
+    text-align: center;
+    font-size: 11.6px; line-height: 16px;
+    color: var(--slate);
+    margin-top: 10px;
+  }
+
+  .page-foot {
+    margin-top: 44px;
+    font-size: 12.5px;
+    color: var(--slate);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon set: stroke paths mirror components/Icon.tsx (1.7 width, round caps). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.3"/><path d="m8.3 13.2 7.4 4.3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></g></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4V4Z"/></g></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.5A5.5 5.5 0 0 1 21 20"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.2a10.5 10.5 0 0 1 14 0"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></g></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5"/><path d="M15 2v5"/><path d="M6 7h12v3a6 6 0 0 1-12 0V7Z"/><path d="M12 16v6"/></g></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4H4v-4Z"/><path d="M6 17v3"/><path d="M18 17v3"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 1.5-4.5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 1.5L19 12"/><path d="M4 12h16v5H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h11l-2 4 2 4H5"/></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></g></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.8 6.2 6.8.7-5.1 4.6 1.4 6.7L12 17.4l-5.9 3.4 1.4-6.7L2.4 9.5l6.8-.7z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="page-head">
+  <div>
+    <span class="eyebrow">QuietHaven · Proposed feature</span>
+    <h1>Reviews, on the detail page</h1>
+    <p class="sub">Where a Reviews section would sit in the existing location page, how writing one would work, and what the section looks like before the first review arrives.</p>
+  </div>
+  <span class="sample-pill"><span class="dot"></span>Concept mockup — sample reviews</span>
+</header>
+
+<main class="board">
+
+  <!-- ============ Screen 1 · Detail page with reviews ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">01</span><h2>Detail page with reviews</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+      <div class="detail">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="back-row">
+          <span class="round-btn"><svg class="ic" width="20" height="20"><use href="#i-chevron-left"/></svg></span>
+          <span class="round-btn"><svg class="ic" width="17" height="17"><use href="#i-share"/></svg></span>
+        </div>
+
+        <h3 class="location-title">Example Study Library</h3>
+        <p class="location-meta">Library · Dallas, TX</p>
+        <p class="location-addr"><svg class="ic" width="14" height="14"><use href="#i-pin"/></svg><span>123 Sample Street, Dallas, TX</span></p>
+
+        <div class="trust">
+          <svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>
+          <span>Hours checked Mar 12</span>
+          <span class="verify">How we verify<svg class="ic" width="10" height="10"><use href="#i-arrow-up-right"/></svg></span>
+        </div>
+
+        <div class="actions">
+          <span class="btn btn--primary"><svg class="ic" width="15" height="15"><use href="#i-pin"/></svg>Directions</span>
+          <span class="btn btn--secondary"><svg class="ic" width="15" height="15"><use href="#i-bookmark"/></svg>Save</span>
+        </div>
+
+        <h3 class="section-title">Amenities</h3>
+        <div class="amenities">
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-wifi"/></svg>Wi-Fi</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Outlets</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-seat"/></svg>Seating</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-car"/></svg>Parking</span>
+        </div>
+
+        <h3 class="section-title">Right now<span class="section-count">Community reports</span></h3>
+        <div class="card">
+          <div class="cond-chips">
+            <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-volume"/></svg>Noise: Quiet</span>
+            <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-users"/></svg>Crowd: Low</span>
+          </div>
+          <p class="cond-meta"><svg class="ic" width="11" height="11"><use href="#i-clock"/></svg><span>2 reports · last 2h ago</span></p>
+        </div>
+
+        <h3 class="section-title">Reviews
+          <span class="avg-summary">
+            <span class="stars-avg">
+              <span class="base">
+                <svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg>
+              </span>
+              <span class="fill"><span class="row">
+                <svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg>
+              </span></span>
+            </span>
+            <span class="avg-text"><b>4.6</b> · 12 reviews</span>
+          </span>
+        </h3>
+
+        <div class="card review-card">
+          <div class="review-top">
+            <span class="review-name">QuietHaven visitor <span class="review-date">· 2 days ago</span></span>
+            <span class="stars">
+              <svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg>
+            </span>
+          </div>
+          <p class="review-text">Quiet spot by the windows — easy to focus for a couple of hours.</p>
+          <div class="review-chips">
+            <span class="amenity-chip">Quiet</span>
+            <span class="amenity-chip">Plenty of outlets</span>
+          </div>
+        </div>
+
+        <div class="card review-card">
+          <div class="review-top">
+            <span class="review-name">QuietHaven visitor <span class="review-date">· last week</span></span>
+            <span class="stars">
+              <svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic" width="13" height="13"><use href="#i-star"/></svg><svg class="ic off" width="13" height="13"><use href="#i-star"/></svg>
+            </span>
+          </div>
+          <p class="review-text">Fast Wi-Fi and lots of tables. It gets busier after school lets out.</p>
+          <div class="review-chips">
+            <span class="amenity-chip">Good Wi-Fi</span>
+            <span class="amenity-chip">Friendly staff</span>
+          </div>
+        </div>
+
+        <div class="ghost-btn"><svg class="ic" width="14" height="14"><use href="#i-plus"/></svg>Write a review</div>
+      </div>
+    </div>
+
+    <p class="screen-caption">The Reviews section sits below Amenities and Right now. Average and count sit beside the header; recent reviews are simple cards with anonymous names.</p>
+  </section>
+
+  <!-- ============ Screen 2 · Write-a-review sheet ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">02</span><h2>Write a review sheet</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+
+      <!-- Dimmed detail page behind the sheet -->
+      <div class="detail">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="back-row">
+          <span class="round-btn"><svg class="ic" width="20" height="20"><use href="#i-chevron-left"/></svg></span>
+          <span class="round-btn"><svg class="ic" width="17" height="17"><use href="#i-share"/></svg></span>
+        </div>
+
+        <h3 class="location-title">Example Study Library</h3>
+        <p class="location-meta">Library · Dallas, TX</p>
+        <p class="location-addr"><svg class="ic" width="14" height="14"><use href="#i-pin"/></svg><span>123 Sample Street, Dallas, TX</span></p>
+
+        <div class="trust">
+          <svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>
+          <span>Hours checked Mar 12</span>
+          <span class="verify">How we verify<svg class="ic" width="10" height="10"><use href="#i-arrow-up-right"/></svg></span>
+        </div>
+
+        <div class="actions">
+          <span class="btn btn--primary"><svg class="ic" width="15" height="15"><use href="#i-pin"/></svg>Directions</span>
+          <span class="btn btn--secondary"><svg class="ic" width="15" height="15"><use href="#i-bookmark"/></svg>Save</span>
+        </div>
+
+        <h3 class="section-title">Reviews<span class="section-count">4.6 · 12 reviews</span></h3>
+        <div class="card" style="padding:26px 14px;"></div>
+      </div>
+
+      <div class="sheet-overlay"></div>
+
+      <!-- Write a review bottom sheet -->
+      <div class="sheet">
+        <div class="grip"></div>
+
+        <div class="sheet-head">
+          <h3 class="sheet-title">Write a review</h3>
+          <span class="sheet-close"><svg class="ic" width="18" height="18"><use href="#i-x"/></svg></span>
+        </div>
+        <p class="sheet-sub">Share what studying here is like. Takes about a minute.</p>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">Your rating</span>
+            <span class="group-hint required">Required</span>
+          </div>
+          <div class="picker">
+            <svg class="ic pick" width="36" height="36"><use href="#i-star"/></svg>
+            <svg class="ic pick" width="36" height="36"><use href="#i-star"/></svg>
+            <svg class="ic pick" width="36" height="36"><use href="#i-star"/></svg>
+            <svg class="ic pick" width="36" height="36"><use href="#i-star"/></svg>
+            <svg class="ic pick off" width="36" height="36"><use href="#i-star"/></svg>
+            <span class="picker-caption"><b>Good</b><span>4 of 5</span></span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">Highlights</span>
+            <span class="group-hint">Pick all that apply</span>
+          </div>
+          <div class="opt-row">
+            <span class="opt on"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg>Quiet</span>
+            <span class="opt">Good Wi-Fi</span>
+            <span class="opt on"><svg class="ic" width="12" height="12"><use href="#i-check"/></svg>Plenty of outlets</span>
+            <span class="opt">Clean</span>
+            <span class="opt">Friendly staff</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">Your review</span>
+            <span class="group-hint">Optional</span>
+          </div>
+          <div class="note-box">
+            <span class="note-placeholder">What should the next person know about studying here?</span>
+            <span class="note-count">0 / 280</span>
+          </div>
+        </div>
+
+        <div class="posting">
+          <span class="avatar"><svg class="ic" width="16" height="16"><use href="#i-person"/></svg></span>
+          <p>Posting as <b>QuietHaven visitor</b></p>
+        </div>
+
+        <div class="submit-btn">Submit review</div>
+        <p class="sheet-note">Reviews appear after a quick check.</p>
+      </div>
+    </div>
+
+    <p class="screen-caption">Stars are required (shown with four selected); highlights and text are optional, in the same option-chip style as the conditions sheet. Names stay anonymous.</p>
+  </section>
+
+  <!-- ============ Screen 3 · Empty state ============ -->
+  <section class="screen-col">
+    <div class="screen-label"><span class="step">03</span><h2>Empty state</h2></div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="home-indicator"></div>
+      <div class="detail">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="back-row">
+          <span class="round-btn"><svg class="ic" width="20" height="20"><use href="#i-chevron-left"/></svg></span>
+          <span class="round-btn"><svg class="ic" width="17" height="17"><use href="#i-share"/></svg></span>
+        </div>
+
+        <h3 class="location-title">Example Study Library</h3>
+        <p class="location-meta">Library · Dallas, TX</p>
+        <p class="location-addr"><svg class="ic" width="14" height="14"><use href="#i-pin"/></svg><span>123 Sample Street, Dallas, TX</span></p>
+
+        <div class="trust">
+          <svg class="ic" width="13" height="13"><use href="#i-shield"/></svg>
+          <span>Hours checked Mar 12</span>
+          <span class="verify">How we verify<svg class="ic" width="10" height="10"><use href="#i-arrow-up-right"/></svg></span>
+        </div>
+
+        <div class="actions">
+          <span class="btn btn--primary"><svg class="ic" width="15" height="15"><use href="#i-pin"/></svg>Directions</span>
+          <span class="btn btn--secondary"><svg class="ic" width="15" height="15"><use href="#i-bookmark"/></svg>Save</span>
+        </div>
+
+        <h3 class="section-title">Amenities</h3>
+        <div class="amenities">
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-wifi"/></svg>Wi-Fi</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-plug"/></svg>Outlets</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-seat"/></svg>Seating</span>
+          <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-car"/></svg>Parking</span>
+        </div>
+
+        <h3 class="section-title">Right now<span class="section-count">Community reports</span></h3>
+        <div class="card">
+          <div class="cond-chips">
+            <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-volume"/></svg>Noise: Quiet</span>
+            <span class="amenity-chip"><svg class="ic" width="12" height="12"><use href="#i-users"/></svg>Crowd: Low</span>
+          </div>
+          <p class="cond-meta"><svg class="ic" width="11" height="11"><use href="#i-clock"/></svg><span>2 reports · last 2h ago</span></p>
+        </div>
+
+        <h3 class="section-title">Reviews<span class="section-count">0 reviews</span></h3>
+        <div class="card">
+          <div class="empty-row">
+            <span class="empty-icon"><svg class="ic" width="18" height="18"><use href="#i-star"/></svg></span>
+            <p class="empty-text">No reviews yet — be the first to share what it's like to study here.</p>
+          </div>
+          <div class="ghost-btn"><svg class="ic" width="14" height="14"><use href="#i-plus"/></svg>Write a review</div>
+        </div>
+
+        <h3 class="section-title">Something wrong?</h3>
+        <div class="report-row">
+          <span class="report-icon"><svg class="ic" width="16" height="16"><use href="#i-flag"/></svg></span>
+          <span class="grow">Report a wrong listing</span>
+          <svg class="ic chev" width="16" height="16"><use href="#i-chevron-right"/></svg>
+        </div>
+        <div class="report-row next">
+          <span class="report-icon"><svg class="ic" width="16" height="16"><use href="#i-users"/></svg></span>
+          <span class="grow">Report community content</span>
+          <svg class="ic chev" width="16" height="16"><use href="#i-chevron-right"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="screen-caption">Before the first review, the section drops the average and simply invites one — same card and button pattern as the empty “Right now” state.</p>
+  </section>
+
+</main>
+
+<p class="page-foot">Sample venue name, ratings, reviewers and review text are fictional — shown only to illustrate placement, tone and states.</p>
+
+</body>
+</html>
