@@ -1,6 +1,6 @@
 import { coordinates } from './coordinates.ts';
 import { amenityPatches } from './amenityPatches.ts';
-import type { Location, TemporarySchedule } from './types';
+import type { Location, TemporarySchedule, WeeklyHours } from './types';
 
 // Shared break and wintermester overrides for all seven Dallas College
 // campuses: closed Dec 24–Jan 3, Mon–Fri 8–5 during wintermester (Jan 4–18),
@@ -2824,12 +2824,350 @@ function dallasHolidayOverride(location: Location) {
   };
 }
 
+// --- 2026-27 Christmas/New Year closures for other systems -------------
+// Official city/university holiday schedules checked Dec 24, 2026.
+// Dates that were not published (some Dec 31 / Jan 1 details) are left
+// on regular hours on purpose - never guess a closure.
+const CLOSED_WEEK: WeeklyHours = {
+  monday: 'Closed',
+  tuesday: 'Closed',
+  wednesday: 'Closed',
+  thursday: 'Closed',
+  friday: 'Closed',
+  saturday: 'Closed',
+  sunday: 'Closed',
+};
+
+function closedRange(from: string, until: string): TemporarySchedule {
+  return { from, until, hours: CLOSED_WEEK };
+}
+
+function rangeWith(
+  from: string,
+  until: string,
+  patch: Partial<NonNullable<WeeklyHours>>,
+): TemporarySchedule {
+  return {
+    from,
+    until,
+    hours: {
+      monday: patch.monday ?? 'Closed',
+      tuesday: patch.tuesday ?? 'Closed',
+      wednesday: patch.wednesday ?? 'Closed',
+      thursday: patch.thursday ?? 'Closed',
+      friday: patch.friday ?? 'Closed',
+      saturday: patch.saturday ?? 'Closed',
+      sunday: patch.sunday ?? 'Closed',
+    },
+  };
+}
+
+type WeekdayKey =
+  | 'monday'
+  | 'tuesday'
+  | 'wednesday'
+  | 'thursday'
+  | 'friday'
+  | 'saturday'
+  | 'sunday';
+
+function uniformRange(
+  from: string,
+  until: string,
+  value: string,
+): TemporarySchedule {
+  return {
+    from,
+    until,
+    hours: {
+      monday: value,
+      tuesday: value,
+      wednesday: value,
+      thursday: value,
+      friday: value,
+      saturday: value,
+      sunday: value,
+    },
+  };
+}
+
+// Keep a day's regular opening time, change only its closing time.
+// A normally-closed day stays closed.
+function openUntil(
+  location: Location,
+  weekday: WeekdayKey,
+  closeTime: string,
+) {
+  const day = location.hours?.[weekday];
+  if (!day || day === 'Closed') return 'Closed';
+  return `${day.split('–')[0]}–${closeTime}`;
+}
+
+function holidayOverrideFor(location: Location) {
+  const slug = location.slug;
+  const thu = (close: string) => openUntil(location, 'thursday', close);
+  const wed = (close: string) => openUntil(location, 'wednesday', close);
+  const make = (
+    schedules: TemporarySchedule[],
+    note: string,
+    until: string,
+  ) => ({
+    temporarySchedules: schedules,
+    temporaryNote: note,
+    temporaryNoteUntil: until,
+  });
+  const christmasNewYear = (
+    closeTime: string,
+    note: string,
+  ): TemporarySchedule[] => [
+    closedRange('2026-12-24', '2026-12-25'),
+    rangeWith('2026-12-31', '2027-01-01', { thursday: thu(closeTime) }),
+  ];
+
+  if (['garland-central-library', 'north-garland-library', 'south-garland-library'].includes(slug)) {
+    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (slug === 'richardson-public-library') {
+    return make(christmasNewYear('5:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (['plano-haggard-library', 'plano-davis-library', 'plano-harrington-library', 'plano-parr-library', 'plano-schimelpfenig-library'].includes(slug)) {
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: '9:00 AM–5:00 PM' }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: '9:00 AM–5:00 PM' }),
+      ],
+      'Open 9 AM-5 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'rowlett-public-library') {
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: wed('6:00 PM') }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
+      ],
+      'Closes 6 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'arlington-central-library') {
+    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (['mckinney-hall-library', 'mckinney-gay-library'].includes(slug)) {
+    return make(
+      [
+        uniformRange('2026-12-21', '2026-12-23', '10:00 AM–6:00 PM'),
+        closedRange('2026-12-24', '2026-12-25'),
+        uniformRange('2026-12-26', '2026-12-31', '10:00 AM–6:00 PM'),
+        closedRange('2027-01-01', '2027-01-01'),
+      ],
+      'Holiday week hours 10 AM-6 PM; closed Dec 24-25 and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (['denton-emily-fowler-library', 'denton-south-branch-library', 'denton-north-branch-library'].includes(slug)) {
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: wed('6:00 PM') }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
+      ],
+      'Closes 6 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (['west-irving-library', 'south-irving-library'].includes(slug)) {
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: wed('5:00 PM') }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('5:00 PM') }),
+      ],
+      'Closes 5 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'frisco-public-library') {
+    return make(
+      [
+        closedRange('2026-12-24', '2026-12-27'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
+      ],
+      'Closed Dec 24-27 for Christmas; closes 6 PM Dec 31; closed Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (['carrollton-hebron-josey-library', 'carrollton-josey-ranch-library'].includes(slug)) {
+    return make(christmasNewYear('5:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (slug === 'benbrook-public-library') {
+    return make(
+      [
+        uniformRange('2026-12-21', '2026-12-23', '9:00 AM–5:00 PM'),
+        closedRange('2026-12-24', '2026-12-25'),
+        uniformRange('2026-12-28', '2026-12-31', '9:00 AM–5:00 PM'),
+        closedRange('2027-01-01', '2027-01-01'),
+        uniformRange('2027-01-04', '2027-01-07', '9:00 AM–5:00 PM'),
+      ],
+      'Holidays: Dec 21-23 and 28-31 open 9-5; closed Dec 24-25 and Jan 1; Jan 4-7 open 9-5.',
+      '2027-01-08',
+    );
+  }
+  if (slug === 'bedford-public-library') {
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: wed('12:00 PM') }),
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('5:00 PM') }),
+      ],
+      'Holidays: Dec 23 closes at noon; closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'lake-worth-public-library') {
+    return make(
+      [closedRange('2026-12-24', '2026-12-26'), closedRange('2027-01-01', '2027-01-02')],
+      'Holidays: closed Dec 24-26 and Jan 1-2.',
+      '2027-01-03',
+    );
+  }
+  if (slug === 'coppell-public-library') {
+    return make(
+      [
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: '10:00 AM–5:00 PM' }),
+      ],
+      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'azle-memorial-library') {
+    return make(
+      [
+        closedRange('2026-12-24', '2026-12-26'),
+        rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
+      ],
+      'Holidays: closed Dec 24-26 and Jan 1; Dec 31 closes at 6 PM.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'mansfield-public-library') {
+    return make(
+      [closedRange('2026-12-24', '2026-12-27'), closedRange('2026-12-31', '2027-01-01')],
+      'Holidays: closed Dec 24-27 and Dec 31-Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'keller-public-library') {
+    // Jan 1 was not published officially - left on regular hours.
+    return make(
+      [
+        closedRange('2026-12-24', '2026-12-25'),
+        rangeWith('2026-12-31', '2026-12-31', { thursday: '10:00 AM–5:00 PM' }),
+      ],
+      'Closed Dec 24-25 for Christmas; open 10 AM-5 PM Dec 31.',
+      '2027-01-01',
+    );
+  }
+  if (slug === 'watauga-public-library') {
+    return make(
+      [closedRange('2026-12-24', '2026-12-27'), closedRange('2027-01-01', '2027-01-01')],
+      'Closed Dec 24-27 for Christmas; closed Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'cedar-hill-traphene-hickman-library') {
+    // Dec 31 / Jan 1 were not published - left on regular hours.
+    return make(
+      [closedRange('2026-12-24', '2026-12-25')],
+      'Closed Dec 24-25 for Christmas.',
+      '2026-12-26',
+    );
+  }
+  if (slug === 'desoto-public-library') {
+    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+  }
+  if (slug === 'grand-prairie-main-library') {
+    // Dec 31 was not published - left on regular hours.
+    return make(
+      [closedRange('2026-12-24', '2026-12-25'), closedRange('2027-01-01', '2027-01-01')],
+      'Closed Dec 24-25 for Christmas and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'duncanville-public-library') {
+    // Dec 31 closing time was not published - left on regular hours.
+    return make(
+      [
+        rangeWith('2026-12-23', '2026-12-23', { wednesday: wed('6:00 PM') }),
+        closedRange('2026-12-24', '2026-12-26'),
+        closedRange('2027-01-01', '2027-01-01'),
+      ],
+      'Closed Dec 24-26 for Christmas; closed Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'hurst-public-library') {
+    // Dec 31 closing time was not published - left on regular hours.
+    return make(
+      [closedRange('2026-12-24', '2026-12-25'), closedRange('2027-01-01', '2027-01-01')],
+      'Closed Dec 24-25 for Christmas and Jan 1.',
+      '2027-01-02',
+    );
+  }
+  if (slug === 'smu-fondren-library') {
+    return make([closedRange('2026-12-23', '2027-01-03')], 'Closed Dec 23-Jan 3 for winter break.', '2027-01-04');
+  }
+  if (slug === 'collin-college-plano-library') {
+    return make(
+      [
+        closedRange('2026-12-24', '2027-01-03'),
+        rangeWith('2027-01-04', '2027-01-10', {
+          monday: '7:45 AM–5:00 PM',
+          tuesday: '7:45 AM–5:00 PM',
+          wednesday: '7:45 AM–5:00 PM',
+          thursday: '7:45 AM–5:00 PM',
+          friday: '7:45 AM–5:00 PM',
+        }),
+      ],
+      'Closed Dec 24-Jan 3 for winter break; Jan 4-10 open Mon-Fri 7:45-5.',
+      '2027-01-11',
+    );
+  }
+  if (slug === 'ut-dallas-library') {
+    return make(
+      [
+        closedRange('2026-12-19', '2027-01-03'),
+        rangeWith('2027-01-04', '2027-01-15', {
+          monday: '7:00 AM–6:00 PM',
+          tuesday: '7:00 AM–6:00 PM',
+          wednesday: '7:00 AM–6:00 PM',
+          thursday: '7:00 AM–6:00 PM',
+          friday: '7:00 AM–6:00 PM',
+        }),
+      ],
+      'Closed Dec 19-Jan 3 for winter break; Jan 4-15 open weekdays 7 AM-6 PM.',
+      '2027-01-16',
+    );
+  }
+  if (slug === 'ut-dallas-callier-library') {
+    return make([closedRange('2026-12-21', '2027-01-03')], 'Closed Dec 21-Jan 3 for winter break.', '2027-01-04');
+  }
+  if (slug === 'tcc-trinity-river-library') {
+    return make([closedRange('2026-12-14', '2027-01-03')], 'Closed for winter break Dec 14-Jan 3; reopens Jan 4.', '2027-01-04');
+  }
+  return {};
+}
+
 // Coordinates live in a separate generated file so the curated records stay
 // readable. A location without coordinates simply keeps latitude/longitude null.
 export const locations: Location[] = baseLocations.map((location) => ({
   ...location,
   ...(coordinates[location.slug] ?? {}),
   ...dallasHolidayOverride(location),
+  ...holidayOverrideFor(location),
   amenities: {
     ...location.amenities,
     ...(amenityPatches[location.slug] ?? {}),
