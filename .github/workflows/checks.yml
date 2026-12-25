@@ -30,6 +30,11 @@ jobs:
         run: node --no-warnings scripts/check-locations.mjs
 
       # Catches errors that only appear when the app is built for the web,
-      # like code that touches window during server rendering.
+      # like code that touches window during server rendering. Also runs
+      # the font-assets fix + guard so a broken asset path fails CI
+      # instead of silently shipping on Pages (which skips node_modules).
       - name: Web build
-        run: npx expo export -p web
+        run: |
+          npx expo export -p web
+          node scripts/fix-pages-assets.mjs
+          node scripts/check-deploy-assets.mjs

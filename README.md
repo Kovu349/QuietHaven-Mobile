@@ -107,9 +107,17 @@ node scripts/geocode-locations.mjs   # Populate data/coordinates.ts via US Censu
 node scripts/audit-gaps.mjs          # Summarize remaining unknown amenities and policies
 node scripts/audit-notes.mjs         # Inspect location notes vs. amenity values
 node scripts/audit-recent.mjs        # Check recent additions (id >= 71) for missing amenities
-npm run preview                      # Export static web build and preview locally with Wrangler
-npm run deploy                       # Export static web build, inject analytics, deploy via Wrangler
+npm run preview                      # Export static web build and preview locally with Wrangler (local only)
+npm run deploy                       # The ONLY production deploy path: export, rename font assets
+                                     # (Pages skips node_modules folders), inject analytics,
+                                     # verify assets, then deploy via Wrangler
 ```
+
+> **Never deploy with manual steps** (`expo export` + `wrangler` by hand).
+> Skipping the font-assets rename makes Cloudflare Pages drop the fonts
+> and the site falls back to Times New Roman. Always use `npm run deploy`;
+> its built-in asset check fails the deploy if fonts would be missing.
+> Production always goes to https://quiethaven.pages.dev (branch `quiethaven`).
 
 ---
 

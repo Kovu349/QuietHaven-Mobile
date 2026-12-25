@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "deploy": "npx expo export -p web && node scripts/fix-pages-assets.mjs && node scripts/inject-analytics.mjs && wrangler pages deploy dist --project-name quiethaven --branch quiethaven",
+    "deploy": "npx expo export -p web && node scripts/fix-pages-assets.mjs && node scripts/inject-analytics.mjs && node scripts/check-deploy-assets.mjs && wrangler pages deploy dist --project-name quiethaven --branch quiethaven",
     "preview": "npx expo export -p web && wrangler dev"
   },
   "dependencies": {

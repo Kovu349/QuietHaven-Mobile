@@ -1,5 +1,6 @@
 // Adds the Cloudflare Web Analytics beacon to every exported HTML file.
-// Run after `expo export -p web` and before deploying.
+// Part of `npm run deploy` - never run the deploy steps by hand without
+// scripts/fix-pages-assets.mjs, or Pages drops the fonts (see README).
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
