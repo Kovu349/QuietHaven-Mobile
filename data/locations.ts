@@ -2393,7 +2393,7 @@ const baseLocations: Location[] = [
     address: '7005 Charbonneau, Lake Worth, TX 76135',
     latitude: null,
     longitude: null,
-    website: 'https://lakeworthtx.org/library',
+    website: 'https://www.lakeworthtx.org/768/Library',
     hours: {
       monday: 'Closed',
       tuesday: '9:00 AM–5:00 PM',
@@ -2415,7 +2415,7 @@ const baseLocations: Location[] = [
     verifiedFields: ['identity', 'hours'],
     temporaryNote: 'Holidays: closed Dec 24-26 and Jan 1-2.',
     temporaryNoteUntil: '2027-01-03',
-    sourceUrl: 'https://lakeworthtx.org/library',
+    sourceUrl: 'https://www.lakeworthtx.org/768/Library',
   },
   {
     id: '74',
