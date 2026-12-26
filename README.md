@@ -23,6 +23,7 @@ Every listing is checked against official venue or municipal sources for its nam
 ## Features
 
 - **Activity-first discovery & search**: Filter by `All`, `Quiet study`, `Remote work`, `Reading`, `Group work`, or `Meetings`, and search by name, category, city, or street address.
+- **Find my space matcher** (`components/FindMySpace.tsx`, `lib/matcher.ts`): Pick an activity (`Quiet study`, `Remote work`, `Group study`, `Video calls`, `Reading`, `Just relax`), how long you'll stay (or `Until close`), a budget (`Free` or a price range), and must-have amenities. Results only include places that are open long enough for the visit; places with unconfirmed details stay visible with a `?`. When nothing fits, it explains why (closed now, closes too soon) and suggests one change: drop an amenity, shorten the session, or raise the budget.
 - **Open status & seasonal schedules**: Live `Open now · until …` / `Opens …` badges calculated from each venue's weekly schedule, including date-bounded overrides (`temporarySchedules` and `temporaryNote`) for holiday closures and college intersessions/wintermesters.
 - **Near me sorting**: Optional on-device location sorting (`expo-location`) using verified street-address coordinates (`data/coordinates.ts`), without storing or transmitting user coordinates.
 - **Decision-ready location details**:
@@ -32,8 +33,9 @@ Every listing is checked against official venue or municipal sources for its nam
   - Grouped campus branches inside parent academic listings (Dallas College's 7 campuses and UT Dallas Callier Library)
   - Native map directions and share sheet
 - **Live community reports**: Visitors can share current conditions—noise, crowd, seating availability, seating types (`Tables`, `Couches`, `Bar stools`, `Outdoor`, `Standing desks`), working `Wi-Fi` / `Outlets` / `Parking` / `Computers`, and an optional note (up to 500 characters)—backed by Supabase with anonymous sign-in. Reports expire automatically after 3 hours, and authors can delete their own report in the app.
+- **Visitor reviews** (`components/WriteReviewSheet.tsx`, `lib/reviews.ts`): Anonymous 1–5 star reviews (rating required) with optional highlight chips and a short note (up to 280 characters), stored in Supabase. Reviews appear publicly only after a moderation check, and authors can delete their own. Reviews are separate from the 3-hour condition reports.
 - **Saved places**: Save favorite spots locally via `AsyncStorage` (no account required), with change notices when a saved place's verification date updates.
-- **Appearance, trust & legal**: `System`, `Light`, and `Dark` theme options, `How we verify` explainer, listing-issue reports and place suggestions via email, plus `/privacy` and Terms of Use screens.
+- **Appearance, trust & legal**: `System`, `Light`, and `Dark` theme options, `How we verify` explainer, listing-issue reports, community-content reports, and place suggestions, plus `/privacy` and Terms of Use screens.
 
 ---
 
@@ -61,7 +63,7 @@ app/
     saved.tsx              # Saved locations screen
     more.tsx               # Settings, theme, verification & suggestion sheets
   location/[id].tsx        # Location detail screen & condition reporting sheet
-components/                # Reusable cards, chips, icons, sheets
+components/                # Cards, chips, icons, sheets, Find my space matcher, review sheet
 constants/                 # Colors, Typography, Amenities, Legal copy
 data/
   types.ts                 # Location, WeeklyHours, TemporarySchedule types
@@ -70,7 +72,7 @@ data/
   libraryPolicies.ts       # Public library & campus visitor policy rules
   coordinates.ts           # Generated street-address lat/lon map
 hooks/                     # ThemeProvider, SavedLocationsProvider, useTheme
-lib/                       # Formatting/open-status, Supabase client, reports, events, email
+lib/                       # Formatting/open-status, matcher, Supabase client, reports, reviews, events, email
 scripts/                   # Data validation, geocoding, audits, analytics injection
 docs/                      # Verification logs & Supabase SQL queries
 ```
@@ -109,7 +111,7 @@ node scripts/audit-notes.mjs         # Inspect location notes vs. amenity values
 node scripts/audit-recent.mjs        # Check recent additions (id >= 71) for missing amenities
 npm run preview                      # Export static web build and preview locally with Wrangler (local only)
 npm run deploy                       # The ONLY production deploy path: export, rename font assets
-                                     # (Pages skips node_modules folders), inject analytics,
+                                     # (Pages skips node_modules folders), generate sitemap, inject SEO tags and analytics,
                                      # verify assets, then deploy via Wrangler
 ```
 

@@ -2,6 +2,39 @@ import { coordinates } from './coordinates.ts';
 import { amenityPatches } from './amenityPatches.ts';
 import type { Location, TemporarySchedule, WeeklyHours } from './types';
 
+// A holiday note built from dated parts. Each part names the last day it is
+// still true, and drops out of the note on its own after that day. When every
+// part has passed, the note disappears. `until` is a hard stop for the whole note.
+type NotePart = readonly [text: string, lastDay: string];
+
+function todayIso() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function noteFields(note: string | NotePart[], until: string, separator = '; ') {
+  const text =
+    typeof note === 'string'
+      ? note
+      : note
+          .filter(([, lastDay]) => lastDay >= todayIso())
+          .map(([part]) => part)
+          .join(separator);
+  if (!text) return { temporaryNote: undefined, temporaryNoteUntil: undefined };
+  const full = typeof note === 'string' ? text : `${text}.`;
+  return {
+    temporaryNote: full.charAt(0).toUpperCase() + full.slice(1),
+    temporaryNoteUntil: until,
+  };
+}
+
+const newYearParts = (closing: string): NotePart[] => [
+  [`closes ${closing} Dec 31`, '2026-12-31'],
+  ['closed Jan 1', '2027-01-01'],
+];
+
 // Shared break and wintermester overrides for all seven Dallas College
 // campuses: closed Dec 24–Jan 3, Mon–Fri 8–5 during wintermester (Jan 4–18),
 // returning to regular semester hours when spring starts Jan 19.
@@ -34,9 +67,18 @@ const dallasCollegeWinterNotice = {
       },
     },
   ] satisfies TemporarySchedule[],
-  temporaryNote:
-    'Closed for winter break until Jan 4. Wintermester hours (Jan 4–18): Mon–Fri 8:00 AM–5:00 PM, closed weekends. Regular hours resume when spring semester starts Jan 19.',
-  temporaryNoteUntil: '2027-01-18',
+  ...noteFields(
+    [
+      ['Closed for winter break until Jan 4', '2027-01-03'],
+      [
+        'Wintermester hours (Jan 4–18): Mon–Fri 8:00 AM–5:00 PM, closed weekends',
+        '2027-01-18',
+      ],
+      ['Regular hours resume when spring semester starts Jan 19', '2027-01-18'],
+    ],
+    '2027-01-18',
+    '. ',
+  ),
 };
 
 // Identity and weekly hours were checked against official sources on
@@ -2350,7 +2392,7 @@ const baseLocations: Location[] = [
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     temporaryNote:
-      'Holidays: Dec 21-23 and 28-31 open 9-5; closed Dec 24-25 and Jan 1; Jan 4-7 open 9-5.',
+      'Open 9-5 Dec 28-31; closed Jan 1; open 9-5 Jan 4-7.',
     temporaryNoteUntil: '2027-01-08',
     sourceUrl: 'https://benbrooklibrary.org/branch/benbrook-public-library',
   },
@@ -2381,7 +2423,7 @@ const baseLocations: Location[] = [
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     temporaryNote:
-      'Holidays: Dec 23 closes at noon; closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      'Dec 31 open 10-5; closed Jan 1.',
     temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://bedfordlibrary.org/hours-location',
   },
@@ -2507,7 +2549,7 @@ const baseLocations: Location[] = [
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     temporaryNote:
-      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      'Dec 31 open 10-5; closed Jan 1.',
     temporaryNoteUntil: '2027-01-02',
     sourceUrl: 'https://coppelltx.gov/341/Hours-and-Location',
   },
@@ -2766,8 +2808,6 @@ const baseLocations: Location[] = [
         },
       },
     ],
-    temporaryNote: 'Closed Dec 24–25 for Christmas.',
-    temporaryNoteUntil: '2026-12-26',
     lastVerified: '2026-12-24',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
@@ -2855,9 +2895,7 @@ function dallasHolidayOverride(location: Location) {
         hours: { ...allClosed, thursday: `${thursdayOpen}–5:00 PM` },
       },
     ] satisfies TemporarySchedule[],
-    temporaryNote:
-      'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.',
-    temporaryNoteUntil: '2027-01-02',
+    ...noteFields(newYearParts('5 PM'), '2027-01-02'),
   };
 }
 
@@ -2946,12 +2984,11 @@ function holidayOverrideFor(location: Location) {
   const wed = (close: string) => openUntil(location, 'wednesday', close);
   const make = (
     schedules: TemporarySchedule[],
-    note: string,
+    note: string | NotePart[],
     until: string,
   ) => ({
     temporarySchedules: schedules,
-    temporaryNote: note,
-    temporaryNoteUntil: until,
+    ...noteFields(note, until),
   });
   const christmasNewYear = (
     closeTime: string,
@@ -2962,10 +2999,10 @@ function holidayOverrideFor(location: Location) {
   ];
 
   if (['garland-central-library', 'north-garland-library', 'south-garland-library'].includes(slug)) {
-    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+    return make(christmasNewYear('6:00 PM', ''), newYearParts('6 PM'), '2027-01-02');
   }
   if (slug === 'richardson-public-library') {
-    return make(christmasNewYear('5:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.', '2027-01-02');
+    return make(christmasNewYear('5:00 PM', ''), newYearParts('5 PM'), '2027-01-02');
   }
   if (slug === 'plano-haggard-library') {
     // Closed from Jan 1 for roof/window replacement. Plano's official
@@ -2989,7 +3026,10 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: '9:00 AM–5:00 PM' }),
       ],
-      'Open 9 AM-5 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      [
+        ['open 9 AM-5 PM Dec 31', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3000,12 +3040,12 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
       ],
-      'Closes 6 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      newYearParts('6 PM'),
       '2027-01-02',
     );
   }
   if (slug === 'arlington-central-library') {
-    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+    return make(christmasNewYear('6:00 PM', ''), newYearParts('6 PM'), '2027-01-02');
   }
   if (['mckinney-hall-library', 'mckinney-gay-library'].includes(slug)) {
     return make(
@@ -3015,7 +3055,10 @@ function holidayOverrideFor(location: Location) {
         uniformRange('2026-12-26', '2026-12-31', '10:00 AM–6:00 PM'),
         closedRange('2027-01-01', '2027-01-01'),
       ],
-      'Holiday week hours 10 AM-6 PM; closed Dec 24-25 and Jan 1.',
+      [
+        ['open 10 AM-6 PM through Dec 31', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3026,7 +3069,7 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
       ],
-      'Closes 6 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      newYearParts('6 PM'),
       '2027-01-02',
     );
   }
@@ -3037,7 +3080,7 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('5:00 PM') }),
       ],
-      'Closes 5 PM Dec 23 & 31; closed Dec 24-25 and Jan 1.',
+      newYearParts('5 PM'),
       '2027-01-02',
     );
   }
@@ -3047,12 +3090,16 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-27'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
       ],
-      'Closed Dec 24-27 for Christmas; closes 6 PM Dec 31; closed Jan 1.',
+      [
+        ['closed Dec 24-27 for Christmas', '2026-12-27'],
+        ['closes 6 PM Dec 31', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
   if (['carrollton-hebron-josey-library', 'carrollton-josey-ranch-library'].includes(slug)) {
-    return make(christmasNewYear('5:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 5 PM Dec 31; closed Jan 1.', '2027-01-02');
+    return make(christmasNewYear('5:00 PM', ''), newYearParts('5 PM'), '2027-01-02');
   }
   if (slug === 'benbrook-public-library') {
     return make(
@@ -3063,7 +3110,11 @@ function holidayOverrideFor(location: Location) {
         closedRange('2027-01-01', '2027-01-01'),
         uniformRange('2027-01-04', '2027-01-07', '9:00 AM–5:00 PM'),
       ],
-      'Holidays: Dec 21-23 and 28-31 open 9-5; closed Dec 24-25 and Jan 1; Jan 4-7 open 9-5.',
+      [
+        ['open 9-5 Dec 28-31', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+        ['open 9-5 Jan 4-7', '2027-01-07'],
+      ],
       '2027-01-08',
     );
   }
@@ -3074,14 +3125,20 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('5:00 PM') }),
       ],
-      'Holidays: Dec 23 closes at noon; closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      [
+        ['Dec 31 open 10-5', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
   if (slug === 'lake-worth-public-library') {
     return make(
       [closedRange('2026-12-24', '2026-12-26'), closedRange('2027-01-01', '2027-01-02')],
-      'Holidays: closed Dec 24-26 and Jan 1-2.',
+      [
+        ['closed Dec 24-26', '2026-12-26'],
+        ['closed Jan 1-2', '2027-01-02'],
+      ],
       '2027-01-03',
     );
   }
@@ -3091,7 +3148,10 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: '10:00 AM–5:00 PM' }),
       ],
-      'Holidays: closed Dec 24-25 and Jan 1; Dec 31 open 10-5.',
+      [
+        ['Dec 31 open 10-5', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3101,14 +3161,21 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-26'),
         rangeWith('2026-12-31', '2027-01-01', { thursday: thu('6:00 PM') }),
       ],
-      'Holidays: closed Dec 24-26 and Jan 1; Dec 31 closes at 6 PM.',
+      [
+        ['closed Dec 24-26', '2026-12-26'],
+        ['Dec 31 closes at 6 PM', '2026-12-31'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
   if (slug === 'mansfield-public-library') {
     return make(
       [closedRange('2026-12-24', '2026-12-27'), closedRange('2026-12-31', '2027-01-01')],
-      'Holidays: closed Dec 24-27 and Dec 31-Jan 1.',
+      [
+        ['closed Dec 24-27', '2026-12-27'],
+        ['closed Dec 31-Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3119,14 +3186,17 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-25'),
         rangeWith('2026-12-31', '2026-12-31', { thursday: '10:00 AM–5:00 PM' }),
       ],
-      'Closed Dec 24-25 for Christmas; open 10 AM-5 PM Dec 31.',
+      [['open 10 AM-5 PM Dec 31', '2026-12-31']],
       '2027-01-01',
     );
   }
   if (slug === 'watauga-public-library') {
     return make(
       [closedRange('2026-12-24', '2026-12-27'), closedRange('2027-01-01', '2027-01-01')],
-      'Closed Dec 24-27 for Christmas; closed Jan 1.',
+      [
+        ['closed Dec 24-27 for Christmas', '2026-12-27'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3134,18 +3204,18 @@ function holidayOverrideFor(location: Location) {
     // Dec 31 / Jan 1 were not published - left on regular hours.
     return make(
       [closedRange('2026-12-24', '2026-12-25')],
-      'Closed Dec 24-25 for Christmas.',
+      '',
       '2026-12-26',
     );
   }
   if (slug === 'desoto-public-library') {
-    return make(christmasNewYear('6:00 PM', ''), 'Closed Dec 24-25 for Christmas; closes 6 PM Dec 31; closed Jan 1.', '2027-01-02');
+    return make(christmasNewYear('6:00 PM', ''), newYearParts('6 PM'), '2027-01-02');
   }
   if (slug === 'grand-prairie-main-library') {
     // Dec 31 was not published - left on regular hours.
     return make(
       [closedRange('2026-12-24', '2026-12-25'), closedRange('2027-01-01', '2027-01-01')],
-      'Closed Dec 24-25 for Christmas and Jan 1.',
+      'Closed Jan 1.',
       '2027-01-02',
     );
   }
@@ -3157,7 +3227,10 @@ function holidayOverrideFor(location: Location) {
         closedRange('2026-12-24', '2026-12-26'),
         closedRange('2027-01-01', '2027-01-01'),
       ],
-      'Closed Dec 24-26 for Christmas; closed Jan 1.',
+      [
+        ['closed Dec 24-26 for Christmas', '2026-12-26'],
+        ['closed Jan 1', '2027-01-01'],
+      ],
       '2027-01-02',
     );
   }
@@ -3165,7 +3238,7 @@ function holidayOverrideFor(location: Location) {
     // Dec 31 closing time was not published - left on regular hours.
     return make(
       [closedRange('2026-12-24', '2026-12-25'), closedRange('2027-01-01', '2027-01-01')],
-      'Closed Dec 24-25 for Christmas and Jan 1.',
+      'Closed Jan 1.',
       '2027-01-02',
     );
   }
@@ -3184,7 +3257,10 @@ function holidayOverrideFor(location: Location) {
           friday: '7:45 AM–5:00 PM',
         }),
       ],
-      'Closed Dec 24-Jan 3 for winter break; Jan 4-10 open Mon-Fri 7:45-5.',
+      [
+        ['closed Dec 24-Jan 3 for winter break', '2027-01-03'],
+        ['Jan 4-10 open Mon-Fri 7:45-5', '2027-01-10'],
+      ],
       '2027-01-11',
     );
   }
@@ -3200,7 +3276,10 @@ function holidayOverrideFor(location: Location) {
           friday: '7:00 AM–6:00 PM',
         }),
       ],
-      'Closed Dec 19-Jan 3 for winter break; Jan 4-15 open weekdays 7 AM-6 PM.',
+      [
+        ['closed Dec 19-Jan 3 for winter break', '2027-01-03'],
+        ['Jan 4-15 open weekdays 7 AM-6 PM', '2027-01-15'],
+      ],
       '2027-01-16',
     );
   }
