@@ -36,5 +36,7 @@ jobs:
       - name: Web build
         run: |
           npx expo export -p web
+          node scripts/generate-sitemap.mjs
           node scripts/fix-pages-assets.mjs
+          node scripts/inject-seo.mjs
           node scripts/check-deploy-assets.mjs
