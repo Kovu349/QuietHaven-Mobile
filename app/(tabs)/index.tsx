@@ -301,6 +301,7 @@ export default function DiscoverScreen() {
         <TouchableOpacity
           accessibilityRole="button"
           accessibilityLabel="Clear search"
+          accessibilityHint="Clears the place search"
           onPress={() => setSearch('')}
           style={[
             styles.clearButton,
@@ -497,11 +498,11 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     fontFamily: Fonts.body,
-    fontSize: 14.9,
+    fontSize: 16,
   },
   clearButton: {
-    width: 22,
-    height: 22,
+    width: 44,
+    height: 44,
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',

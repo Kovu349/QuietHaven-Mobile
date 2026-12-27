@@ -283,6 +283,11 @@ export function FindMySpace() {
                 ? 'Including places closed right now (sorted by next opening).'
                 : summarySub}
             </Text>
+            {request.budgetMode === 'range' && (
+              <Text style={[styles.summarySub, { color: theme.chipText }]}>
+                Price range is a preference, not a spending cap. Most costs are unconfirmed.
+              </Text>
+            )}
           </View>
         </View>
 
@@ -870,8 +875,10 @@ export function FindMySpace() {
         </View>
       )}
       <Text style={[styles.budgetCaption, { color: theme.subtext }]}>
-        Libraries and campuses are free to enter. Cafés may expect a purchase —
-        shown as unknown when we haven&apos;t confirmed it.
+        A price range is a preference, not a spending cap. Most location costs
+        are unconfirmed; cafés may expect a purchase. Free shows library
+        locations that are free to enter, though optional services or room
+        reservations may cost extra.
       </Text>
 
       <Text style={[styles.sectionTitle, { color: theme.text }]}>
