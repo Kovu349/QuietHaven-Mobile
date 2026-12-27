@@ -18,7 +18,6 @@ import {
 
 import { SavedLocationsProvider } from '../hooks/SavedLocationsProvider';
 import { ThemeProvider } from '../hooks/ThemeProvider';
-import { logEvent } from '../lib/events';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   // The splash may already be hidden in development.
@@ -46,9 +45,16 @@ export default function RootLayout() {
     document.body.style.backgroundColor = '#EFEFEC';
   }, []);
 
-  // Count app opens (anonymous, no personal data).
+  // Count app opens after the initial page work has settled. Analytics is
+  // nonessential and should not compete with the first render.
   useEffect(() => {
-    logEvent('app_open');
+    const timeout = setTimeout(() => {
+      void import('../lib/events').then(({ logEvent }) => {
+        logEvent('app_open');
+      });
+    }, 3000);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   if (!fontsLoaded) return null;

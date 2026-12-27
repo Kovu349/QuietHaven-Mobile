@@ -1,8 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-import { getSupabase } from './supabase';
-
 export type EventName = 'app_open' | 'location_view' | 'near_me';
 
 const LAST_OPEN_KEY = 'quiethaven.lastAppOpen';
@@ -51,6 +49,9 @@ export async function logEvent(name: EventName, detail?: string) {
   try {
     if (!(await shouldLog(name))) return;
 
+    // Keep the Supabase client and its dependencies out of the initial route
+    // bundle. Analytics only needs them when an event is actually sent.
+    const { getSupabase } = await import('./supabase');
     const supabase = getSupabase();
     if (!supabase) return;
 
