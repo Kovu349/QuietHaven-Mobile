@@ -298,18 +298,17 @@ export default function DiscoverScreen() {
           onChangeText={setSearch}
           style={[styles.input, { color: theme.text }]}
         />
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel="Clear search"
-          accessibilityHint="Clears the place search"
-          onPress={() => setSearch('')}
-          style={[
-            styles.clearButton,
-            { backgroundColor: theme.background },
-          ]}
-        >
-          <Icon name="x" size={13} color={theme.subtext} />
-        </TouchableOpacity>
+        {search.length > 0 && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="Clear search"
+            accessibilityHint="Clears the place search"
+            onPress={() => setSearch('')}
+            style={styles.clearButton}
+          >
+            <Icon name="x" size={13} color={theme.subtext} />
+          </TouchableOpacity>
+        )}
       </View>
 
       <ScrollView
