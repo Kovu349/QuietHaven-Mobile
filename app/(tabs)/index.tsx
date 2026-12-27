@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import * as ExpoLocation from 'expo-location';
 import React, { useState } from 'react';
 import {
   Linking,
@@ -13,7 +12,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterChip } from '../../components/FilterChip';
-import { FindMySpace } from '../../components/FindMySpace';
 import { Icon, type IconName } from '../../components/Icon';
 import { LocationCard } from '../../components/LocationCard';
 import { Fonts } from '../../constants/Typography';
@@ -27,6 +25,12 @@ import {
 } from '../../lib/format';
 import type { Coordinates } from '../../lib/format';
 import { logEvent } from '../../lib/events';
+
+const FindMySpace = React.lazy(() =>
+  import('../../components/FindMySpace').then((module) => ({
+    default: module.FindMySpace,
+  }))
+);
 
 type Activity = {
   key: string;
@@ -108,6 +112,7 @@ export default function DiscoverScreen() {
     setLocating(true);
 
     try {
+      const ExpoLocation = await import('expo-location');
       const { status, canAskAgain } =
         await ExpoLocation.requestForegroundPermissionsAsync();
 
@@ -278,7 +283,17 @@ export default function DiscoverScreen() {
       </View>
 
       {mode === 'find' ? (
-        <FindMySpace />
+        <React.Suspense
+          fallback={
+            <View style={styles.findLoading}>
+              <Text style={[styles.findLoadingText, { color: theme.subtext }]}>
+                Loading your space finder…
+              </Text>
+            </View>
+          }
+        >
+          <FindMySpace />
+        </React.Suspense>
       ) : (
         <>
           <View
@@ -437,6 +452,15 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  findLoading: {
+    minHeight: 120,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  findLoadingText: {
+    fontFamily: Fonts.medium,
+    fontSize: 13,
   },
   content: {
     padding: 20,
