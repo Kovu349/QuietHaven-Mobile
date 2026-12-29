@@ -10,13 +10,24 @@ Live web app: [quiethaven.pages.dev](https://quiethaven.pages.dev)
 
 ## Current Directory
 
-The directory currently includes **81 verified locations** (**74** top-level places on Discover plus **7** grouped college branch libraries):
+The directory currently includes **82 verified locations** (**75** top-level places on Discover plus **7** grouped college branch libraries):
 
 - **49** public libraries (Dallas, Plano, Garland, Richardson, Irving, Arlington, McKinney, Denton, Frisco, Carrollton, Bedford, Hurst, Euless, Coppell, Keller, Watauga, Benbrook, Azle, Lake Worth, Cedar Hill, DeSoto, Duncanville, Grand Prairie, Mansfield, Rowlett)
-- **20** coffee shops & study cafes
+- **21** coffee shops & study cafes
 - **12** academic libraries (**5** main campus listings + **7** grouped branch libraries across Dallas College and UT Dallas)
 
 Every listing is checked against official venue or municipal sources for its name, address, and weekly hours before being added, and unverified details stay marked unknown (`?`) instead of being guessed.
+
+---
+
+## Community Impact
+
+I started QuietHaven after one too many trips to libraries that turned out to be closed (or coffee shops with no tables left), and I've maintained it in public ever since — researching official hours myself, then inviting the DFW community to correct and extend the directory.
+
+- A launch post in r/DFW reached **13,000 views, 62 upvotes, and 35 comments**; cross-posts to eight other subreddits added ~2,400 more views.
+- In its first tracked week (Dec 21–28, 2026), QuietHaven recorded **300+ anonymous app-open sessions and 114 place views** — sessions, not unique people, and including my own testing.
+- **15+ community contributors** have directly shaped the directory: suggested libraries and cafés that are now listed (e.g. Hurst, Euless, Carrollton, south-of-I-20 libraries), confirmed amenities firsthand (e.g. Azle's restrooms/parking, Hurst's outlets/restrooms/seating), and prompted features such as seating-type reports, per-system card/room guidance, and college winter schedules.
+- Accuracy is maintained with official-source audits, holiday-closure overrides, automated change-detection and discovery scripts (`scripts/audit-changes.mjs`, `scripts/discover-locations.mjs`), and short-lived community reports — never by guessing missing details.
 
 ---
 
@@ -73,7 +84,7 @@ data/
   coordinates.ts           # Generated street-address lat/lon map
 hooks/                     # ThemeProvider, SavedLocationsProvider, useTheme
 lib/                       # Formatting/open-status, matcher, Supabase client, reports, reviews, events, email
-scripts/                   # Data validation, geocoding, audits, analytics injection
+scripts/                   # Data validation, geocoding, discovery, change audits, SEO/analytics injection
 docs/                      # Verification logs & Supabase SQL queries
 ```
 
