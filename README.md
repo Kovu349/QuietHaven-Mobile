@@ -18,6 +18,8 @@ The directory currently includes **87 verified locations** (**80** top-level pla
 
 Every listing is checked against official venue or municipal sources for its name, address, and weekly hours before being added, and unverified details stay marked unknown (`?`) instead of being guessed.
 
+Seven Dallas–Fort Worth libraries (Garland Central, North Garland, South Garland, Richardson, Rowlett, Plano Harrington and Dallas Jonsson Central) were updated from owner-confirmed data on 1 Jan 2027. This does not change the counts above; table outlets and non-cardholder study-room rules stay `?` where unconfirmed, and North and South Garland show Monday–Friday hours as Unknown.
+
 ---
 
 ## Community Impact
