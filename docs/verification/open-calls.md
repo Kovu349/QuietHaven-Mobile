@@ -12,7 +12,7 @@ Live-data checks that still need a phone call. Update the status after each call
 | Denton Public Library | (940) 349-8752 | study-room rules, meeting-room fees/card | Only holiday info reached; call again |
 | Miao Boba (Carrollton) | via Google Maps | opening time (closes 2 AM per their Instagram) | Not called |
 | Haraz Coffee House (Plano/Irving/Lewisville/Arlington/Prosper) | via Google Maps | weekly hours (Prosper hours from its official site; the rest are Google-derived, and the Texas page lists none); outlets at Plano, Irving and Prosper (shown as `?`) | Not called. Outlets confirmed 2027-01-01 at Lewisville and Arlington; unconfirmed at Plano, Irving and Prosper |
-| Arwa Coffee (Richardson/Frisco/Arlington) | via Google Maps | weekly hours (official site lists none) | Done - hours + outlets confirmed |
+| Arwa Yemeni Coffee (Richardson/Addison/Arlington/Murphy/Irving/Frisco/McKinney) | via Google Maps | weekly hours (official site lists none for Richardson; McKinney hours are unconfirmed except Saturday); outlets at Murphy, Irving, Frisco and McKinney (shown as `?`); McKinney suite number (100 vs 900) and map point | Not called. Outlets confirmed 2027-01-01 at Richardson, Addison and Arlington; unconfirmed at Murphy, Irving, Frisco and McKinney. Richardson hours were confirmed earlier |
 | Bedford Public Library | 817-952-2350 | Tuesday opening (9 vs 10 AM), non-resident fee | Done 2026-12-22 (opens 9 AM) |
 | Cozby Library (Coppell) | 972-304-3655 | weekly hours (city pages disagree), non-resident fee | Not called |
 | Benbrook Public Library | from its site | non-resident card fee | Not called |

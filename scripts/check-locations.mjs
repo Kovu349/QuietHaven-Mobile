@@ -22,7 +22,12 @@ for (const location of locations) {
 // with the locations: every location has one, and no entry is left over.
 const coordinateSlugs = new Set(Object.keys(coordinates));
 
+// Locations whose address could not be verified on a map yet. They keep
+// latitude/longitude null (no Near me distance) until a point is confirmed.
+const coordinatesPending = new Set(['arwa-coffee-mckinney']);
+
 for (const location of locations) {
+  if (coordinatesPending.has(location.slug)) continue;
   if (!coordinateSlugs.has(location.slug)) {
     problems.push(`${location.slug}: has no coordinates entry`);
   }

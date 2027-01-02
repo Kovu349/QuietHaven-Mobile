@@ -216,6 +216,12 @@ export const amenityPatches: Record<
   'haraz-coffee-arlington': { studyRooms: false, computers: false },
   'haraz-coffee-prosper': { studyRooms: false, computers: false },
   'arwa-coffee-richardson': { studyRooms: false, computers: false },
+  'arwa-coffee-addison': { computers: false },
+  'arwa-coffee-arlington': { studyRooms: false, computers: false },
+  'arwa-coffee-murphy': { studyRooms: false, computers: false },
+  'arwa-coffee-irving': { computers: false },
+  'arwa-coffee-frisco': { computers: false },
+  'arwa-coffee-mckinney': { studyRooms: false, computers: false },
   'white-rock-coffee-lakewood': {
     wifi: true,
     outlets: true,
