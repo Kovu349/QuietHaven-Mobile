@@ -2593,9 +2593,9 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Public parking is on the south side of the building via Pipeline Road. Group Study Room (up to 12) is free walk-in or $5 per 4-hour reservation.',
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.hursttx.gov/about-us/departments/library',
   },
   {
