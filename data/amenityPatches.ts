@@ -197,7 +197,7 @@ export const amenityPatches: Record<
 
   // Coffee shops: free Wi-Fi across these chains; outlets confirmed at
   // White Rock and Cafe Brazil. La La Land outlets stay unknown at every
-  // store (Oak Lawn reports conflict; the rest are simply unstated).
+  // store (simply unstated).
   // The Richardson La La Land was removed: walk-up/drive-thru with a
   // covered patio only and no public interior (state filing).
   // Study rooms & computers audit (Dec 2026): BYO-device cafés do not
@@ -248,14 +248,6 @@ export const amenityPatches: Record<
   'cafe-brazil-university-park': {
     wifi: true,
     outlets: true,
-    studyRooms: false,
-    computers: false,
-  },
-  'lalaland-oak-lawn': {
-    wifi: true,
-    restrooms: true,
-    seating: true,
-    parking: true,
     studyRooms: false,
     computers: false,
   },
