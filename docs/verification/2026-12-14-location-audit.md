@@ -295,3 +295,4 @@ Owner-confirmed updates (1 Jan 2027, partly via Google AI). **Callier Library (U
 - **SMU Fondren**: guests welcome in public hours; free guest Wi-Fi; outlets; no public computers; visitor parking is paid. Jan 4–15 Mon–Fri 8–6, closed Jan 9–10.
 - **TCC Trinity River**: visitors may study; free TCCD-Guest Wi-Fi (request credentials by email); free visitor parking; table outlets `?`. Regular hours Mon–Thu 7:30–9, Fri 7:30–5, Sat 10–4, Sun closed.
 - Cafés and coffee shops confirmed 1 Jan 2027 had their checked date updated (White Rock Coffee x4, Cafe Brazil x2, Rosalind, Mudleaf, 1418 Coffee, Miao); no amenity or hours values changed for them.
+- **Hurst Public Library** (id 83) was re-confirmed on 1 Jan 2027 (via Google AI); checked date updated, no hours or amenity values changed.
