@@ -196,7 +196,8 @@ export const amenityPatches: Record<
   'plano-schimelpfenig-library': { outlets: true },
 
   // Coffee shops: free Wi-Fi across these chains; outlets confirmed at
-  // White Rock and Cafe Brazil.
+  // White Rock Lakewood/Lake Highlands and Cafe Brazil (unconfirmed, shown
+  // as "?", at White Rock Preston Hollow and University Park).
   // Study rooms & computers audit (Dec 2026): BYO-device cafés do not
   // provide public computers (computers: false). Only 1418 Coffee
   // ("1420" rentable room, 1418coffee.com), Mudleaf Coffee ("The
@@ -236,13 +237,13 @@ export const amenityPatches: Record<
   },
   'white-rock-coffee-preston-hollow': {
     wifi: true,
-    outlets: true,
+    outlets: null, // unconfirmed at tables; shown as "?"
     studyRooms: false,
     computers: false,
   },
   'white-rock-coffee-university-park': {
     wifi: true,
-    outlets: true,
+    outlets: null, // unconfirmed at tables; shown as "?"
     studyRooms: false,
     computers: false,
   },
