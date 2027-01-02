@@ -196,10 +196,7 @@ export const amenityPatches: Record<
   'plano-schimelpfenig-library': { outlets: true },
 
   // Coffee shops: free Wi-Fi across these chains; outlets confirmed at
-  // White Rock and Cafe Brazil. La La Land outlets stay unknown at every
-  // store (simply unstated).
-  // The Richardson La La Land was removed: walk-up/drive-thru with a
-  // covered patio only and no public interior (state filing).
+  // White Rock and Cafe Brazil.
   // Study rooms & computers audit (Dec 2026): BYO-device cafés do not
   // provide public computers (computers: false). Only 1418 Coffee
   // ("1420" rentable room, 1418coffee.com), Mudleaf Coffee ("The
@@ -248,33 +245,6 @@ export const amenityPatches: Record<
   'cafe-brazil-university-park': {
     wifi: true,
     outlets: true,
-    studyRooms: false,
-    computers: false,
-  },
-  'lalaland-plano': {
-    wifi: true,
-    seating: true,
-    studyRooms: false,
-    computers: false,
-  },
-  'lalaland-frisco': {
-    wifi: true,
-    restrooms: true,
-    seating: true,
-    studyRooms: false,
-    computers: false,
-  },
-  'lalaland-addison': {
-    wifi: true,
-    restrooms: true,
-    seating: true,
-    parking: true,
-    studyRooms: false,
-    computers: false,
-  },
-  'lalaland-lovers-lane': {
-    wifi: true,
-    seating: true,
     studyRooms: false,
     computers: false,
   },
