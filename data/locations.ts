@@ -37,12 +37,18 @@ const newYearParts = (closing: string): NotePart[] => [
 
 // Shared break and wintermester overrides for all seven Dallas College
 // campuses: closed Dec 24–Jan 3, Mon–Fri 8–5 during wintermester (Jan 4–18),
-// returning to regular semester hours when spring starts Jan 19.
+// returning to regular semester hours (the base `hours`) from about Jan 19.
+// The closure is flagged showUpcomingInGrid so the weekly grid shows the
+// hours that follow it instead of seven Closed rows.
+const dallasCollegeHoursNote =
+  'Regular hours start about Jan 19: Mon–Thu 8 AM–8 PM, Fri 8 AM–5 PM, Sat 9 AM–2 PM, closed Sun. Wintermester (Jan 4–18): Mon–Fri 8 AM–5 PM, closed weekends. Closed through Jan 3. Hours are per Dallas College and a Google AI check on 1 Jan 2027; call ahead to verify.';
+
 const dallasCollegeWinterNotice = {
   temporarySchedules: [
     {
       from: '2026-12-24',
       until: '2027-01-03',
+      showUpcomingInGrid: true,
       hours: {
         monday: 'Closed',
         tuesday: 'Closed',
@@ -74,7 +80,7 @@ const dallasCollegeWinterNotice = {
         'Wintermester hours (Jan 4–18): Mon–Fri 8:00 AM–5:00 PM, closed weekends',
         '2027-01-18',
       ],
-      ['Regular hours resume when spring semester starts Jan 19', '2027-01-18'],
+      ['Regular hours resume about Jan 19 when the spring semester starts', '2027-01-18'],
     ],
     '2027-01-18',
     '. ',
@@ -1165,7 +1171,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Downtown Plano location includes the "1420" private meeting/study room behind the shop (seats up to 20; reserve ahead at 1418coffee.com).',
-    lastVerified: '2026-12-14',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.1418coffee.com/locations',
@@ -1200,7 +1206,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'Located in downtown Garland. This listing previously pointed to a different address in McKinney.',
-    lastVerified: '2026-12-21',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://www.rosalindcoffeetx.com/pages/contact',
@@ -1235,7 +1241,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'The Mudroom (14-foot table, bar seats, lounge) is geared toward study groups, small meetings, and gatherings — book ahead at mudleafcoffee.com rather than expecting an open drop-in room.',
-    lastVerified: '2026-12-14',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://mudleafcoffee.com/',
@@ -1268,7 +1274,7 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    lastVerified: '2026-12-16',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1303,7 +1309,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'The original White Rock Coffee shop; also home to the Brew Lab.',
-    lastVerified: '2026-12-16',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1338,7 +1344,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Outlets at tables are unconfirmed.',
-    lastVerified: '2026-12-16',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1373,7 +1379,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Across from SMU. Outlets at tables are unconfirmed.',
-    lastVerified: '2026-12-16',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1404,7 +1410,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Open 24 hours, near UTD at Campbell and Central.',
-    lastVerified: '2026-12-17',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1435,7 +1441,7 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes: 'Open 24 hours, across from SMU.',
-    lastVerified: '2026-12-17',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl:
@@ -1463,7 +1469,7 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true,
+      wifi: null,
       outlets: true,
       restrooms: true,
       seating: true,
@@ -1473,13 +1479,12 @@ const baseLocations: Location[] = [
     },
     noiseLevel: null,
     notes:
-      'Library is in Lavaca Hall, Room L100. Study rooms are first-come, first-served, and only for enrolled Dallas College students with a student ID.',
-    hoursNote:
-      'Regular fall/spring semester hours. Summer and mini-mesters (including wintermester) are Mon–Fri 8–5, closed weekends.',
+      'Library is in Lavaca Hall, Room L100. Study rooms are first-come, first-served, and only for enrolled Dallas College students with a student ID. Non-student visitors can enter and study (confirmed 1 Jan 2027). Plenty of outlets at tables and free parking. Wi-Fi needs a student login; guest Wi-Fi for visitors is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/libraries',
   },
   {
@@ -1502,7 +1507,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
@@ -1510,11 +1515,12 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building L, Room L200.',
+    notes: 'Dallas College library in Building L, Room L200. Non-student visitors can enter and study (confirmed 1 Jan 2027). Plenty of outlets at tables and free parking. Wi-Fi needs a student login; guest Wi-Fi for visitors is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1538,7 +1544,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
@@ -1546,11 +1552,12 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building C, Room C104.',
+    notes: 'Dallas College library in Building C, Room C104. Non-student visitors can enter and study (confirmed 1 Jan 2027 via Google AI). Study tables and carrels have outlets. Free open parking lots. Guest Wi-Fi for non-students is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1574,7 +1581,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
@@ -1582,11 +1589,12 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building L, Room L200.',
+    notes: 'Dallas College library in Building L, Room L200. Non-student visitors can enter and study (confirmed 1 Jan 2027 via Google AI). Study tables and carrels have outlets. Free open parking lots. Guest Wi-Fi for non-students is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1610,19 +1618,20 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
-      parking: true,
+      parking: false,
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building B, Room B200.',
+    notes: 'Dallas College library in Building B, Room B200. Non-student visitors can enter and study (confirmed 1 Jan 2027 via Google AI). Study tables and carrels have outlets. No free parking lot: paid meters/garages only. Guest Wi-Fi for non-students is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1646,7 +1655,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
@@ -1654,11 +1663,12 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building W, Room W163.',
+    notes: 'Dallas College library in Building W, Room W163. Non-student visitors can enter and study (confirmed 1 Jan 2027 via Google AI). Study tables and carrels have outlets. Free open parking lots. Guest Wi-Fi for non-students is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1682,7 +1692,7 @@ const baseLocations: Location[] = [
     },
     amenities: {
       wifi: null,
-      outlets: null,
+      outlets: true,
       restrooms: null,
       seating: null,
       studyRooms: true,
@@ -1690,11 +1700,12 @@ const baseLocations: Location[] = [
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Dallas College library in Building L, Room L206.',
+    notes: 'Dallas College library in Building L, Room L206. Non-student visitors can enter and study (confirmed 1 Jan 2027 via Google AI). Study tables and carrels have outlets. Free open parking lots, plus a garage during open hours. Guest Wi-Fi for non-students is unconfirmed.',
+    hoursNote: dallasCollegeHoursNote,
     ...dallasCollegeWinterNotice,
-    lastVerified: '2026-12-24',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.dallascollege.edu/resources/learning-commons/library/',
     parentSlug: 'dallas-college-richland-library',
   },
@@ -1722,58 +1733,19 @@ const baseLocations: Location[] = [
       restrooms: true,
       seating: true,
       studyRooms: true,
-      parking: true,
+      parking: null,
       computers: true,
     },
     noiseLevel: null,
     notes:
-      'Visitors must present a valid government-issued photo ID to enter.',
+      'Eugene McDermott Library. The public can study with a valid physical government-issued photo ID; sign in at the 2nd-floor desk (sign-in ends 30 minutes before closing; visitors under 18 need an adult for the community workstations). Free UTDGuest Wi-Fi and plenty of outlets at study tables (confirmed 1 Jan 2027). Parking is not always free: 2 free one-day Green passes per week from the UTD Visitor Center (PS3 1.540), free Green spaces Fri after 5 PM and all weekend, otherwise $3/hr.',
     hoursNote:
-      'Visitor hours. Hours change during finals, breaks, and holidays.',
-    lastVerified: '2026-12-14',
+      'Visitor hours; they change during finals, breaks and holidays. Winter hours Jan 4–15, 2027: Mon–Fri 7 AM–6 PM; the only weekend in that window is Sat Jan 9, 9 AM–6 PM, and Sun Jan 10, 11 AM–6 PM. Regular visitor hours are shown outside the break.',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl:
       'https://library.utdallas.edu/about-the-library/contacts-hours-location/visitor-information',
-  },
-  {
-    id: '31',
-    slug: 'ut-dallas-callier-library',
-    name: 'Callier Library',
-    category: 'Academic Library',
-    address: '1966 Inwood Rd, Dallas, TX 75235',
-    latitude: null,
-    longitude: null,
-    website: 'https://library.utdallas.edu/about-the-library/callier-library/',
-    hours: {
-      monday: '7:30 AM–4:00 PM',
-      tuesday: '7:30 AM–4:00 PM',
-      wednesday: '7:30 AM–4:00 PM',
-      thursday: '7:30 AM–4:00 PM',
-      friday: '7:30 AM–4:00 PM',
-      saturday: 'Closed',
-      sunday: 'Closed',
-    },
-    amenities: {
-      wifi: null,
-      outlets: null,
-      restrooms: null,
-      seating: null,
-      studyRooms: null,
-      parking: null,
-      computers: null,
-    },
-    noiseLevel: null,
-    notes:
-      'Closed to the public. Access-controlled Callier Center library for UTD Communication Disorders students and faculty, near downtown Dallas.',
-    hoursNote:
-      'Closed 1:30–2:00 PM daily. Winter break: closed Dec 21–Jan 3.',
-    lastVerified: '2026-12-23',
-    verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
-    sourceUrl:
-      'https://library.utdallas.edu/about-the-library/callier-library/',
-    parentSlug: 'ut-dallas-library',
   },
   {
     id: '14',
@@ -1795,22 +1767,22 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: true,
-      outlets: true,
+      wifi: false,
+      outlets: null,
       restrooms: true,
       seating: true,
-      studyRooms: null,
+      studyRooms: false,
       parking: true,
-      computers: null,
+      computers: false,
     },
     noiseLevel: null,
     notes:
-      'Community patrons can study and read, but there is no guest Wi-Fi, computers or printing - bring paper or offline material.',
+      'The Spring Creek campus library. The community can study inside (confirmed 1 Jan 2027), but Collin Wi-Fi, computers and study rooms are not for community use, and there is no guest printing - bring paper or offline material. Free visitor parking. Outlets at tables are unconfirmed.',
     hoursNote:
-      'Fall semester hours. Intersession hours (Dec 14–23) are Mon–Fri 7:45–5, closed weekends.',
-    lastVerified: '2026-12-14',
+      'Jan 4–10, 2027: Mon–Fri 7:45 AM–5 PM, closed Sat–Sun. Jan 11–15 hours are not published, so they show as Unknown. Other dates show fall semester hours; call ahead.',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.collin.edu/library/hours',
   },
   {
@@ -1837,15 +1809,17 @@ const baseLocations: Location[] = [
       restrooms: true,
       seating: true,
       studyRooms: null,
-      parking: true,
-      computers: true,
+      parking: false,
+      computers: false,
     },
     noiseLevel: null,
+    notes:
+      'Non-students are welcome during public hours (confirmed 1 Jan 2027). Free SMU Guest Wi-Fi and outlets at tables. No public computers. Visitor parking is paid.',
     hoursNote:
-      'Public-access hours. After-hours building access may require an SMU ID.',
-    lastVerified: '2026-12-14',
+      'Public-access hours. After-hours building access may require an SMU ID. Jan 4–15, 2027: Mon–Fri 8 AM–6 PM, closed Sat–Sun Jan 9–10.',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://www.smu.edu/libraries/locations/fondren/hours',
   },
   {
@@ -1867,21 +1841,22 @@ const baseLocations: Location[] = [
       sunday: 'Closed',
     },
     amenities: {
-      wifi: null,
+      wifi: true,
       outlets: null,
       restrooms: null,
       seating: null,
       studyRooms: null,
-      parking: null,
+      parking: true,
       computers: null,
     },
     noiseLevel: null,
-    notes: 'Library is in Building TREF 2302 on the Trinity River Campus.',
+    notes:
+      'Library is in Building TREF 2302 on the Trinity River Campus. Visitors may study (confirmed 1 Jan 2027). Free TCCD-Guest Wi-Fi: request credentials with your email. Free visitor parking: white spaces via N Grove St, or the garage at Belknap and Cherry. Outlets at tables are unconfirmed.',
     hoursNote:
-      'Summer: Mon–Thu 7:30–9, closed weekends. Winter break: closed Dec 12–Jan 3, reopens Jan 4 at 8 AM.',
-    lastVerified: '2026-12-21',
+      'Mon–Thu 7:30 AM–9 PM, Fri 7:30 AM–5 PM, Sat 10 AM–4 PM, closed Sun (confirmed 1 Jan 2027). Winter break: closed Dec 14–Jan 3, reopens Jan 4. Summer hours differ.',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
-    verifiedFields: ['identity', 'hours'],
+    verifiedFields: ['identity', 'hours', 'amenities'],
     sourceUrl: 'https://libguides.tccd.edu/libraries/info',
   },
   {
@@ -2148,7 +2123,7 @@ const baseLocations: Location[] = [
     noiseLevel: null,
     notes:
       'All-you-can-drink boba lounge with no time limit; quieter in the early afternoon. Restrooms are unconfirmed. Weekend close may run later and doors may lock earlier.',
-    lastVerified: '2026-12-21',
+    lastVerified: '2027-01-01',
     verifiedBy: 'quiethaven',
     verifiedFields: ['identity', 'hours'],
     sourceUrl: 'https://miao-website.netlify.app/',
@@ -3470,12 +3445,28 @@ function holidayOverrideFor(location: Location) {
     );
   }
   if (slug === 'smu-fondren-library') {
-    return make([closedRange('2026-12-23', '2027-01-03')], 'Closed Dec 23-Jan 3 for winter break.', '2027-01-04');
+    return make(
+      [
+        { ...closedRange('2026-12-23', '2027-01-03'), showUpcomingInGrid: true },
+        rangeWith('2027-01-04', '2027-01-15', {
+          monday: '8:00 AM–6:00 PM',
+          tuesday: '8:00 AM–6:00 PM',
+          wednesday: '8:00 AM–6:00 PM',
+          thursday: '8:00 AM–6:00 PM',
+          friday: '8:00 AM–6:00 PM',
+        }),
+      ],
+      [
+        ['closed Dec 23-Jan 3 for winter break', '2027-01-03'],
+        ['Jan 4-15 open Mon-Fri 8 AM-6 PM, closed Sat-Sun', '2027-01-15'],
+      ],
+      '2027-01-16',
+    );
   }
   if (slug === 'collin-college-plano-library') {
     return make(
       [
-        closedRange('2026-12-24', '2027-01-03'),
+        { ...closedRange('2026-12-24', '2027-01-03'), showUpcomingInGrid: true },
         rangeWith('2027-01-04', '2027-01-10', {
           monday: '7:45 AM–5:00 PM',
           tuesday: '7:45 AM–5:00 PM',
@@ -3483,38 +3474,53 @@ function holidayOverrideFor(location: Location) {
           thursday: '7:45 AM–5:00 PM',
           friday: '7:45 AM–5:00 PM',
         }),
+        // Jan 11-15 hours are not published: unknown (null), not Closed.
+        {
+          from: '2027-01-11',
+          until: '2027-01-15',
+          hours: {
+            monday: null,
+            tuesday: null,
+            wednesday: null,
+            thursday: null,
+            friday: null,
+            saturday: null,
+            sunday: null,
+          },
+        },
       ],
       [
         ['closed Dec 24-Jan 3 for winter break', '2027-01-03'],
         ['Jan 4-10 open Mon-Fri 7:45-5', '2027-01-10'],
+        ['Jan 11-15 hours are not published', '2027-01-15'],
       ],
-      '2027-01-11',
+      '2027-01-16',
     );
   }
   if (slug === 'ut-dallas-library') {
     return make(
       [
-        closedRange('2026-12-19', '2027-01-03'),
+        { ...closedRange('2026-12-19', '2027-01-03'), showUpcomingInGrid: true },
+        // Jan 9-10 is the only weekend in this window.
         rangeWith('2027-01-04', '2027-01-15', {
           monday: '7:00 AM–6:00 PM',
           tuesday: '7:00 AM–6:00 PM',
           wednesday: '7:00 AM–6:00 PM',
           thursday: '7:00 AM–6:00 PM',
           friday: '7:00 AM–6:00 PM',
+          saturday: '9:00 AM–6:00 PM',
+          sunday: '11:00 AM–6:00 PM',
         }),
       ],
       [
         ['closed Dec 19-Jan 3 for winter break', '2027-01-03'],
-        ['Jan 4-15 open weekdays 7 AM-6 PM', '2027-01-15'],
+        ['Jan 4-15 open Mon-Fri 7 AM-6 PM, Sat Jan 9 9 AM-6 PM, Sun Jan 10 11 AM-6 PM', '2027-01-15'],
       ],
       '2027-01-16',
     );
   }
-  if (slug === 'ut-dallas-callier-library') {
-    return make([closedRange('2026-12-21', '2027-01-03')], 'Closed Dec 21-Jan 3 for winter break.', '2027-01-04');
-  }
   if (slug === 'tcc-trinity-river-library') {
-    return make([closedRange('2026-12-14', '2027-01-03')], 'Closed for winter break Dec 14-Jan 3; reopens Jan 4.', '2027-01-04');
+    return make([{ ...closedRange('2026-12-14', '2027-01-03'), showUpcomingInGrid: true }], 'Closed for winter break Dec 14-Jan 3; reopens Jan 4.', '2027-01-04');
   }
   return {};
 }

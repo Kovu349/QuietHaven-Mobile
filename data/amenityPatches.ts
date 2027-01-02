@@ -124,9 +124,7 @@ export const amenityPatches: Record<
   'dallas-college-el-centro-library': { outlets: true, restrooms: true },
   'dallas-college-mountain-view-library': { outlets: true, restrooms: true },
   'dallas-college-north-lake-library': { outlets: true, restrooms: true },
-  // Parking (Dec 2026): official utdallas.edu documents visitor + green permit parking.
-  'ut-dallas-callier-library': { parking: true },
-  // Parking (Dec 2026): official tccd.edu documents Trinity River campus parking (permit required).
+  // Parking (1 Jan 2027): free visitor parking at Trinity River (white spaces via N Grove St, or the garage at Belknap and Cherry).
   'tcc-trinity-river-library': { parking: true },
 
   // Researched Dec 2026 (official pages / venue listings).

@@ -36,6 +36,13 @@ export type TemporarySchedule = {
   /** Inclusive ISO date (YYYY-MM-DD). */
   until: string;
   hours: WeeklyHours;
+  /**
+   * Only for a schedule where every day is Closed (a break). When true, the
+   * weekly hours grid shows the hours that take effect once the closure ends
+   * instead of a grid of seven Closed rows. The open/closed badge still
+   * uses this schedule, so the place correctly reads as closed.
+   */
+  showUpcomingInGrid?: boolean;
 };
 
 export type Location = {

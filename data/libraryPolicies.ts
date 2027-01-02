@@ -165,34 +165,34 @@ export const academicPolicies: Record<string, LibraryPolicy> = {
     card: 'Open to the public, including El Centro per phone (its website says El Centro is excluded). Borrowing needs a TexShare card (2 items).',
     rooms: 'Study rooms are for students only, with a student ID and 2-hour limit.',
     access:
-      'No ID at entry. Guest Wi-Fi available. Printing needs a Dallas College ID, so visitors cannot print. Winter break: closed Dec 24–Jan 3, reopens Jan 4 on Mon–Fri 8–5 wintermester hours; regular semester hours resume Jan 19.',
+      'No ID at entry. Non-student visitors can study; Wi-Fi needs a student login and guest Wi-Fi is unconfirmed. Printing needs a Dallas College ID, so visitors cannot print. Winter break: closed Dec 24–Jan 3, reopens Jan 4 on Mon–Fri 8–5 wintermester hours; regular semester hours resume about Jan 19.',
     food: 'Snacks and sealed drinks in common areas and group study rooms; no full meals. Not near shelves or in the testing center.',
   },
   'collin-college-plano-library': {
     card: 'Open to the public. Collin County residents 16+ can get a free card (5 items).',
     rooms: 'Study rooms and computers are for students only; no reservations.',
     access:
-      'No ID at entry. No guest Wi-Fi, computers or printing - bring your own device. Winter break: closed Dec 24-Jan 3, reopens Jan 4.',
+      'No ID at entry. No guest Wi-Fi, computers or printing - bring your own device. Winter break: closed Dec 24-Jan 3, reopens Jan 4 (Mon–Fri 7:45–5 through Jan 10; Jan 11–15 hours not published). Community use is study only.',
     food: 'No food or drink except in designated areas.',
   },
   'smu-fondren-library': {
     card: 'Guests welcome during public hours. Borrowing via TexShare, clergy or Friends membership ($30-35/year).',
     rooms: 'Study rooms are for SMU students, faculty and staff only.',
     access:
-      'No ID during public hours; SMU ID after hours. Guest Wi-Fi SMU_Guest (no password, 72 hours). No public computers; guest printing via a funded PaperCut account. Visitor parking: garage permit or metered street parking. Winter break: closed Dec 23-Jan 3, reopens Jan 4.',
+      'No ID during public hours; SMU ID after hours. Guest Wi-Fi SMU_Guest (no password, 72 hours). No public computers; guest printing via a funded PaperCut account. Visitor parking: garage permit or metered street parking. Winter break: closed Dec 23-Jan 3, reopens Jan 4 (Mon–Fri 8–6 through Jan 15).',
     food: 'Drinks with a lid anywhere; food allowed in Fondren (not in special collections).',
   },
   'ut-dallas-library': {
     card: 'Open to the community. Borrowing with a TexShare card and Texas ID (5 items, 21 days).',
     rooms: 'Study rooms are for enrolled students; a Comet Card is required.',
     access:
-      'A physical government photo ID and sign-in are required to enter. Free scanning, no visitor printing. Visitors stay only until closing. Winter break: closed Dec 19-Jan 3, reopens Jan 4.',
+      'A physical government photo ID and sign-in are required to enter. Sign in at the 2nd-floor desk (ends 30 minutes before closing); under 18 need an adult for community workstations. Free scanning, no visitor printing. Visitors stay only until closing. Winter break: closed Dec 19-Jan 3, reopens Jan 4.',
     food: 'Food and covered drinks allowed in most study areas; none in Special Collections. No deliveries.',
   },
   'tcc-trinity-river-library': {
     card: 'Visitors welcome. Tarrant County residents 18+ can get a courtesy card (3 items); others need TexShare.',
     rooms: 'Students reserve study rooms with a TCC ID. Visitor use: ?',
     access:
-      'No ID at entry. Visitors can print at Wēpa stations (account plus a $5 cash card).',
+      'No ID at entry. Free TCCD-Guest Wi-Fi: request credentials with your email. Visitors can print at Wēpa stations (account plus a $5 cash card).',
   },
 };

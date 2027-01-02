@@ -20,6 +20,43 @@ export function activeHours(location: Location, now: Date = new Date()): WeeklyH
   return match ? match.hours : location.hours;
 }
 
+function isClosedWeek(hours: WeeklyHours) {
+  return !!hours && Object.values(hours).every((value) => value === 'Closed');
+}
+
+/**
+ * Weekly grid to show on the detail screen. Normally the active schedule.
+ * During a full-week closure flagged showUpcomingInGrid, it is the schedule
+ * in effect once the closure ends (for example wintermester hours, then the
+ * regular hours), so the grid is not seven Closed rows. `reopens` is the
+ * first date those hours apply, or null when the grid is the active schedule.
+ */
+export function gridHours(
+  location: Location,
+  now: Date = new Date(),
+): { hours: WeeklyHours; reopens: string | null } {
+  let date = now;
+  let reopens: string | null = null;
+
+  // A few hops cover back-to-back closures; it cannot loop forever.
+  for (let hop = 0; hop < 5; hop++) {
+    const today = localIsoDate(date);
+    const match = location.temporarySchedules?.find(
+      (entry) => entry.from <= today && today <= entry.until,
+    );
+    if (!match) return { hours: location.hours, reopens };
+    if (!match.showUpcomingInGrid || !isClosedWeek(match.hours)) {
+      return { hours: match.hours, reopens };
+    }
+
+    const [year, month, day] = match.until.split('-').map(Number);
+    date = new Date(year, month - 1, day + 1);
+    reopens = localIsoDate(date);
+  }
+
+  return { hours: activeHours(location, now), reopens: null };
+}
+
 const monthNames = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
@@ -223,6 +260,9 @@ export function openStatusForLocation(
     const hours = activeHours(location, date);
     if (!hours) continue;
     const day = parseDay(hours[dayKeys[date.getDay()]]);
+    // An unconfirmed day inside a temporary schedule (hours not published
+    // yet): do not skip past it and claim a later opening.
+    if (day === null && hours !== location.hours) return { open: false, label: 'Closed' };
     if (!day || day === 'closed') continue;
 
     const opens = day === '24h' ? 0 : day.opens;

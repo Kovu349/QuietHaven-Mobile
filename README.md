@@ -10,15 +10,17 @@ Live web app: [quiethaven.pages.dev](https://quiethaven.pages.dev)
 
 ## Current Directory
 
-The directory currently includes **87 verified locations** (**80** top-level places on Discover plus **7** grouped college branch libraries):
+The directory currently includes **86 verified locations** (**80** top-level places on Discover plus **6** grouped college branch libraries):
 
 - **49** public libraries (Dallas, Plano, Garland, Richardson, Irving, Arlington, McKinney, Denton, Frisco, Carrollton, Bedford, Hurst, Euless, Coppell, Keller, Watauga, Benbrook, Azle, Lake Worth, Cedar Hill, DeSoto, Duncanville, Grand Prairie, Mansfield, Rowlett)
 - **26** coffee shops & study cafes
-- **12** academic libraries (**5** main campus listings + **7** grouped branch libraries across Dallas College and UT Dallas)
+- **11** academic libraries (**5** main campus listings + **6** grouped branch libraries across Dallas College)
 
 Every listing is checked against official venue or municipal sources for its name, address, and weekly hours before being added, and unverified details stay marked unknown (`?`) instead of being guessed.
 
-Seven Dallas–Fort Worth libraries (Garland Central, North Garland, South Garland, Richardson, Rowlett, Plano Harrington and Dallas Jonsson Central) were updated from owner-confirmed data on 1 Jan 2027. This does not change the counts above; table outlets and non-cardholder study-room rules stay `?` where unconfirmed, and North and South Garland show Monday–Friday hours as Unknown.
+Seven Dallas–Fort Worth libraries (Garland Central, North Garland, South Garland, Richardson, Rowlett, Plano Harrington and Dallas Jonsson Central) were updated from owner-confirmed data on 1 Jan 2027. Callier Library (UT Dallas, closed to the public) was removed on 1 Jan 2027, which is why the counts above dropped by one. Table outlets and non-cardholder study-room rules stay `?` where unconfirmed, and North and South Garland show Monday–Friday hours as Unknown.
+
+The seven Dallas College campus libraries, UT Dallas, Collin College Spring Creek, SMU Fondren and TCC Trinity River were also confirmed on 1 Jan 2027 (winter hours, visitor access, Wi-Fi and parking), along with a set of cafés and coffee shops (`lastVerified` 2027-01-01). Guest Wi-Fi at the Dallas College libraries and table outlets at Collin and TCC stay `?` where unconfirmed.
 
 ---
 
@@ -43,7 +45,7 @@ I started QuietHaven after one too many trips to libraries that turned out to be
   - Weekly hours, checked date, temporary closure/break notices, and official source links
   - Amenities (`Wi-Fi`, `Outlets`, `Seating`, `Study rooms`, `Restrooms`, `Parking`, `Computers`) separated by checked vs. reported status
   - Public library card, room-reservation, food/drink, and campus visitor policies (`data/libraryPolicies.ts`)
-  - Grouped campus branches inside parent academic listings (Dallas College's 7 campuses and UT Dallas Callier Library)
+  - Grouped campus branches inside parent academic listings (Dallas College's 7 campuses)
   - Native map directions and share sheet
 - **Live community reports**: Visitors can share current conditions—noise, crowd, seating availability, seating types (`Tables`, `Couches`, `Bar stools`, `Outdoor`, `Standing desks`), working `Wi-Fi` / `Outlets` / `Parking` / `Computers`, and an optional note (up to 500 characters)—backed by Supabase with anonymous sign-in. Reports expire automatically after 3 hours, and authors can delete their own report in the app.
 - **Visitor reviews** (`components/WriteReviewSheet.tsx`, `lib/reviews.ts`): Anonymous 1–5 star reviews (rating required) with optional highlight chips and a short note (up to 280 characters), stored in Supabase. Reviews appear publicly only after a moderation check, and authors can delete their own. Reviews are separate from the 3-hour condition reports.
