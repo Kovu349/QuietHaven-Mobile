@@ -4,7 +4,7 @@ Live-data checks that still need a phone call. Update the status after each call
 
 | Place | Number | Still needed | Status |
 |---|---|---|---|
-| Richardson Public Library | 972-744-4363 | card rules, study rooms | Done 2026-12-21 |
+| Richardson Public Library | (972) 744-4350 | card rules, study rooms | Done 2026-12-21. Owner-confirmed 2027-01-01: study rooms exist, free Wi-Fi, free lot parking, carrel power strips; phone is (972) 744-4350 (earlier log said 972-744-4363). Still open: outlets at tables; rule for non-cardholders using study rooms (not published) |
 | Rosalind Coffee | (972) 494-9449 | hours, Wi-Fi, outlets | Done 2026-12-21 |
 | Well Grounded Coffee | (214) 608-7374 | closing time, Wi-Fi, outlets | Done 2026-12-21 |
 | Slow and Steady Coffee | (972) 885-7343 | weekday close, outlets, restrooms | Done 2026-12-21 |
@@ -22,9 +22,14 @@ Live-data checks that still need a phone call. Update the status after each call
 | Keller Public Library | from its site | non-resident fee, holiday hours | Not called |
 | Watauga Public Library | from its site | non-resident fee, holiday hours | Not called |
 | Azle Memorial Library | from its site | non-resident fee | Done 2026-12-22 (free card within ~1 hour) |
-| Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21 |
+| Rowlett Public Library | 972-412-6161 | meeting/study rooms | Done 2026-12-21. Owner-confirmed 2027-01-01: study rooms exist, free Wi-Fi, free street parking on Martin Dr and Main St (the lot at 3901 Main St is towed). Still open: outlets (shown as `?`); non-cardholder study-room rule |
 | Dallas College | 972-669-6400 | guest Wi-Fi, visitor study rooms, El Centro access | Done 2026-12-21 |
 | Plano Haggard (admin) | 972-769-4250 | parking at Harrington, Parr, Schimelpfenig | Done 2026-12-21 (all branches have lots) |
+| Plano Harrington Library | via Google Maps | outlets (was `?`); study-room rule for non-cardholders | Not called. Owner-confirmed 2027-01-01: outlets at tables and carrels, free lot plus 2-hour street parking, free Wi-Fi, free study rooms with a Plano library card. Outlets resolved. Still open: walk-in study-room use without a card |
+| Dallas J. Erik Jonsson Central Library | via Google Maps | Wi-Fi (was `?`), outlets at tables, hours, non-cardholder rooms | Not called. Owner-confirmed 2027-01-01: free Wi-Fi, guest computer use with no card, free garage via 1541 Wood St during hours only (7'3" clearance), weekly hours (Mon closed; Tue/Thu 9-8; Wed/Fri 9-5; Sat/Sun 9-4), free study rooms with 2-hour daily limit. Wi-Fi and hours resolved. Still open: outlets at tables (charging access exists); walk-in study-room use without a card |
+| Garland Central Library | via Google Maps | outlets, computers, room rules | Not called. Owner-confirmed 2027-01-01: outlets in open seating and study rooms, public computers, rooms for 4 or 6, Garland card required, 2-hour limit when busy, free lot and street parking. Resolved; stale "Closed Jan 1" banner removed |
+| North Garland Library | via Google Maps | Monday-Friday hours; outlets | Not called. Owner-confirmed 2027-01-01: under renovations; Sat 10-6, Sun closed; rooms up to 4 (2 hours, card required); computers; free lot. Still open: Monday-Friday hours (shown as Unknown), outlets (shown as `?`), when renovations end |
+| South Garland Library | via Google Maps | Monday-Friday hours; outlets | Not called. Owner-confirmed 2027-01-01: Sat 10-6, Sun closed; rooms up to 8 (cardholder rules); computers and loaner laptops; free lot. Still open: Monday-Friday hours (shown as Unknown), outlets (shown as `?`) |
 
 ## Notes from calls
 

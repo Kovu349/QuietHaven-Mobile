@@ -147,6 +147,10 @@ export function openStatus(
   const current = now.getHours() * 60 + now.getMinutes();
   const today = parseDay(hours[dayKeys[now.getDay()]]);
 
+  // Today's hours are unconfirmed (null): do not claim open or closed, and
+  // do not skip ahead to another day's opening time.
+  if (today === null) return null;
+
   if (today === '24h') return { open: true, label: 'Open 24 hours' };
 
   if (today && today !== 'closed') {

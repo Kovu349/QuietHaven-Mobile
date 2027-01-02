@@ -268,3 +268,18 @@ The other shops publish address and hours but no interior detail, which is why t
 - **Hurst Public Library** (`901 Precinct Line Rd, Hurst, TX 76053`) added from official City of Hurst pages (`hursttx.gov`): Mon/Wed/Fri/Sat 10 AM–6 PM, Tue/Thu 10 AM–8 PM, Sun closed; Wi-Fi, public computers, Group Study Room (up to 12; free walk-in or $5/4-hr reservation), and south-side public parking confirmed.
 - **Mary Lib Saleh Euless Public Library** (`201 N. Ector Dr, Euless, TX 76039`) added from official City of Euless pages (`eulesstx.gov` and `librarycalendar.com`): Mon–Tue 9 AM–6 PM, Wed–Thu 9 AM–8 PM, Fri–Sat 9 AM–5 PM, Sun 1–5 PM (closed Dec 24–25 for Christmas); Wi-Fi, plenty of outlets, workspace/lounge/reading nooks seating, 5 study rooms + 5 study pods, and public computers confirmed.
 - **Dallas College (all 7 campus libraries)** updated with date-bounded `temporarySchedules` and `temporaryNote`: closed for winter break Dec 24–Jan 3, Mon–Fri 8 AM–5 PM (closed weekends) during wintermester Jan 4–18, returning to regular semester hours when Spring 2027 begins Jan 19.
+
+
+## 2027-01-01: owner-confirmed updates for seven libraries
+
+Updated from owner-confirmed Google AI results (1 Jan 2027). No entries were added or removed; the directory still lists 87 locations.
+
+- **Garland Central Library** (id 1): outlets confirmed in open seating and study rooms; public computers; study nooks plus rooms for 4 or 6 (Garland card, 2-hour limit when busy); free lot and street parking. The expired "Closed Jan 1" holiday banner was removed (the Garland holiday override was dropped for all three Garland branches because it is past).
+- **North Garland Library** (id 2): under renovations; only Saturday 10-6 and Sunday closed are confirmed, Monday-Friday are `null` (Unknown); outlets `?`; rooms up to 4, 2 hours, card required; computers; free lot.
+- **South Garland Library** (id 3): Saturday 10-6, Sunday closed confirmed, Monday-Friday `null`; outlets `?`; rooms up to 8; computers and loaner laptops; free lot.
+- **Richardson Public Library** (id 4): free Wi-Fi, free lot, carrel power strips, study rooms; table outlets `?`; phone (972) 744-4350. Hours unchanged.
+- **Rowlett Public Library** (id 6): free Wi-Fi, study rooms, free street parking (Martin Dr, Main St); the 3901 Main St lot is towed; outlets `?`. Hours unchanged.
+- **Harrington Library, Plano** (id 17): free Wi-Fi, outlets at tables and carrels, free lot plus 2-hour street parking, free study rooms with a Plano card. Hours unchanged. The app keeps the address as `1501 18th St`.
+- **J. Erik Jonsson Central Library** (id 20): free Wi-Fi, guest computer use, free garage via 1541 Wood St during hours only (7'3" clearance), metered street and paid lots, free study rooms (2-hour daily limit); table outlets `?`. Hours changed to Mon closed, Tue/Thu 9-8, Wed/Fri 9-5, Sat/Sun 9-4.
+
+Unconfirmed items stay `?`: table outlets (Richardson, Rowlett, North/South Garland, Jonsson) and non-cardholder study-room rules (Richardson, Rowlett, Harrington, Jonsson). See `open-calls.md`.

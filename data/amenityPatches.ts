@@ -145,7 +145,7 @@ export const amenityPatches: Record<
     restrooms: true, // Confirmed across atly.com and wanderlog.com visitor reviews (Dec 2026)
   },
   'rowlett-public-library': {
-    parking: true, // Official rowletttx.gov downtown parking map + eventeny.com (Dec 2026)
+    parking: true, // Official rowletttx.gov downtown parking map + eventeny.com (Dec 2026); free street parking on Martin Dr and Main St owner-confirmed 1 Jan 2027 (the 3901 Main St lot is towed)
   },
   'mckinney-hall-library': {
     parking: true, // Official mckinneytexas.org north-side lot + downtownmckinney.com (Dec 2026)
@@ -185,7 +185,8 @@ export const amenityPatches: Record<
   // privacy "such as restrooms", and Apple Maps lists Restrooms.
   'duncanville-public-library': { restrooms: true, studyRooms: true },
 
-  // Plano branches: outlets at study carrels/tables. Harrington and Parr
+  // Plano branches: outlets at study carrels/tables. Harrington outlets at
+  // tables and carrels were also owner-confirmed on 1 Jan 2027. Harrington and Parr
   // are High confidence (press + the library's own carrel video filmed at
   // Parr); Davis and Schimelpfenig rest on the library's own statement
   // that all five locations have powered carrels (Medium). Haggard's
