@@ -25,9 +25,7 @@ async function geocode(address) {
 const results = {};
 
 // Addresses the geocoders can't find, filled in by hand and checked on a map.
-const manual = {
-  'lalaland-addison': { latitude: 32.95256, longitude: -96.81731 },
-};
+const manual = {};
 
 // Some geocoders choke on suite numbers, so retry without them.
 const withoutSuite = (address) =>

@@ -168,6 +168,14 @@ chain's nine DFW stores were added so the directory does not become one
 company's list. Frisco, Addison and Lovers Lane followed later from the same
 page, bringing the chain's DFW entries to six.
 
+*Note (1 Jan 2027): the Oak Lawn cafe was removed from the directory at the
+owner's request as unsuitable for studying.*
+
+*Note (1 Jan 2027): all remaining La La Land Kind Cafe locations (Plano,
+Frisco, Addison and Lovers Lane) were also removed at the owner's request as
+not ideal for studying. The directory no longer lists any La La Land Kind
+Cafe.*
+
 Also checked but not added: UNT Willis Library (LibCal currently shows only
 intersession hours), TCU and TWU (no readable hours table).
 
