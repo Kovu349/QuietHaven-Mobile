@@ -64,7 +64,7 @@ export const coordinates: Record<
   'west-irving-library': { latitude: 32.84633, longitude: -97.0113 },
   'sayfani-coffee-coppell': { latitude: 32.95368, longitude: -96.95807 },
   'miao-carrollton': { latitude: 32.98985, longitude: -96.90974 },
-  'haraz-coffee-plano': { latitude: 33.01914, longitude: -96.68717 },
+  'haraz-coffee-plano': { latitude: 33.0135915, longitude: -96.6505627 },
   'arwa-coffee-richardson': { latitude: 32.93763, longitude: -96.73436 },
   'benbrook-public-library': { latitude: 32.679, longitude: -97.45112 },
   'bedford-public-library': { latitude: 32.8453, longitude: -97.14335 },
@@ -81,4 +81,8 @@ export const coordinates: Record<
   'hurst-public-library': { latitude: 32.82562, longitude: -97.18651 },
   'euless-public-library': { latitude: 32.83809, longitude: -97.09081 },
   'rootbound-kava-richland-hills': { latitude: 32.82344, longitude: -97.225 },
+  'haraz-coffee-irving': { latitude: 32.941439, longitude: -96.9527325 },
+  'haraz-coffee-lewisville': { latitude: 33.0594916, longitude: -96.8999401 },
+  'haraz-coffee-arlington': { latitude: 32.8000848, longitude: -97.0985265 },
+  'haraz-coffee-prosper': { latitude: 33.2631485, longitude: -96.8276475 },
 };

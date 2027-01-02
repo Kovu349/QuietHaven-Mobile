@@ -10,10 +10,10 @@ Live web app: [quiethaven.pages.dev](https://quiethaven.pages.dev)
 
 ## Current Directory
 
-The directory currently includes **77 verified locations** (**70** top-level places on Discover plus **7** grouped college branch libraries):
+The directory currently includes **81 verified locations** (**74** top-level places on Discover plus **7** grouped college branch libraries):
 
 - **49** public libraries (Dallas, Plano, Garland, Richardson, Irving, Arlington, McKinney, Denton, Frisco, Carrollton, Bedford, Hurst, Euless, Coppell, Keller, Watauga, Benbrook, Azle, Lake Worth, Cedar Hill, DeSoto, Duncanville, Grand Prairie, Mansfield, Rowlett)
-- **16** coffee shops & study cafes
+- **20** coffee shops & study cafes
 - **12** academic libraries (**5** main campus listings + **7** grouped branch libraries across Dallas College and UT Dallas)
 
 Every listing is checked against official venue or municipal sources for its name, address, and weekly hours before being added, and unverified details stay marked unknown (`?`) instead of being guessed.

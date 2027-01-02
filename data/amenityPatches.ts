@@ -211,6 +211,10 @@ export const amenityPatches: Record<
   'sayfani-coffee-coppell': { studyRooms: false, computers: false },
   'miao-carrollton': { studyRooms: false, computers: false },
   'haraz-coffee-plano': { studyRooms: false, computers: false },
+  'haraz-coffee-irving': { studyRooms: false, computers: false },
+  'haraz-coffee-lewisville': { studyRooms: false, computers: false },
+  'haraz-coffee-arlington': { studyRooms: false, computers: false },
+  'haraz-coffee-prosper': { studyRooms: false, computers: false },
   'arwa-coffee-richardson': { studyRooms: false, computers: false },
   'white-rock-coffee-lakewood': {
     wifi: true,
