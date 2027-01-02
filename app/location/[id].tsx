@@ -31,6 +31,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { logEvent } from '../../lib/events';
 import {
   activeHours,
+  gridHours,
   cityFromAddress,
   formatCheckedDate,
   formatRelativeTime,
@@ -173,7 +174,7 @@ export default function LocationDetailsScreen() {
     );
   }
 
-  const hours = activeHours(location);
+  const { hours, reopens } = gridHours(location);
   const city = cityFromAddress(location.address);
   const saved = isSaved(location.id);
   const childLibraries = locations.filter(
@@ -462,6 +463,12 @@ export default function LocationDetailsScreen() {
             {temporaryNote}
           </Text>
         </View>
+      )}
+
+      {hours && reopens && (
+        <Text style={[styles.hoursNote, { color: theme.subtext }]}>
+          Closed right now. Hours below apply from {formatCheckedDate(reopens)}.
+        </Text>
       )}
 
       {hours && (

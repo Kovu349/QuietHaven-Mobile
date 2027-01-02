@@ -152,7 +152,7 @@ Tue 9–5, Wed 9–8, Thu 9–5, Fri 9–4, Sat 9–4, Sun closed, from the
 - **Callier Library** (UT Dallas), 1966 Inwood Rd, Dallas: Mon–Fri
   7:30–1:30 and 2–4, weekends closed; winter break Dec 21–Jan 3
   ([Callier page](https://library.utdallas.edu/about-the-library/callier-library/)).
-  It is listed inside the UT Dallas card as a branch.
+  It was listed inside the UT Dallas card as a branch; removed on 1 Jan 2027 (closed to the public).
 - **Houndstooth, Merit, Davis Street Espresso**: their official pages don't
   publish hours in readable text, so they are not added yet.
 - **SMU Hamon and Underwood**: hours change weekly on LibCal and the public
@@ -283,3 +283,15 @@ Updated from owner-confirmed Google AI results (1 Jan 2027). No entries were add
 - **J. Erik Jonsson Central Library** (id 20): free Wi-Fi, guest computer use, free garage via 1541 Wood St during hours only (7'3" clearance), metered street and paid lots, free study rooms (2-hour daily limit); table outlets `?`. Hours changed to Mon closed, Tue/Thu 9-8, Wed/Fri 9-5, Sat/Sun 9-4.
 
 Unconfirmed items stay `?`: table outlets (Richardson, Rowlett, North/South Garland, Jonsson) and non-cardholder study-room rules (Richardson, Rowlett, Harrington, Jonsson). See `open-calls.md`.
+
+
+## 2027-01-01: campus libraries and cafés
+
+Owner-confirmed updates (1 Jan 2027, partly via Google AI). **Callier Library (UT Dallas) was removed** because it is closed to the public, so the directory now lists 86 locations (80 top-level + 6 grouped Dallas College branches).
+
+- **Dallas College (all 7 campuses)**: regular hours from about Jan 19 (Mon–Thu 8–8, Fri 8–5, Sat 9–2, Sun closed) are the base hours; closed through Jan 3; wintermester Jan 4–18 Mon–Fri 8–5. The hours grid no longer shows seven Closed rows during the break: it shows the hours that follow the closure. Non-students can enter and study; outlets at tables confirmed; free parking except El Centro (paid meters/garages only). Guest Wi-Fi for non-students is unconfirmed (`?`).
+- **UT Dallas (McDermott Library)**: public study with physical government photo ID and 2nd-floor sign-in; free UTDGuest Wi-Fi; outlets at tables; parking is not always free (2 free Green passes per week, free Fri after 5 PM and weekends, otherwise $3/hr), so it is `?`. Jan 4–15 hours: Mon–Fri 7–6, Sat Jan 9 9–6, Sun Jan 10 11–6.
+- **Collin College Spring Creek**: community can study; Wi-Fi, computers and study rooms are not for community use; free visitor parking; table outlets `?`. Jan 4–10 Mon–Fri 7:45–5; Jan 11–15 hours not published (shown as Unknown).
+- **SMU Fondren**: guests welcome in public hours; free guest Wi-Fi; outlets; no public computers; visitor parking is paid. Jan 4–15 Mon–Fri 8–6, closed Jan 9–10.
+- **TCC Trinity River**: visitors may study; free TCCD-Guest Wi-Fi (request credentials by email); free visitor parking; table outlets `?`. Regular hours Mon–Thu 7:30–9, Fri 7:30–5, Sat 10–4, Sun closed.
+- Cafés and coffee shops confirmed 1 Jan 2027 had their checked date updated (White Rock Coffee x4, Cafe Brazil x2, Rosalind, Mudleaf, 1418 Coffee, Miao); no amenity or hours values changed for them.

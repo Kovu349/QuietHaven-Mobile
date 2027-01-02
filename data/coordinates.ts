@@ -52,7 +52,6 @@ export const coordinates: Record<
   'dallas-college-mountain-view-library': { latitude: 32.72559, longitude: -96.9044 },
   'dallas-college-north-lake-library': { latitude: 32.87527, longitude: -96.96264 },
   'ut-dallas-library': { latitude: 32.97833, longitude: -96.74549 },
-  'ut-dallas-callier-library': { latitude: 32.81475, longitude: -96.84461 },
   'collin-college-plano-library': { latitude: 33.04902, longitude: -96.67234 },
   'smu-fondren-library': { latitude: 32.8442, longitude: -96.78406 },
   'tcc-trinity-river-library': { latitude: 32.75612, longitude: -97.33877 },
