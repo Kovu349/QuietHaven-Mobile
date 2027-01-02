@@ -85,4 +85,9 @@ export const coordinates: Record<
   'haraz-coffee-lewisville': { latitude: 33.0594916, longitude: -96.8999401 },
   'haraz-coffee-arlington': { latitude: 32.8000848, longitude: -97.0985265 },
   'haraz-coffee-prosper': { latitude: 33.2631485, longitude: -96.8276475 },
+  'arwa-coffee-addison': { latitude: 32.953693, longitude: -96.854176 },
+  'arwa-coffee-arlington': { latitude: 32.7354039, longitude: -97.1048388 },
+  'arwa-coffee-murphy': { latitude: 33.013639, longitude: -96.613266 },
+  'arwa-coffee-irving': { latitude: 32.9121933, longitude: -96.9621632 },
+  'arwa-coffee-frisco': { latitude: 33.1058727, longitude: -96.8085021 },
 };
